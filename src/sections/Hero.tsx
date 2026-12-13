@@ -101,8 +101,8 @@ const theme = `
 .call-sign img{width:46px;height:46px;object-fit:cover;border-radius:5px;filter:grayscale(1);border:1px solid #768360}
 #home h1{font:700 min(6.35vw,78px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.065em;margin:26px 0;white-space:nowrap;min-height:1.15em}
 #home h1 span{color:var(--lime)}
-#home h1.typing:after{content:"";display:inline-block;width:.045em;height:.86em;vertical-align:-.06em;background:var(--lime);margin-left:.07em;animation:blinkCursor .7s steps(2) infinite}
-#home h2{font:600 clamp(18px,2vw,25px)/1.4 'Space Grotesk',sans-serif;letter-spacing:-.03em}
+#home .typing:after{content:"";display:inline-block;width:.045em;height:.86em;vertical-align:-.06em;background:var(--lime);margin-left:.07em;animation:blinkCursor .7s steps(2) infinite}
+#home h2{display:grid;font:600 clamp(18px,2vw,25px)/1.4 'Space Grotesk',sans-serif;letter-spacing:-.03em}
 
 #home p{max-width:422px;color:#b2b9ad;font-size:16px;line-height:1.65;margin:14px 0 27px}
 .hunt-links{flex-wrap:wrap}
@@ -143,15 +143,21 @@ const theme = `
 #root header a.bg-signal{color:#101608}
 `;
 
-function TypedName(){
+function TypedIntro(){
   const name="Pathan Aslam";
-  const [count,setCount]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches ? name.length : 0);
+  const title="Bug Hunter & Security Researcher";
+  const total=name.length+title.length;
+  const [count,setCount]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches ? total : 0);
   useEffect(()=>{
-    if(count>=name.length) return;
-    const timer=window.setTimeout(()=>setCount(count+1),count===0?220:115);
+    if(count>=total) return;
+    const timer=window.setTimeout(()=>setCount(count+1),count===0 || count===name.length ? 220 : count<name.length ? 115 : 58);
     return ()=>window.clearTimeout(timer);
-  },[count]);
-  return <h1 aria-label={name} className={count<name.length?"typing":""}>{name.slice(0,Math.min(count,7))}<span>{name.slice(7,count)}</span></h1>;
+  },[count,total]);
+  return <><h1 aria-label={name} className={count<name.length?"typing":""}>{name.slice(0,Math.min(count,7))}<span>{name.slice(7,count)}</span></h1>
+    <h2 aria-label={title}>
+      <span aria-hidden="true" style={{gridArea:"1 / 1",visibility:"hidden"}}>{title}</span>
+      <span style={{gridArea:"1 / 1"}} className={count>=name.length && count<total?"typing":""}>{title.slice(0,Math.max(0,count-name.length))}</span>
+    </h2></>;
 }
 
 export default function Hero(){
@@ -160,8 +166,7 @@ export default function Hero(){
     <div className="hunt">
       <div>
         <div className="call-sign"><img src="./assets/profile.png" alt="Pathan Aslam" />0xaslam_xploit ~ $ whoami</div>
-        <TypedName />
-        <h2>Bug Hunter &amp; Security Researcher</h2>
+        <TypedIntro />
         <p>I test web apps and APIs for security flaws, document how they affect users, and work with teams to fix them.</p>
         <div className="hunt-links">
           <a href="#hall-of-fame">Hall of Fame ↓</a>
