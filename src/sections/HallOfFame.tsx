@@ -1,19 +1,16 @@
 import { useState } from "react";
-import { Award, ArrowUpRight, Search, Trophy } from "lucide-react";
+import { ArrowUpRight, Search, Trophy } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import { hallOfFame } from "../data/content";
 
-const groups = ["All", "Hall of Fame", "Certificates"];
-const entries = hallOfFame.map(item => ({
+const entries = hallOfFame.filter(item => item.cta !== "View Certificate").map(item => ({
   ...item,
   domain: new URL(item.href).hostname.replace(/^www\./,""),
-  group: item.cta === "View Certificate" ? 2 : 1
 }));
 
 export default function HallOfFame() {
-  const [group, select] = useState(0);
   const [query, search] = useState("");
-  const visible = entries.filter(e => (!group || e.group === group) &&
+  const visible = entries.filter(e => 
     (e.org+" "+e.domain).toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <section id="hall-of-fame" className="py-20 border-b border-white/10">
@@ -43,29 +40,23 @@ export default function HallOfFame() {
       `}</style>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading eyebrow="Recognition" title="Hall of Fame & Recognition"
-          subtitle="Explore public acknowledgments and certificates from my security research." />
+          subtitle="Explore public acknowledgments from my security research." />
         <div className="honors-tools">
-          <div className="honors-tabs">
-            {groups.map((name,i)=><button key={name} type="button" aria-pressed={group===i} onClick={()=>select(i)}>
-              {name} <span>{entries.filter(e=>!i||e.group===i).length}</span>
-            </button>)}
-          </div>
+          <p role="status" className="text-sm text-slate-300">{visible.length} of {entries.length} organizations</p>
           <label><Search size={17}/><input type="search" placeholder="Search name or domain" aria-label="Search recognition by name or domain" value={query} onChange={e=>search(e.target.value)}/></label>
         </div>
-        <p role="status" className="text-sm text-slate-400">{visible.length} of {entries.length} organizations</p>
-        {!visible.length && <button className="mt-5 text-teal-300" onClick={()=>{search("");select(0)}}>No matches. Clear filters</button>}
+        {!visible.length && <button className="mt-5 text-teal-300" onClick={()=>{search("")}}>No matches. Clear search</button>}
         <div className="honors-grid">
           {visible.map(e=>{
-            const Icon=e.group===1?Trophy:Award;
             return <a className="honor" key={e.href} href={e.href} target="_blank" rel="noopener noreferrer"
-              style={{color:e.group===1?"#71efd5":"#ffcf83"}}
+              style={{color:"var(--lime)"}}
               onPointerMove={event=>{
                 const node=event.currentTarget, rect=node.getBoundingClientRect();
                 node.style.setProperty("--x",event.clientX-rect.left+"px");
                 node.style.setProperty("--y",event.clientY-rect.top+"px");
               }}>
-              <div className="honors-row"><span className="mark"><Icon size={22}/></span>
-                <small>{e.reports ? e.reports+(e.reports===1?" report":" reports") : e.group===1?"Hall of Fame":"Certificate"}</small>
+              <div className="honors-row"><span className="mark"><Trophy size={22}/></span>
+                <small>{e.reports ? e.reports+(e.reports===1?" report":" reports") : "Hall of Fame"}</small>
               </div>
               <h3>{e.org}</h3><small>{e.domain}</small>
               <footer className="honors-row">{e.cta}<ArrowUpRight size={18}/></footer>
