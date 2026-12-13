@@ -56,7 +56,7 @@ export default function Certificates(){
     `}</style>
     <div className="certs">
       <small><Award size={18}/> RESPONSIBLE DISCLOSURE</small>
-      <h1>Certificates<span style={{color:"var(--lime")}}>.</span></h1>
+      <h1>Certificates<span style={{color:"var(--lime)"}}>.</span></h1>
       <div className="cert-grid">{awards.map((item,i)=>{
         const open=()=>{setIndex(i);viewer.current?.showModal()};
         return <article className="cert-card" key={item.file}>
