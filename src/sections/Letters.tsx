@@ -1,7 +1,24 @@
+import { useEffect, useState } from "react";
+
+function LetterTitle(){
+  const title="Appreciation Letters.";
+  const [count,setCount]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches ? title.length : 0);
+  useEffect(()=>{
+    if(count>=title.length) return;
+    const timer=window.setTimeout(()=>setCount(count+1), count ? 82 : 160);
+    return ()=>window.clearTimeout(timer);
+  },[count]);
+  return <h1 aria-label={title}>
+    <span aria-hidden="true" style={{visibility:"hidden"}}>{title}</span>
+    <b aria-hidden="true">{title.slice(0,Math.min(count,13))}<span>{title.slice(13,count)}</span>{count<title.length && <i/>}</b>
+  </h1>;
+}
+
 const letters = [
   ["DSCI","Data Security Council of India","dsci.in","dsci"],
   ["Whir","Whir Inc.","getwhir.com","whir"],
-  ["PodBanter","15March LLC","podbanter.com","podbanter"]
+  ["PodBanter","15March LLC","podbanter.com","podbanter"],
+  ["TOLVYN","Certificate of Appreciation","tolvyn.io","tolvyn"]
 ];
 
 export default function Letters() {
@@ -11,8 +28,11 @@ export default function Letters() {
       .letters{max-width:1180px;margin:auto;color:#f5f7f0}
       .letters small,.letters a{font:500 13px var(--mono);color:var(--lime)}
       .letters small{letter-spacing:.14em}
-      #root .letters h1{font-size:clamp(36px,6vw,76px);line-height:1.08;letter-spacing:-.05em;margin:14px 0 38px}
+      #root .letters h1{font-size:clamp(36px,6vw,76px);line-height:1.08;letter-spacing:-.05em;margin:14px 0 38px;position:relative}
       .letters h1 span{color:var(--lime)}
+      .letters h1 b{position:absolute;inset:0;font:inherit;letter-spacing:inherit}
+      .letters h1 i{position:absolute;background:var(--lime);width:3px;height:.86em;margin:.1em 0 0 .04em}
+      @media(min-width:1060px){.letters .letter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
       .letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
       .letter-grid article{padding:15px;border:1px solid #ffffff24;border-radius:18px;background:#101410;transition:.35s}
       .letter-grid article:is(:hover,:focus-within){transform:translateY(-6px);border-color:var(--lime);box-shadow:0 14px 38px #a6ff2917}
@@ -29,17 +49,18 @@ export default function Letters() {
       @media(prefers-reduced-motion:reduce){.letters *,.letters *:after{transition:none!important;transform:none!important}.letter-preview:after{display:none}}
     `}</style>
     <div className="letters">
-      <small>SECURITY RESEARCH / 03 LETTERS</small>
-      <h1>Appreciation <span>Letters.</span></h1>
+      <small>SECURITY RESEARCH / 03 LETTERS · 01 CERTIFICATE</small>
+      <LetterTitle/>
       <div className="letter-grid">{letters.map(([name,issuer,domain,file])=>{
-        const pdf = "./letters/"+file+".pdf";
+        const image = "./letters/"+file+".jpg";
+        const kind = file==="tolvyn" ? "certificate" : "letter";
         return <article key={file}>
-          <a className="letter-preview" href={pdf} target="_blank" rel="noopener noreferrer">
-            <img src={"./letters/"+file+".webp"} alt={name+" appreciation letter for Pathan Aslam"}/>
+          <a className="letter-preview" href={image} target="_blank" rel="noopener noreferrer">
+            <img src={image} alt={name+" appreciation "+kind+" for Pathan Aslam"}/>
           </a>
           <h3>{name}</h3><p>{issuer}</p>
           <a href={"https://"+domain+"/"} target="_blank" rel="noopener noreferrer">{domain} ↗</a>
-          <a className="letter-open" href={pdf} target="_blank" rel="noopener noreferrer" aria-label={"View "+name+" letter PDF"}>View letter <span>PDF ↗</span></a>
+          <a className="letter-open" href={image} target="_blank" rel="noopener noreferrer" aria-label={"View "+name+" "+kind+" JPEG"}>View {kind} <span>JPEG ↗</span></a>
         </article>
       })}</div>
     </div>
