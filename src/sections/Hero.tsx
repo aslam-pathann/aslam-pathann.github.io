@@ -1,134 +1,122 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Linkedin, Trophy } from "lucide-react";
-import ProfilePhoto from "../components/ProfilePhoto";
-import { useGlassHover } from "../hooks/useGlassHover";
-import { profile, statusItems } from "../data/content";
+import { useEffect, useRef } from "react";
+import { hallOfFame, profile } from "../data/content";
 
-export default function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-  const { ref: statusRef, onMouseMove: onStatusMove } = useGlassHover<HTMLDivElement>();
+function animate(canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const c = ctx;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame=0, time=0, last=0, visible=true, tilt=0, target=0;
+  const points = Array.from({length:4800},(_,i)=>{
+    const y=1-2*i/4800, r=Math.sqrt(1-y*y), a=i*2.399963;
+    return [r*Math.cos(a),y,r*Math.sin(a)];
+  });
+  function draw(now=0){
+    cancelAnimationFrame(frame);
+    if (!visible || document.hidden) return;
+    if (!motion.matches) frame=requestAnimationFrame(draw);
+    if (now && now-last<32) return;
+    time+=Math.max(0,Math.min(50,now-last))*.00025;
+    last=now;
+    tilt+=(target-tilt)*.08;
+    const size=Math.min(1400,Math.round(canvas.clientWidth*devicePixelRatio));
+    if(canvas.width!==size) canvas.width=canvas.height=size;
+    c.setTransform(size/700,0,0,size/700,size/2,size/2);
+    c.clearRect(-350,-350,700,700);
+    const glow=c.createRadialGradient(0,0,0,0,0,325);
+    ["#071527","#082846","#196fa555","#008aff00"].forEach((v,i)=>glow.addColorStop([0,.57,.68,1][i],v));
+    c.fillStyle=glow;c.fillRect(-350,-350,700,700);
+    c.rotate(-.28+tilt);
+    const hue=c.createLinearGradient(-200,-160,200,150);
+    hue.addColorStop(0,"#87ffdb");hue.addColorStop(.52,"#3ddaff");hue.addColorStop(1,"#818aff");
+    c.fillStyle=hue;c.strokeStyle=hue;
+    for(const [x,y,z] of points){
+      const u=x*Math.cos(time)-z*Math.sin(time), w=x*Math.sin(time)+z*Math.cos(time);
+      const wave=Math.sin(14*y+4*u+3*Math.sin(w*3+time*2)+time*3);
+      const r=210+wave*9, d=1.1+(1-w*w)*1.6+wave*.65;
+      c.globalAlpha=w<0?.1:.56+.36*wave;
+      c.fillRect(u*r,y*r,d,d);
+    }
+    for(let i=0;i<3;i++){
+      c.save();c.rotate(i*1.04-.24);
+      c.globalAlpha=.32;c.beginPath();c.ellipse(0,0,310-i*13,86+i*26,0,0,Math.PI*2);c.stroke();
+      const a=time*(i+1)+i*2;
+      c.globalAlpha=1;c.fillStyle="#edffff";c.shadowColor="#52ffff";c.shadowBlur=16;
+      c.beginPath();c.arc((310-i*13)*Math.cos(a),(86+i*26)*Math.sin(a),4,0,7);c.fill();c.restore();
+    }
+    c.globalAlpha=1;
+  }
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;draw()});
+  observer.observe(canvas);
+  const reset=()=>{last=0;draw()};
+  const move=(e:PointerEvent)=>{target=(e.offsetX/canvas.clientWidth-.5)*.8};
+  const leave=()=>{target=0};
+  canvas.addEventListener("pointermove",move);
+  canvas.addEventListener("pointerleave",leave);
+  document.addEventListener("visibilitychange",reset);
+  motion.addEventListener("change",reset);
+  window.addEventListener("resize",reset);
+  draw();
+  return ()=>{
+    cancelAnimationFrame(frame);observer.disconnect();
+    canvas.removeEventListener("pointermove",move);
+    canvas.removeEventListener("pointerleave",leave);
+    document.removeEventListener("visibilitychange",reset);
+    motion.removeEventListener("change",reset);
+    window.removeEventListener("resize",reset);
+  };
+}
 
+export default function Hero(){
+  const art=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>art.current ? animate(art.current) : undefined,[]);
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden border-b border-mist-100/[0.06] pt-[clamp(6.5rem,11vw,8rem)] pb-[clamp(3rem,6vw,4.5rem)]"
-    >
-      {/* Centered ambient glow — unifies the composition instead of scattering
-          light in the corners of two separate columns */}
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-violet/20 opacity-25 blur-[130px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute right-[10%] top-10 h-[300px] w-[300px] rounded-full bg-cyan/20 opacity-20 blur-[110px]"
-        aria-hidden="true"
-      />
-
-      {/* Subtle scanline sweep — the site's signature ambient motion, disabled for reduced motion */}
-      {!prefersReducedMotion && (
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-signal/[0.06] to-transparent animate-scanline"
-          aria-hidden="true"
-        />
-      )}
-
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        {/* One unified glass "stage" — identity and photo read as a single
-            composition rather than two loosely floating columns */}
-        <div className="glass-card rounded-[28px] p-6 sm:p-9 lg:p-11">
-          <span className="glass-card-sheen" aria-hidden="true" />
-          <div className="relative z-[1] grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
-            <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
-              animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="inline-flex items-center gap-2 rounded-full border border-mist-100/10 bg-mist-100/[0.03] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-mist-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-signal-bright animate-blink" aria-hidden="true" />
-                Available for responsible disclosure &amp; research
-              </div>
-
-              <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.06] text-mist-100 sm:text-5xl lg:text-[3.4rem] text-balance">
-                {profile.name}
-              </h1>
-
-              <p className="mt-3 font-display text-xl font-medium text-signal-bright sm:text-2xl">
-                {profile.primaryTitle}
-              </p>
-
-              <p className="mt-2.5 font-mono text-xs uppercase tracking-[0.14em] text-mist-500 sm:text-[13px]">
-                {profile.tagline}
-              </p>
-
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-mist-300 sm:text-lg">
-                {profile.heroDescription}
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href="#focus"
-                  className="lift-hover btn-primary group inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-sm font-semibold"
-                >
-                  View Security Research
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-                <a
-                  href={profile.links.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lift-hover btn-secondary inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-sm"
-                >
-                  <Linkedin className="h-4 w-4" aria-hidden="true" />
-                  Connect on LinkedIn
-                </a>
-                <a
-                  href="#hall-of-fame"
-                  className="btn-ghost lift-hover inline-flex items-center gap-2 px-2 py-2.5 font-mono text-sm"
-                >
-                  <Trophy className="h-4 w-4" aria-hidden="true" />
-                  Explore Hall of Fame
-                </a>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
-              animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col items-center gap-5"
-            >
-              <ProfilePhoto />
-
-              <div
-                ref={statusRef}
-                onMouseMove={onStatusMove}
-                className="glass-card w-full max-w-[320px] rounded-2xl p-4"
-              >
-                <span className="glass-card-sheen" aria-hidden="true" />
-                <div className="relative z-[1] flex items-center justify-between">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist-500">
-                    Security Researcher
-                  </span>
-                  <span className="flex items-center gap-1.5 font-mono text-[10px] text-signal-bright">
-                    <span className="h-1.5 w-1.5 rounded-full bg-signal-bright animate-blink" aria-hidden="true" />
-                    active
-                  </span>
-                </div>
-                <ul className="relative z-[1] mt-3 space-y-1.5">
-                  {statusItems.map((item) => (
-                    <li key={item} className="flex items-center gap-2.5 text-sm text-mist-300">
-                      <span className="h-1 w-1 shrink-0 rounded-full bg-signal/70" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
+    <section id="home">
+      <style>{`#home{background:radial-gradient(ellipse at 76% 48%,#0b2843,transparent 49%),#040912;position:relative;isolation:isolate;overflow:hidden;padding:112px 0 0;color:#f3f8ff}
+#home:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#75cffa0b 1px,transparent 1px),linear-gradient(90deg,#75cffa0b 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(90deg,transparent,#000)}
+.orbit-wrap,.orbit-strip{width:min(88%,1160px);margin:auto;display:grid;align-items:center}
+.orbit-wrap{grid-template-columns:53% 47%;min-height:clamp(510px,66vh,740px)}
+.orbit-copy{position:relative;z-index:1;animation:arrive .8s ease-out}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}}
+.orbit-label,.orbit-strip{font:500 11px/1.55 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:#75fbd9}
+.orbit-label{display:flex;align-items:center;gap:12px}
+.orbit-label img{border-radius:50%;width:44px;height:44px;object-fit:cover;border:1px solid #52daba}
+.orbit-label i{width:7px;height:7px;border-radius:50%;background:#54ffd2;box-shadow:0 0 13px #38ffbd}
+#home h1{font:700 clamp(78px,8.6vw,130px)/.92 'Space Grotesk',sans-serif;letter-spacing:-.075em;margin:25px 0}
+#home h1 span{display:block;width:fit-content;color:transparent;background:linear-gradient(110deg,#71ffd5,#49dafa 55%,#789bff);background-clip:text}
+#home h2{font:500 clamp(19px,2vw,29px)/1.3 'Space Grotesk',sans-serif;letter-spacing:-.035em}
+#home p{color:#afbed0;max-width:440px;margin:14px 0 26px;line-height:1.65}
+.orbit-links{display:flex;gap:12px;flex-wrap:wrap}
+.orbit-links a{display:flex;gap:14px;align-items:center;font:600 14px Inter,sans-serif;padding:15px 21px;border:1px solid #ffffff35;border-radius:9px;transition:.25s}
+.orbit-links a:first-child{color:#03191c;background:#6af6d2}
+.orbit-links a:hover{transform:translateY(-3px);box-shadow:0 6px 30px #42ffd72b;border-color:#6af6d2}
+.orbit-art{height:auto;width:127%;max-width:none;margin-left:-13%;aspect-ratio:1}
+.orbit-strip{grid-template-columns:repeat(3,1fr);border-block:1px solid #9ad7ff24;padding:24px 0;color:#adbed3;gap:12px}
+.orbit-strip b{color:#78f7dc;font-weight:600;display:block;font-size:15px;letter-spacing:.03em}
+.orbit-strip>*{padding-left:8%;border-left:1px solid #ffffff24}
+.orbit-strip>:first-child{border:none;padding:0}
+#root .glass-card{background:linear-gradient(130deg,#0e1b2bde,#070d19ed);border-color:#91dbff23;border-radius:18px;transition:transform .28s,border-color .28s,box-shadow .28s}
+#root .glass-card:hover{border-color:#71fadb88;transform:translateY(-4px);box-shadow:0 14px 40px #0004}
+#main-content section:not(#home){scroll-margin-top:72px}
+#main-content section:not(#home) h2{letter-spacing:-.045em}
+@media(max-width:800px){#home{padding-top:100px;background:radial-gradient(circle at 50% 70%,#0b2843,transparent 45%),#040912}.orbit-wrap{grid-template-columns:100%}.orbit-art{width:min(115%,470px);margin:-12px 0 -8px;justify-self:center}.orbit-strip{font-size:9px;letter-spacing:0}.orbit-strip b{font-size:12px}.orbit-links a{font-size:13px;padding:13px;gap:7px}.orbit-label{font-size:10px;letter-spacing:.06em}#home h1{font-size:clamp(66px,19vw,95px)}#home p{font-size:15px}}`}</style>
+      <div className="orbit-wrap">
+        <div className="orbit-copy">
+          <div className="orbit-label"><img src="./assets/profile.png" alt="Aslam Pathan" /><i />Open to collaboration</div>
+          <h1>Aslam <span>Pathan</span></h1>
+          <h2>Web &amp; API Security Researcher</h2>
+          <p>I hunt for vulnerabilities in web apps and APIs and work with security teams to get them fixed.</p>
+          <div className="orbit-links">
+            <a href="#hall-of-fame">Hall of Fame <span aria-hidden="true">↓</span></a>
+            <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+        <canvas className="orbit-art" ref={art} aria-hidden="true" width="700" height="700" />
+      </div>
+      <div className="orbit-strip">
+        <a href="#focus"><b>Bug bounty</b>Security focus</a>
+        <a href="#hall-of-fame"><b>{hallOfFame.length} organizations</b>Recognition</a>
+        <a href="#about"><b>Top 1%</b>TryHackMe</a>
       </div>
     </section>
   );
