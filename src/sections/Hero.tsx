@@ -75,7 +75,7 @@ function Earth(){
   </div>
 }
 
-const theme = `
+export const theme = `
 #root{--lime:#c0ff42;--mono:'JetBrains Mono',monospace;--edge:#30362b;--paper:#090b09;--light:#f2f4e9}
 #root>div,#root header,#root>div>footer{background:#090b09}
 #root .atmosphere{display:none}
@@ -169,7 +169,7 @@ export default function Hero(){
         <TypedIntro />
         <p>I test web apps and APIs for security flaws, document how they affect users, and work with teams to fix them.</p>
         <div className="hunt-links">
-          <a href="#hall-of-fame">Hall of Fame ↓</a>
+          <a href="#hall-of-fame">Hall of Fame →</a>
           <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href="#arsenal">Toolkit</a>
         </div>
