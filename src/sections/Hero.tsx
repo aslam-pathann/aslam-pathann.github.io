@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { hallOfFame, profile } from "../data/content";
 
 function Earth(){
@@ -99,10 +99,11 @@ const theme = `
 .call-sign,.hunt-links,.readout a{display:flex;align-items:center;gap:13px;font:500 13px var(--mono)}
 .call-sign{color:var(--lime);letter-spacing:.06em}
 .call-sign img{width:46px;height:46px;object-fit:cover;border-radius:5px;filter:grayscale(1);border:1px solid #768360}
-#home h1{font:700 clamp(76px,8.7vw,116px)/.89 'Space Grotesk',sans-serif;letter-spacing:-.085em;margin:26px 0;text-transform:uppercase}
-#home h1 span{display:block;color:var(--lime)}
+#home h1{font:700 min(6.35vw,78px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.065em;margin:26px 0;white-space:nowrap;min-height:1.15em}
+#home h1 span{color:var(--lime)}
+#home h1.typing:after{content:"";display:inline-block;width:.045em;height:.86em;vertical-align:-.06em;background:var(--lime);margin-left:.07em;animation:blinkCursor .7s steps(2) infinite}
 #home h2{font:600 clamp(18px,2vw,25px)/1.4 'Space Grotesk',sans-serif;letter-spacing:-.03em}
-#home h2:after{content:"_";color:var(--lime);animation:blinkCursor 1.2s steps(2) infinite}
+
 #home p{max-width:422px;color:#b2b9ad;font-size:16px;line-height:1.65;margin:14px 0 27px}
 .hunt-links{flex-wrap:wrap}
 .hunt-links a{padding:15px 19px;border:1px solid #515846;border-radius:4px;transition:.22s}
@@ -136,19 +137,30 @@ const theme = `
 #root #contact{background-position:center}
 #root #contact h2{font-size:clamp(40px,6vw,84px)}
 #root :focus-visible{outline-color:var(--lime)}
-@media(max-width:960px){.hunt{grid-template-columns:54% 46%}#home h1{font-size:8.9vw}.readout a{flex-direction:column;gap:5px}#root header nav ul a{padding-inline:8px;font-size:12px}}
-@media(max-width:740px){#root #home{padding-top:78px}.hunt{grid-template-columns:100%;padding:24px 0;gap:22px}.scanner{width:min(100%,430px);justify-self:center}#home h1{font-size:min(19vw,100px);margin:22px 0}#home p{font-size:15px}.hunt-links a{padding:13px 11px;font-size:12px}.readout b{font-size:16px}.readout a{font-size:10px;text-align:center}.call-sign{font-size:11px}#root #about p.text-lg{padding-left:14px;font-size:15px}}
+@media(max-width:960px){.hunt{grid-template-columns:54% 46%}#home h1{font-size:6.7vw}.readout a{flex-direction:column;gap:5px}#root header nav ul a{padding-inline:8px;font-size:12px}}
+@media(max-width:740px){#root #home{padding-top:78px}.hunt{grid-template-columns:100%;padding:24px 0;gap:22px}.scanner{width:min(100%,430px);justify-self:center}#home h1{font-size:min(12.4vw,84px);margin:22px 0}#home p{font-size:15px}.hunt-links a{padding:13px 11px;font-size:12px}.readout b{font-size:16px}.readout a{font-size:10px;text-align:center}.call-sign{font-size:11px}#root #about p.text-lg{padding-left:14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.rotor,#home h2:after{animation:none!important}}
 #root header a.bg-signal{color:#101608}
 `;
+
+function TypedName(){
+  const name="Pathan Aslam";
+  const [count,setCount]=useState(()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches ? name.length : 0);
+  useEffect(()=>{
+    if(count>=name.length) return;
+    const timer=window.setTimeout(()=>setCount(count+1),count===0?220:115);
+    return ()=>window.clearTimeout(timer);
+  },[count]);
+  return <h1 aria-label={name} className={count<name.length?"typing":""}>{name.slice(0,Math.min(count,7))}<span>{name.slice(7,count)}</span></h1>;
+}
 
 export default function Hero(){
   return <section id="home">
     <style>{theme}</style>
     <div className="hunt">
       <div>
-        <div className="call-sign"><img src="./assets/profile.png" alt="Aslam Pathan" />0xaslam_xploit ~ $ whoami</div>
-        <h1>Aslam <span>Pathan</span></h1>
+        <div className="call-sign"><img src="./assets/profile.png" alt="Pathan Aslam" />0xaslam_xploit ~ $ whoami</div>
+        <TypedName />
         <h2>Bug Hunter &amp; Security Researcher</h2>
         <p>I test web apps and APIs for security flaws, document how they affect users, and work with teams to fix them.</p>
         <div className="hunt-links">
