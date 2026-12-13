@@ -42,22 +42,22 @@ export default function Navbar() {
       }`}
     >
       <style>{`
-#root header{background:linear-gradient(110deg,#10150ff5,#090c09f5 55%,#12180ef5);backdrop-filter:blur(18px);box-shadow:0 8px 32px #0003}
-#root header a[data-link]{position:relative;isolation:isolate;overflow:hidden;white-space:nowrap;transition:color .2s,box-shadow .25s,background .25s,transform .2s;border-radius:6px}
-#root header a[data-link=section]{display:block;padding:11px 15px;color:#c9d1c3}
-#root header a[data-link=section]:before{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(72px at var(--spot,50%) 100%,#baff4538,transparent);transition:opacity .3s;z-index:-1}
-#root header a[data-link=section]:after{content:"";position:absolute;bottom:0;left:14%;right:14%;height:2px;background:linear-gradient(90deg,transparent,#bfff42 30%,#f0ffc0 50%,#bfff42 70%,transparent);box-shadow:0 -2px 12px #baff4266;transform:scaleX(0);transition:transform .28s ease}
-#root header a[data-link=section]:is(:hover,:focus-visible,[aria-current=true],:active){color:var(--lime);background:#baff420a}
-#root header a[data-link=section]:is(:hover,:focus-visible,[aria-current=true],:active):before{opacity:1}
-#root header a[data-link=section]:is(:hover,:focus-visible,[aria-current=true],:active):after{transform:scaleX(1)}
-#root header a[data-link=section][aria-current=true]{box-shadow:inset 0 0 0 1px #c0ff4233}
-#root header a[data-link=social]{color:#101708;background:var(--lime);font-weight:700;border:0;box-shadow:0 0 18px #c0ff421a}
-#root header a[data-link=social]:after{content:"↗";transition:transform .25s}
-#root header a[data-link=social]:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,#ffffff99 50%,transparent 75%);transform:translateX(-110%);z-index:-1}
-#root header a[data-link=social]:is(:hover,:focus-visible){box-shadow:0 0 22px #c0ff4240;transform:translateY(-2px)}
-#root header a[data-link=social]:is(:hover,:focus-visible):before{transform:translateX(110%);transition:transform .65s}
-#root header a[data-link=social]:is(:hover,:focus-visible):after{transform:translate(2px,-2px)}
-#root header a[data-link]:active{transform:scale(.96)}
+#root :is(header,.site-footer){background:linear-gradient(110deg,#10150ff5,#090c09f5 55%,#12180ef5);backdrop-filter:blur(18px);box-shadow:0 8px 32px #0003}
+#root :is(header,.site-footer) a[data-link]{position:relative;isolation:isolate;overflow:hidden;white-space:nowrap;transition:color .2s,box-shadow .25s,background .25s,transform .2s;border-radius:6px}
+#root :is(header,.site-footer) a[data-link=section]{display:block;padding:11px 15px;color:#c9d1c3}
+#root :is(header,.site-footer) a[data-link=section]:before{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(72px at var(--spot,50%) 100%,#baff4538,transparent);transition:opacity .3s;z-index:-1}
+#root :is(header,.site-footer) a[data-link=section]:after{content:"";position:absolute;bottom:0;left:14%;right:14%;height:2px;background:linear-gradient(90deg,transparent,#bfff42 30%,#f0ffc0 50%,#bfff42 70%,transparent);box-shadow:0 -2px 12px #baff4266;transform:scaleX(0);transition:transform .28s ease}
+#root :is(header,.site-footer) a[data-link=section]:is(:hover,:focus-visible,[aria-current=true],:active){color:var(--lime);background:#baff420a}
+#root :is(header,.site-footer) a[data-link=section]:is(:hover,:focus-visible,[aria-current=true],:active):before{opacity:1}
+#root :is(header,.site-footer) a[data-link=section]:is(:hover,:focus-visible,[aria-current=true],:active):after{transform:scaleX(1)}
+#root :is(header,.site-footer) a[data-link=section][aria-current=true]{box-shadow:inset 0 0 0 1px #c0ff4233}
+#root :is(header,.site-footer) a[data-link=social]{color:#101708;background:var(--lime);font-weight:700;border:0;box-shadow:0 0 18px #c0ff421a}
+#root :is(header,.site-footer) a[data-link=social]:after{content:"↗";transition:transform .25s}
+#root :is(header,.site-footer) a[data-link=social]:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,#ffffff99 50%,transparent 75%);transform:translateX(-110%);z-index:-1}
+#root :is(header,.site-footer) a[data-link=social]:is(:hover,:focus-visible){box-shadow:0 0 22px #c0ff4240;transform:translateY(-2px)}
+#root :is(header,.site-footer) a[data-link=social]:is(:hover,:focus-visible):before{transform:translateX(110%);transition:transform .65s}
+#root :is(header,.site-footer) a[data-link=social]:is(:hover,:focus-visible):after{transform:translate(2px,-2px)}
+#root :is(header,.site-footer) a[data-link]:active{transform:scale(.96)}
 #root header nav>a svg{transition:transform .35s,filter .35s}
 #root header nav>a:hover svg{transform:rotate(-14deg);filter:drop-shadow(0 0 5px #bcff44)}
 #root #mobile-nav{background:#0c100b}
@@ -75,7 +75,7 @@ export default function Navbar() {
 @keyframes menuEnter{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
 @media(min-width:768px) and (max-width:1050px){#root header nav a[data-link=section]{padding:10px 7px;font-size:12px}#root header nav{padding-inline:14px}#root header nav a[data-link=social]{padding:9px;font-size:12px}}
 @media(min-width:768px) and (max-width:880px){#root header nav>a span{font-size:11px}#root header nav a[data-link=section]{padding-inline:5px;font-size:11px}#root header nav a[data-link=social]:after{display:none}}
-@media(prefers-reduced-motion:reduce){#root header *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#root :is(header,.site-footer) *{animation:none!important;transition:none!important}}
       `}</style>
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <a

@@ -5,7 +5,17 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-mist-100/[0.06] bg-ink-950">
+    <footer className="site-footer border-t border-mist-100/[0.06] bg-ink-950">
+      <style>{`
+        #root>div>footer.site-footer{background:linear-gradient(110deg,#10150f,#090c09 55%,#12180e);border-top:1px solid #c0ff4233}
+        #root .site-footer a{width:fit-content}
+        #root .site-footer a[data-link]{font:500 13px var(--mono)}
+        #root .site-footer a[data-link=section]{padding:9px 14px;margin-left:-14px}
+        #root .site-footer a[data-link=social]{padding:12px 17px;min-width:145px;justify-content:space-between;font-weight:700}
+        #root .site-footer h3{color:var(--lime)}
+        .site-footer .font-display svg{transition:transform .35s,filter .35s}
+        .site-footer .font-display:is(:hover,:focus-visible) svg{transform:rotate(-14deg);filter:drop-shadow(0 0 5px #bcff44)}
+      `}</style>
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
@@ -23,10 +33,15 @@ export default function Footer() {
 
           <div>
             <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-mist-500">Navigate</h3>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-1">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="text-sm text-mist-400 transition-colors hover:text-signal-bright">
+                  <a href={item.href} data-link="section"
+                    aria-current={location.hash===item.href && ["#certificates","#hall-of-fame"].includes(item.href)?"true":undefined}
+                    onPointerMove={e=>{
+                      const link=e.currentTarget;
+                      link.style.setProperty("--spot",e.clientX-link.getBoundingClientRect().left+"px");
+                    }} className="text-sm text-mist-400 transition-colors hover:text-signal-bright">
                     {item.label}
                   </a>
                 </li>
@@ -40,6 +55,7 @@ export default function Footer() {
               <li>
                 <a
                   href={profile.links.linkedin}
+                  data-link="social"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-mist-400 transition-colors hover:text-signal-bright"
@@ -51,6 +67,7 @@ export default function Footer() {
               <li>
                 <a
                   href={profile.links.youtube}
+                  data-link="social"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-mist-400 transition-colors hover:text-signal-bright"
