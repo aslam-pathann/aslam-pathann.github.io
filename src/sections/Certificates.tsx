@@ -1,0 +1,83 @@
+import { useRef, useState } from "react";
+import { Award, Maximize2, ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { hallOfFame } from "../data/content";
+
+const awards = [
+  {name:"SaveMySalary", site:"savemysalary.com", file:"salary", date:"Oct 2026", issuer:"Heap Cortex"},
+  {name:"CyberDudeBivash", site:"cyberdudebivash.in", file:"cyber", date:"16 Nov 2026", issuer:"AI Security Hub"},
+  {name:"Quick Heal", site:"www.quickheal.co.in", file:"quick", date:"14 Oct 2026", issuer:"Quick Heal Technologies"}
+];
+const url = (file:string)=> "./certificates/"+file+".webp";
+
+export default function Certificates(){
+  const [index,setIndex]=useState(0);
+  const viewer=useRef<HTMLDialogElement>(null);
+  const current=awards[index];
+  const change=(by:number)=>setIndex(i=>(i+by+awards.length)%awards.length);
+  return <section id="certificates">
+    <style>{`
+    @media(min-width:768px) and (max-width:1160px){
+      #root header nav a[data-link=section]{padding-inline:5px;font-size:11px}
+      #root header nav{padding-inline:10px}
+      #root header nav ul{gap:0}
+      #root header nav>a span{display:none}
+      #root header nav a[data-link=social]{padding:9px}
+    }
+    #root main #certificates{padding:118px 5% 52px;background:radial-gradient(ellipse at 80% 0%,#24361066,transparent 50%),#090b09;scroll-margin:0}
+    .certs{max-width:1120px;margin:auto}
+    .certs h1{font:700 clamp(40px,6vw,76px)/1.1 var(--display-face);letter-spacing:-.04em;margin:12px 0 32px}
+    .certs small,.certs time{font:500 12px var(--mono);color:var(--lime)}
+    .certs small{display:flex;align-items:center;gap:10px;letter-spacing:.14em}
+    .cert-grid{display:grid;grid-template-columns:1fr 1fr .9fr;gap:18px}
+    .cert-card{background:linear-gradient(140deg,#1b2118,#0f120f);border:1px solid #37402f;border-radius:14px;padding:16px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s;min-width:0}
+    .cert-card:is(:hover,:focus-within){transform:translateY(-4px);border-color:var(--lime);box-shadow:0 12px 36px #baff4110}
+    .cert-pic{position:relative;overflow:hidden;display:grid;place-items:center;background:#070906;border-radius:7px;cursor:zoom-in;height:clamp(210px,22vw,286px)}
+    .cert-pic img{position:absolute;width:100%;height:100%;object-fit:contain;transition:transform .4s;transform:scale(.96)}
+    .cert-card:hover img{transform:scale(1)}
+    .cert-pic:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff60,transparent 70%);transform:translateX(-100%);transition:transform .7s}
+    .cert-pic:hover:after{transform:translateX(100%)}
+    .certs time{display:block;margin:20px 0 5px;color:#eac477}
+    .cert-card h3{font-size:clamp(21px,2.1vw,28px);font-weight:700;line-height:1.2}
+    .cert-card p{font-size:14px;color:#bcc5b7;margin:4px 0 12px}
+    .cert-card a,.certs dialog a,.cert-row{display:flex;align-items:center;gap:7px;font:500 13px var(--mono);color:#ccdabf}
+    .cert-card a{margin-top:auto;overflow-wrap:anywhere}
+    .certs a:hover{color:var(--lime)}
+    .cert-open,.certs dialog button{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--lime);border:1px solid #baff4259;padding:13px;border-radius:6px;font:600 13px var(--mono);transition:.24s}
+    .cert-open{margin-top:20px}
+    .cert-open:is(:hover,:focus-visible),.certs dialog button:hover{background:var(--lime);color:#081004;box-shadow:0 0 22px #bfff4229}
+    .cert-row{margin-top:12px;justify-content:space-between;border-bottom:1px solid #30362b;padding:14px 0;flex-wrap:wrap}
+    .certs dialog{margin:auto;background:#0d110c;color:white;width:min(96vw,1280px);max-height:95dvh;padding:16px;border:1px solid #53702b;border-radius:12px}
+    .certs dialog::backdrop{background:#020402e8;backdrop-filter:blur(7px)}
+    .certs dialog img{width:100%;height:calc(93dvh - 164px);object-fit:contain}
+    .certs dialog .cert-row{margin:0;padding:6px 0;border:none}
+    body:has(.certs dialog[open]){overflow:hidden}
+    @media(max-width:900px){.cert-grid{grid-template-columns:1fr 1fr}.cert-card:last-child .cert-pic{height:360px}}
+    @media(max-width:620px){.cert-grid{grid-template-columns:1fr}.cert-pic{height:auto;aspect-ratio:1.5}.cert-card:last-child .cert-pic{height:auto;aspect-ratio:.71}.certs dialog{padding:8px}}
+    `}</style>
+    <div className="certs">
+      <small><Award size={18}/> RESPONSIBLE DISCLOSURE</small>
+      <h1>Certificates<span style={{color:"var(--lime")}}>.</span></h1>
+      <div className="cert-grid">{awards.map((item,i)=>{
+        const open=()=>{setIndex(i);viewer.current?.showModal()};
+        return <article className="cert-card" key={item.file}>
+          <button className="cert-pic" onClick={open} aria-label={"Enlarge "+item.name}><img src={url(item.file)} alt={item.name+" certificate of appreciation for Pathan Aslam"}/></button>
+          <time>{item.date}</time><h3>{item.name}</h3><p>{item.issuer}</p>
+          <a href={"https://"+item.site+"/"} target="_blank" rel="noopener noreferrer">{item.site}<ArrowUpRight size={15}/></a>
+          <button className="cert-open" onClick={open}><Maximize2 size={16}/> View certificate</button>
+        </article>
+      })}</div>
+      <div className="mt-12"><small>MORE CERTIFICATES</small>
+      {hallOfFame.filter(e=>e.cta==="View Certificate").map(e=><a key={e.href} href={e.href} target="_blank" rel="noopener noreferrer" className="cert-row">{e.org}<span>View certificate ↗</span></a>)}</div>
+      <dialog ref={viewer} aria-label="Certificate viewer" onKeyDown={e=>{
+        if(e.key==="ArrowRight")change(1);
+        if(e.key==="ArrowLeft")change(-1);
+      }}>
+        <div className="cert-row"><strong aria-live="polite">{current.name} · {index+1}/3</strong><button aria-label="Close" onClick={()=>viewer.current?.close()}><X size={18}/></button></div>
+        <img src={url(current.file)} alt={current.name+" certificate for Pathan Aslam"}/>
+        <div className="cert-row"><button aria-label="Previous" onClick={()=>change(-1)}><ChevronLeft size={18}/></button>
+        <a href={url(current.file)} target="_blank" rel="noopener noreferrer">Full size ↗</a>
+        <button aria-label="Next" onClick={()=>change(1)}><ChevronRight size={18}/></button></div>
+      </dialog>
+    </div>
+  </section>
+}

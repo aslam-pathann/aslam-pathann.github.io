@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from "react";
+import Certificates from "./sections/Certificates";
 import Navbar from "./components/Navbar";
 import Atmosphere from "./components/Atmosphere";
 import ScrollProgress from "./components/ScrollProgress";
@@ -18,7 +19,7 @@ import YouTubeSection from "./sections/YouTubeSection";
 import Contact from "./sections/Contact";
 
 const homeTitle = document.title;
-const isGallery = () => window.location.hash === "#hall-of-fame";
+const isGallery = () => ["#hall-of-fame","#certificates"].includes(location.hash) ? location.hash : "";
 
 function useSmoothScroll() {
   useLayoutEffect(() => {
@@ -103,7 +104,7 @@ export default function App() {
   }, []);
 
   useLayoutEffect(() => {
-    document.title = gallery ? "Hall of Fame | Pathan Aslam" : homeTitle;
+    document.title = gallery === "#certificates" ? "Certificates | Pathan Aslam" : gallery ? "Hall of Fame | Pathan Aslam" : homeTitle;
     const destination = document.getElementById(window.location.hash.slice(1));
     if (gallery || !destination) window.scrollTo({top:0,behavior:"instant"});
     else destination.scrollIntoView({behavior:"instant"});
@@ -111,7 +112,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-ink-950">
       <a
-        href={gallery ? "#hall-of-fame" : "#main-content"}
+        href={gallery || "#main-content"}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-signal focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-ink-950"
       >
         Skip to main content
@@ -119,7 +120,7 @@ export default function App() {
 
       <ScrollProgress />
       <Atmosphere />
-      <Navbar key={gallery ? "gallery" : "portfolio"} />
+      <Navbar key={gallery || "portfolio"} />
 
       <main id="main-content">
         {gallery ? <>
@@ -129,7 +130,7 @@ export default function App() {
             .return-home{display:block;width:fit-content;margin:0 auto 56px;color:var(--lime);font:500 14px var(--mono);padding:14px 20px;border:1px solid var(--edge);border-radius:5px}
             .return-home:hover{border-color:var(--lime)}
           `}</style>
-          <HallOfFame />
+          {gallery === "#certificates" ? <Certificates /> : <HallOfFame />}
           <a className="return-home" href="#home">← Back to portfolio</a>
         </> : <>
         <Hero />

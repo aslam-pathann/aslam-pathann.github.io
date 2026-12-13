@@ -25,6 +25,7 @@ export const nav = [
   { label: "Arsenal", href: "#arsenal" },
   { label: "Security Focus", href: "#focus" },
   { label: "Hall of Fame", href: "#hall-of-fame" },
+  { label: "Certificates", href: "#certificates" },
   { label: "Contact", href: "#contact" },
 ];
 
