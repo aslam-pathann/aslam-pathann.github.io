@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ArrowUpRight, Search, Trophy } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
+import logos from "../data/recognitionLogos";
 import SectionHeading from "../components/SectionHeading";
 import { hallOfFame } from "../data/content";
 
@@ -28,8 +29,9 @@ export default function HallOfFame() {
       .honor:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(240px at var(--x,50%) var(--y,50%),currentColor,transparent);opacity:0;transition:opacity .3s}
       .honor:hover:before,.honor:focus-visible:before{opacity:.14}
       .honor:hover,.honor:focus-visible{transform:translateY(-5px);border-color:currentColor;box-shadow:0 15px 32px #0006}
-      .honor .mark{display:grid;place-items:center;width:44px;height:44px;border:1px solid currentColor;border-radius:14px;background:#ffffff06;transition:transform .3s}
-      .honor:hover .mark{transform:rotate(-9deg) scale(1.08)}
+      #root #hall-of-fame .honor .mark{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:#fff;border:1px solid #ffffff88;box-shadow:0 4px 16px #0004;transition:transform .3s,box-shadow .3s}
+      .mark img{width:42px;height:42px;object-fit:contain;border-radius:8px}
+      #root #hall-of-fame .honor:is(:hover,:focus-visible) .mark{transform:translateY(-2px) scale(1.07);box-shadow:0 0 20px #c0ff4238}
       .honor h3{margin:18px 0 3px;font:600 23px 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#f1f7ff;overflow-wrap:anywhere}
       .honor small{font:12px monospace;color:#adbed3;overflow-wrap:anywhere}
       .honor footer{border-top:1px solid #abcfff22;margin-top:20px;padding-top:15px;font:500 13px Inter,sans-serif}
@@ -55,7 +57,7 @@ export default function HallOfFame() {
                 node.style.setProperty("--x",event.clientX-rect.left+"px");
                 node.style.setProperty("--y",event.clientY-rect.top+"px");
               }}>
-              <div className="honors-row"><span className="mark"><Trophy size={22}/></span>
+              <div className="honors-row"><span className="mark"><img src={logos[e.domain.replace(/^help\./,"")]} alt="" width="42" height="42" /></span>
                 <small>{e.reports ? e.reports+(e.reports===1?" report":" reports") : "Hall of Fame"}</small>
               </div>
               <h3>{e.org}</h3><small>{e.domain}</small>

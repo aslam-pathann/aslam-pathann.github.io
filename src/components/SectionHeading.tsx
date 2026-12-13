@@ -66,8 +66,7 @@ export default function SectionHeading({
         <span className="accent-line" />
         {eyebrow}
       </div>
-      {eyebrow === "Recognition" ? <h2 className="mt-3 font-display text-3xl font-semibold text-mist-100 sm:text-4xl text-balance">{title}</h2> :
-        <TypedHeading title={title} className="mt-3 font-display text-3xl font-semibold text-mist-100 sm:text-4xl text-balance" />}
+      <TypedHeading title={title} className="mt-3 font-display text-3xl font-semibold text-mist-100 sm:text-4xl text-balance" />
       {subtitle && (
         <p
           className={`mt-2.5 max-w-2xl text-mist-400 ${align === "center" ? "mx-auto" : ""}`}
