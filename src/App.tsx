@@ -1,3 +1,4 @@
+import Letters from "./sections/Letters";
 import { useLayoutEffect, useState } from "react";
 import Certificates from "./sections/Certificates";
 import Navbar from "./components/Navbar";
@@ -19,7 +20,7 @@ import YouTubeSection from "./sections/YouTubeSection";
 import Contact from "./sections/Contact";
 
 const homeTitle = document.title;
-const isGallery = () => ["#hall-of-fame","#certificates"].includes(location.hash) ? location.hash : "";
+const isGallery = () => ["#appreciation-letters","#hall-of-fame","#certificates"].includes(location.hash) ? location.hash : "";
 
 function useSmoothScroll() {
   useLayoutEffect(() => {
@@ -104,7 +105,7 @@ export default function App() {
   }, []);
 
   useLayoutEffect(() => {
-    document.title = gallery === "#certificates" ? "Certificates | Pathan Aslam" : gallery ? "Hall of Fame | Pathan Aslam" : homeTitle;
+    document.title = gallery === "#appreciation-letters" ? "Appreciation Letters | Pathan Aslam" : gallery === "#certificates" ? "Certificates | Pathan Aslam" : gallery ? "Hall of Fame | Pathan Aslam" : homeTitle;
     const destination = document.getElementById(window.location.hash.slice(1));
     if (gallery || !destination) window.scrollTo({top:0,behavior:"instant"});
     else destination.scrollIntoView({behavior:"instant"});
@@ -130,7 +131,7 @@ export default function App() {
             .return-home{display:block;width:fit-content;margin:0 auto 56px;color:var(--lime);font:500 14px var(--mono);padding:14px 20px;border:1px solid var(--edge);border-radius:5px}
             .return-home:hover{border-color:var(--lime)}
           `}</style>
-          {gallery === "#certificates" ? <Certificates /> : <HallOfFame />}
+          {gallery === "#appreciation-letters" ? <Letters /> : gallery === "#certificates" ? <Certificates /> : <HallOfFame />}
           <a className="return-home" href="#home">← Back to portfolio</a>
         </> : <>
         <Hero />

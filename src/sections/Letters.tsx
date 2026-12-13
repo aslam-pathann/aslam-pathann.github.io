@@ -1,0 +1,47 @@
+const letters = [
+  ["DSCI","Data Security Council of India","dsci.in","dsci"],
+  ["Whir","Whir Inc.","getwhir.com","whir"],
+  ["PodBanter","15March LLC","podbanter.com","podbanter"]
+];
+
+export default function Letters() {
+  return <section id="appreciation-letters">
+    <style>{`
+      #root main #appreciation-letters{padding:124px 5% 68px;scroll-margin:0;background:radial-gradient(ellipse at 25% 0%,#23361177,transparent 55%),#090b09}
+      .letters{max-width:1180px;margin:auto;color:#f5f7f0}
+      .letters small,.letters a{font:500 13px var(--mono);color:var(--lime)}
+      .letters small{letter-spacing:.14em}
+      #root .letters h1{font-size:clamp(36px,6vw,76px);line-height:1.08;letter-spacing:-.05em;margin:14px 0 38px}
+      .letters h1 span{color:var(--lime)}
+      .letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+      .letter-grid article{padding:15px;border:1px solid #ffffff24;border-radius:18px;background:#101410;transition:.35s}
+      .letter-grid article:is(:hover,:focus-within){transform:translateY(-6px);border-color:var(--lime);box-shadow:0 14px 38px #a6ff2917}
+      .letter-preview{display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(#374633,#191f19);border-radius:10px;padding:25px;height:360px}
+      .letter-preview img{height:310px;max-width:100%;object-fit:contain;transition:.48s;filter:drop-shadow(0 10px 12px #0008)}
+      .letter-grid article:is(:hover,:focus-within) img{transform:scale(1.07) rotate(-1deg)}
+      .letter-preview:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff7,transparent 65%);transform:translateX(-110%)}
+      article:is(:hover,:focus-within) .letter-preview:after{transform:translateX(110%);transition:.8s}
+      #root .letters h3{font-size:25px;margin:19px 4px 4px}
+      .letters p{color:#b9c4b7;font-size:14px;margin:0 4px 12px}
+      .letters a:hover{text-decoration:underline}
+      #root .letters .letter-open{display:flex;justify-content:space-between;padding:14px;margin-top:20px;border-radius:8px;background:var(--lime);color:#101410;font-weight:700;transition:.25s}
+      #root .letters .letter-open:hover{background:#e1ffa8;text-decoration:none}
+      @media(prefers-reduced-motion:reduce){.letters *,.letters *:after{transition:none!important;transform:none!important}.letter-preview:after{display:none}}
+    `}</style>
+    <div className="letters">
+      <small>SECURITY RESEARCH / 03 LETTERS</small>
+      <h1>Appreciation <span>Letters.</span></h1>
+      <div className="letter-grid">{letters.map(([name,issuer,domain,file])=>{
+        const pdf = "./letters/"+file+".pdf";
+        return <article key={file}>
+          <a className="letter-preview" href={pdf} target="_blank" rel="noopener noreferrer">
+            <img src={"./letters/"+file+".webp"} alt={name+" appreciation letter for Pathan Aslam"}/>
+          </a>
+          <h3>{name}</h3><p>{issuer}</p>
+          <a href={"https://"+domain+"/"} target="_blank" rel="noopener noreferrer">{domain} ↗</a>
+          <a className="letter-open" href={pdf} target="_blank" rel="noopener noreferrer" aria-label={"View "+name+" letter PDF"}>View letter <span>PDF ↗</span></a>
+        </article>
+      })}</div>
+    </div>
+  </section>
+}

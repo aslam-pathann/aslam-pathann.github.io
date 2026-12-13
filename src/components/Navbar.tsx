@@ -88,7 +88,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => (
             <li key={item.href}>
               <a
@@ -111,7 +111,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <a
             data-link="social" href={profile.links.linkedin}
             target="_blank"
@@ -129,7 +129,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-mist-100/15 text-mist-100 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-mist-100/15 text-mist-100 lg:hidden"
         >
           {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -137,7 +137,7 @@ export default function Navbar() {
 
       <div
         id="mobile-nav" aria-hidden={!open}
-        className={`md:hidden overflow-hidden border-b border-mist-100/[0.07] bg-ink-950/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 ${
+        className={`lg:hidden overflow-hidden border-b border-mist-100/[0.07] bg-ink-950/95 backdrop-blur-xl transition-[max-height,opacity] duration-300 ${
           open ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >

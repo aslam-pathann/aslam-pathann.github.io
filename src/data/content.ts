@@ -26,6 +26,7 @@ export const nav = [
   { label: "Security Focus", href: "#focus" },
   { label: "Hall of Fame", href: "#hall-of-fame" },
   { label: "Certificates", href: "#certificates" },
+  { label: "Letters", href: "#appreciation-letters" },
   { label: "Contact", href: "#contact" },
 ];
 

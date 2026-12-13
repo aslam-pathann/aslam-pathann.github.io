@@ -37,7 +37,7 @@ export default function Footer() {
               {nav.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} data-link="section"
-                    aria-current={location.hash===item.href && ["#certificates","#hall-of-fame"].includes(item.href)?"true":undefined}
+                    aria-current={location.hash===item.href && ["#appreciation-letters","#certificates","#hall-of-fame"].includes(item.href)?"true":undefined}
                     onPointerMove={e=>{
                       const link=e.currentTarget;
                       link.style.setProperty("--spot",e.clientX-link.getBoundingClientRect().left+"px");
