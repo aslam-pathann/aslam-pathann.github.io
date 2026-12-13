@@ -31,7 +31,36 @@ export default function HallOfFame() {
       .honor:hover,.honor:focus-visible{transform:translateY(-5px);border-color:currentColor;box-shadow:0 15px 32px #0006}
       #root #hall-of-fame .honor .mark{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:#fff;border:1px solid #ffffff88;box-shadow:0 4px 16px #0004;transition:transform .3s,box-shadow .3s}
       .mark img{width:42px;height:42px;object-fit:contain;border-radius:8px}
-      #root #hall-of-fame .honor:is(:hover,:focus-visible) .mark{transform:translateY(-2px) scale(1.07);box-shadow:0 0 20px #c0ff4238}
+      #root #hall-of-fame .honor .mark{
+        position:relative;isolation:isolate;overflow:visible;
+        transition:transform .26s cubic-bezier(.2,.8,.25,1),box-shadow .32s;
+      }
+      .honor .mark::before,.honor .mark::after{
+        content:"";position:absolute;pointer-events:none;opacity:0;transition:opacity .25s;
+      }
+      .honor .mark::before{
+        inset:-6px;border-radius:19px;padding:2px;
+        background:conic-gradient(from var(--halo,0deg),#c0ff4222 10%,#c0ff42 23%,white 25%,#c0ff4222 26% 60%,#62ffcc 73%,white 75%,#c0ff4222 76%);
+        -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+        mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+        mask-composite:exclude;
+      }
+      .honor .mark::after{
+        inset:0;border-radius:inherit;background:linear-gradient(112deg,transparent 38%,#ffffffa8 50%,transparent 62%) 110% 0/280% 100% no-repeat;
+      }
+      @property --halo{syntax:"<angle>";inherits:false;initial-value:0deg}
+      @keyframes logoOrbit{to{--halo:360deg}}
+      @keyframes logoGlint{from{background-position:110% 0}to{background-position:-10% 0}}
+      #root #hall-of-fame .honor:is(:hover,:focus-visible,:active) .mark{
+        transform:perspective(320px) translateY(-2px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.12);
+        box-shadow:0 0 16px #bcff424d,0 8px 34px #91ff3438;
+      }
+      .honor:is(:hover,:focus-visible,:active) .mark::before{opacity:1;animation:logoOrbit 2.8s linear infinite}
+      .honor:is(:hover,:focus-visible,:active) .mark::after{opacity:1;animation:logoGlint .78s ease-out forwards}
+      @media(prefers-reduced-motion:reduce){
+        .honor .mark::before,.honor .mark::after{animation:none!important}
+        .honor .mark::after{display:none}
+      }
       .honor h3{margin:18px 0 3px;font:600 23px 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#f1f7ff;overflow-wrap:anywhere}
       .honor small{font:12px monospace;color:#adbed3;overflow-wrap:anywhere}
       .honor footer{border-top:1px solid #abcfff22;margin-top:20px;padding-top:15px;font:500 13px Inter,sans-serif}
@@ -54,6 +83,10 @@ export default function HallOfFame() {
               style={{color:"var(--lime)"}}
               onPointerMove={event=>{
                 const node=event.currentTarget, rect=node.getBoundingClientRect();
+                if(event.pointerType==="mouse"){
+                  node.style.setProperty("--rx",(0.5-(event.clientY-rect.top)/rect.height)*18+"deg");
+                  node.style.setProperty("--ry",((event.clientX-rect.left)/rect.width-0.5)*22+"deg");
+                }
                 node.style.setProperty("--x",event.clientX-rect.left+"px");
                 node.style.setProperty("--y",event.clientY-rect.top+"px");
               }}>
