@@ -1,51 +1,75 @@
+import { useEffect, useRef } from "react";
 import { hallOfFame, profile } from "../data/content";
 
-function Scanner(){
-  return <div className="scanner" aria-hidden="true" onPointerMove={e=>{
-    const box=e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--dx",((e.clientX-box.left)/box.width-.5)*24+"px");
-    e.currentTarget.style.setProperty("--dy",((e.clientY-box.top)/box.height-.5)*24+"px");
-  }} onPointerLeave={e=>{e.currentTarget.style.removeProperty("--dx");e.currentTarget.style.removeProperty("--dy")}}>
-    <svg viewBox="0 0 540 540" fill="none" stroke="currentColor">
-      <defs>
-        <linearGradient id="shell" x2="1" y2="1">
-          <stop stopColor="#efffa3"/><stop offset=".3" stopColor="#bbff32"/><stop offset="1" stopColor="#4f9008"/>
-        </linearGradient>
-        <pattern id="etch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-          <path d="M0 0V6" stroke="#091407" strokeWidth="2"/>
-        </pattern>
-        <linearGradient id="laser"><stop stopColor="#cdff40" stopOpacity="0"/><stop offset=".5" stopColor="white"/><stop offset="1" stopColor="#cdff40" stopOpacity="0"/></linearGradient>
-      </defs>
-      <g opacity=".35">
-        <circle cx="270" cy="270" r="228" strokeDasharray="1 7" strokeWidth="9"/>
-        <circle cx="270" cy="270" r="211"/>
-        <circle cx="270" cy="270" r="154" strokeDasharray="3 5"/>
-        <path d="M270 8V532M8 270H532" strokeDasharray="4 6"/>
+function Earth(){
+  const ref=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{
+    const canvas=ref.current;
+    const c=canvas?.getContext("2d");
+    if(!canvas || !c) return;
+    // Simplified continental outlines in longitude and latitude.
+    c.resetTransform();
+    const land=new Path2D(`
+      M-17 15L-10 31L10 37L32 31L43 11L51 12L43 -2L40 -16L34 -25L28 -34L18 -35L11 -17L8 4L-7 5Z
+      M44 -13L50 -12L47 -25L43 -25Z
+      M-10 36L-9 44L-2 44L-5 49L10 55L18 54L28 60L19 66L11 57L5 60L15 68L30 71L42 66L65 72L71 66L100 78L115 72L128 73L145 69L162 70L180 66L174 61L160 60L157 51L151 61L138 54L142 46L130 42L128 35L123 40L118 38L123 30L119 24L107 20L109 11L105 9L100 15L104 2L99 6L96 16L90 23L80 8L76 9L70 23L60 25L49 30L56 22L51 16L44 12L35 30L26 37L22 36L19 41L14 45L17 38L9 44L2 42L-1 37Z
+      M-6 50L-3 59L1 52Z M-11 51L-9 55L-6 54L-6 51Z M130 31L140 39L145 45L141 35Z
+      M95 6L106 -5L114 -7L104 -7Z M108 1L118 7L119 -4L112 -4Z M120 19L126 8L122 6Z M130 -2L151 -6L146 -10Z
+      M113 -22L122 -17L131 -11L138 -16L143 -10L154 -27L148 -38L133 -32L115 -35Z M166 -46L178 -36L174 -43Z
+      M-168 66L-155 72L-133 69L-120 73L-101 71L-91 74L-79 70L-95 60L-83 53L-77 63L-54 51L-67 47L-75 40L-81 31L-80 25L-85 30L-96 29L-96 19L-87 22L-89 15L-78 8L-84 8L-104 19L-117 32L-124 42L-124 50L-143 60L-164 55L-157 62Z
+      M-80 8L-70 12L-52 4L-49 -1L-35 -7L-41 -21L-53 -34L-67 -55L-74 -51L-71 -20L-81 -5Z
+      M-73 78L-52 83L-16 80L-25 68L-45 60L-52 68Z M-24 64L-16 67L-13 64Z`);
+    const points:number[][]=[];
+    const rad=Math.PI/180;
+    for(let lat=-78;lat<82;lat+=1.55){
+      const r=Math.cos(lat*rad);
+      for(let lon=-180;lon<180;lon+=1.55/r){
+        if(lat<-70 || c.isPointInPath(land,lon,lat))
+          points.push([r*Math.sin(lon*rad),-Math.sin(lat*rad),r*Math.cos(lon*rad)]);
+      }
+    }
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+    let frame=0,last=0,angle=.64;
+    const draw=(now=0)=>{
+      if(!reduced.matches) frame=requestAnimationFrame(draw);
+      if(now && now-last<40)return;
+      angle+=Math.min(60,now-last)*.00015;
+      last=now;
+      const sin=Math.sin(angle),cos=Math.cos(angle);
+      c.setTransform(2,0,0,2,360,360);
+      c.clearRect(-180,-180,360,360);
+      c.rotate(-.22);
+      c.fillStyle="#c7ff65";
+      for(const [x,y,z] of points){
+        const depth=x*sin+z*cos;
+        if(depth<=0)continue;
+        c.globalAlpha=.36+.64*depth;
+        c.beginPath();c.arc((x*cos-z*sin)*178,y*178,.65+depth,0,7);c.fill();
+      }
+    };
+    const reset=()=>{cancelAnimationFrame(frame);last=0;draw()};
+    reset();
+    reduced.addEventListener("change",reset);
+    return ()=>{cancelAnimationFrame(frame);reduced.removeEventListener("change",reset)};
+  },[]);
+  return <div className="scanner" role="img" aria-label="Earth surrounded by Bug Hunter and Web Security Researcher">
+    <canvas ref={ref} width="720" height="720"/>
+    <svg viewBox="0 0 540 540" fill="none" aria-hidden="true">
+      <defs><path id="earth-ring" d="M45 270a225 225 0 1 1 450 0a225 225 0 1 1 -450 0"/></defs>
+      <g stroke="#c0ff42">
+        <circle cx="270" cy="270" r="258" opacity=".45" strokeDasharray="1 7" strokeWidth="6"/>
+        <circle cx="270" cy="270" r="202" opacity=".32"/>
+        <g opacity=".15" transform="rotate(-12.6 270 270)">
+          {[45,95,140,178].map(r=><ellipse key={r} cx="270" cy="270" rx={r} ry="178"/>)}
+          {[-135,-90,-45,0,45,90,135].map(y=><path key={y} d={'M'+(270-Math.sqrt(178**2-y*y))+' '+(270+y)+'h'+2*Math.sqrt(178**2-y*y)}/>)}
+        </g>
       </g>
-      <g className="rotor">
-        <circle cx="270" cy="270" r="238" strokeDasharray="155 218.85" strokeWidth="2"/>
-        <circle cx="270" cy="270" r="200" stroke="#ff8446" strokeDasharray="4 101" strokeWidth="8"/>
-        <circle cx="270" cy="32" r="5" fill="currentColor"/>
-      </g>
-      <path d="M22 68V22H68 M472 22H518V68 M518 472V518H472 M68 518H22V472" strokeWidth="2"/>
-      <g className="beetle">
-      {[1,-1].map(side=><g key={side} transform={'translate(270 270) scale('+side+' 1)'}>
-        <path d="M19 -98L37 -141L78 -164M61 -46L116 -80L124 -121M83 5L142 -14L176 10M78 68L131 103L145 154" strokeWidth="5"/>
-        <path d="M62 -40L111 -66L120 -90 M88 15L140 -2L160 12 M73 77L123 108L134 141" strokeWidth="2" opacity=".65"/>
-        {[[78,-164],[124,-121],[176,10],[145,154],[142,-14],[131,103]].map(([x,y])=><circle key={x} cx={x} cy={y} r="5" fill="#0a1006" strokeWidth="3"/>)}
-        <path d="M3 -114Q42 -114 47 -83L4 -73Z" fill="#1f3216" strokeWidth="2"/>
-        <path d="M11 -98L32 -103L28 -92L11 -88Z" fill="#ff8544" stroke="none"/>
-        <path d="M4 -65L49 -75L75 -49L79 -27L7 -41Z" fill="url(#shell)"/>
-        <path d="M9 -30L82 -14Q107 93 10 148L4 116Z" fill="url(#shell)" strokeWidth="2"/>
-        <path d="M27 -20L80 -10Q95 62 41 113L58 65L56 14Z" fill="url(#etch)" stroke="none"/>
-        <path d="M15 94L39 67V30L19 7V-9M18 66L27 55V37L18 27" stroke="#132007" strokeWidth="4"/>
-        <circle cx="19" cy="-8" r="5" fill="#132007"/>
-        <path d="M86 -24L59 -81L39 -86" stroke="#f0ffbc" strokeWidth="2"/>
-      </g>)}
-      </g>
-      <path className="laser" d="M32 270H508" stroke="url(#laser)" strokeWidth="2"/>
-      <g fill="currentColor" stroke="none" fontSize="12" fontFamily="monospace" letterSpacing="2">
-        <text x="38" y="48">FIG. 01</text><text x="395" y="502">BUG HUNTER</text>
+      <g className="rotor" fill="currentColor">
+        <text textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="22" letterSpacing="5">
+          <textPath href="#earth-ring" startOffset="25%">BUG HUNTER</textPath>
+          <textPath href="#earth-ring" startOffset="75%" fill="#efffdc">WEB SECURITY RESEARCHER</textPath>
+        </text>
+        <circle cx="37" cy="270" r="5"/><circle cx="503" cy="270" r="5"/>
       </g>
     </svg>
   </div>
@@ -84,12 +108,14 @@ const theme = `
 .hunt-links a{padding:15px 19px;border:1px solid #515846;border-radius:4px;transition:.22s}
 .hunt-links a:first-child{background:var(--lime);color:#0a1005;border-color:var(--lime);font-weight:700}
 .hunt-links a:hover{transform:translateY(-3px);box-shadow:0 0 25px #baff4229;border-color:var(--lime)}
-.scanner{color:var(--lime);background:radial-gradient(circle,#8eff121a,transparent 68%)}
+.scanner canvas{position:absolute;inset:16.6667%;width:66.6666%;height:66.6666%;border-radius:50%;background:radial-gradient(circle at 32% 25%,#205977,#092c43 47%,#020916 76%);box-shadow:inset 3px 2px 14px #6cf5ff88,0 0 35px #1ebbb64a;border:1px solid #70efe9}
+.scanner svg{position:relative}
+.scanner{position:relative;color:var(--lime);background:radial-gradient(circle,#8eff121a,transparent 68%)}
 .scanner svg{width:100%;display:block}
 .rotor{transform-origin:center;animation:huntSpin 34s linear infinite}
-.beetle{transform:translate(var(--dx,0),var(--dy,0));transition:transform .35s ease-out;filter:drop-shadow(0 0 10px #abff2130)}
-.laser{animation:sweep 5s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px #aeff00)}
-@keyframes sweep{from{transform:translateY(-170px)}to{transform:translateY(170px)}}
+
+
+
 @keyframes huntSpin{to{transform:rotate(360deg)}}
 @keyframes blinkCursor{50%{opacity:0}}
 .readout{grid-template-columns:repeat(3,1fr);border-top:1px solid #414734}
@@ -112,7 +138,7 @@ const theme = `
 #root :focus-visible{outline-color:var(--lime)}
 @media(max-width:960px){.hunt{grid-template-columns:54% 46%}#home h1{font-size:8.9vw}.readout a{flex-direction:column;gap:5px}#root header nav ul a{padding-inline:8px;font-size:12px}}
 @media(max-width:740px){#root #home{padding-top:78px}.hunt{grid-template-columns:100%;padding:24px 0;gap:22px}.scanner{width:min(100%,430px);justify-self:center}#home h1{font-size:min(19vw,100px);margin:22px 0}#home p{font-size:15px}.hunt-links a{padding:13px 11px;font-size:12px}.readout b{font-size:16px}.readout a{font-size:10px;text-align:center}.call-sign{font-size:11px}#root #about p.text-lg{padding-left:14px;font-size:15px}}
-@media(prefers-reduced-motion:reduce){.rotor,.laser,#home h2:after{animation:none!important}.beetle{transform:none}}
+@media(prefers-reduced-motion:reduce){.rotor,#home h2:after{animation:none!important}}
 #root header a.bg-signal{color:#101608}
 `;
 
@@ -131,7 +157,7 @@ export default function Hero(){
           <a href="#arsenal">Toolkit</a>
         </div>
       </div>
-      <Scanner />
+      <Earth />
     </div>
     <div className="readout">
       <a href="#hall-of-fame"><b>{hallOfFame.length}</b> Organizations</a>
