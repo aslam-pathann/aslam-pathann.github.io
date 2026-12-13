@@ -2,7 +2,10 @@ import { useRef, useState } from "react";
 import { Award, Maximize2, ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { hallOfFame } from "../data/content";
 
-const awards: {name:string; site?:string; file:string; date:string; issuer:string}[] = [
+const awards: {name:string; site?:string; id?:string; file:string; date:string; issuer:string}[] = [
+  {name:"Zee Entertainment",file:"zee",date:"17 Jul 2026",issuer:"Responsible Disclosure Program",id:"88a703e9-1925-4bfd-8507-aca6d1e58962"},
+  {name:"Sir Ganga Ram Hospital",file:"sir",date:"27 Apr 2025",issuer:"Responsible Vulnerability Disclosure Program",id:"add50183-39f6-4100-a504-a1ba3429f78a"},
+  {name:"DS Group",file:"ds",date:"28 Jan 2025",issuer:"Certificate Research Program",id:"29f808fa-6661-4165-9c70-dd8f5a99b588"},
   {name:"SaveMySalary", site:"savemysalary.com", file:"salary", date:"Oct 2026", issuer:"Heap Cortex"},
   {name:"CyberDudeBivash", site:"cyberdudebivash.in", file:"cyber", date:"16 Nov 2026", issuer:"AI Security Hub"},
   {name:"Quick Heal", site:"www.quickheal.co.in", file:"quick", date:"14 Oct 2026", issuer:"Quick Heal Technologies"},
@@ -67,7 +70,7 @@ export default function Certificates(){
         return <article className={item.file==="quick"?"cert-card portrait":"cert-card"} key={item.file}>
           <button className="cert-pic" onClick={open} aria-label={"Enlarge "+item.name}><img src={url(item.file)} alt={item.name+" certificate of appreciation for Pathan Aslam"}/></button>
           <time>{item.date}</time><h3>{item.name}</h3><p>{item.issuer}</p>
-          <a href={item.site ? "https://"+item.site+"/" : hallOfFame.find(e=>e.org===item.name)?.href} target="_blank" rel="noopener noreferrer">{item.site || "Verify on Com Olho"}<ArrowUpRight size={15}/></a>
+          <a href={item.site ? "https://"+item.site+"/" : item.id ? "https://cyber.comolho.com/verify-certificate/"+item.id+"/" : hallOfFame.find(e=>e.org===item.name)?.href} target="_blank" rel="noopener noreferrer">{item.site || "Verify on Com Olho"}<ArrowUpRight size={15}/></a>
           <button className="cert-open" onClick={open}><Maximize2 size={16}/> View certificate</button>
         </article>
       })}</div>
