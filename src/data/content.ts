@@ -12,7 +12,7 @@ export const profile = {
   aboutShort:
     "Aslam Pathan is a Bug Bounty Hunter and Web & API Security Researcher who identifies security vulnerabilities and helps organizations strengthen their defenses through responsible disclosure — with a Top 1% TryHackMe ranking earned through consistent, hands-on practice.",
   aboutLong:
-    "Aslam Pathan is a Bug Bounty Hunter and Web & API Security Researcher focused on Web Application Security, API Security, Reconnaissance, Offensive Security, and responsible vulnerability disclosure. He actively develops his skills through CTFs, practical labs, and security research on TryHackMe, Hack The Box, Bugcrowd, HackerOne, and Com Olho, including a Top 1% TryHackMe ranking. His responsible disclosure research has received public recognition and Hall of Fame acknowledgements from HelloAeterna, PESCHECK, TrekMail, TATA Motors, HDFC, ixigo, Max Insurance, and ClearTax. These recognitions reflect his ongoing focus on identifying security issues, validating them safely, and responsibly helping organizations improve their security.",
+    "Aslam Pathan is a Bug Bounty Hunter and Web & API Security Researcher focused on Web Application Security, API Security, Reconnaissance, Offensive Security, and responsible vulnerability disclosure. He actively develops his skills through CTFs, practical labs, and security research on TryHackMe, Hack The Box, Bugcrowd, HackerOne, and Com Olho, including a Top 1% TryHackMe ranking. His responsible disclosure research has received public recognition and Hall of Fame acknowledgements from HelloAeterna, PESCHECK, TrekMail, TATA Motors, HDFC Life, ixigo, Max Healthcare, and ClearTax. These recognitions reflect his ongoing focus on identifying security issues, validating them safely, and responsibly helping organizations improve their security.",
   links: {
     linkedin: "https://www.linkedin.com/in/aslam-pathan/",
     youtube: "https://youtube.com/@pathanaslam1280?si=q5htlVMRd8xL7Vv4",
@@ -80,7 +80,7 @@ export const hallOfFame = [
     reports: null,
   },
   {
-    org: "HDFC",
+    org: "HDFC Life",
     href: "https://cyber.comolho.com/verify-certificate/2c29881c-f302-40f3-b7c2-fffe050aea63/",
     cta: "View Certificate",
     note: "Security Recognition",
@@ -94,7 +94,7 @@ export const hallOfFame = [
     reports: null,
   },
   {
-    org: "Max Insurance",
+    org: "Max Healthcare",
     href: "https://cyber.comolho.com/verify-certificate/be32baa2-3fe9-4812-8839-c9d0b6c750f8/",
     cta: "View Certificate",
     note: "Security Recognition",

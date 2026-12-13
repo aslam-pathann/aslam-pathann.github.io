@@ -2,10 +2,15 @@ import { useRef, useState } from "react";
 import { Award, Maximize2, ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { hallOfFame } from "../data/content";
 
-const awards = [
+const awards: {name:string; site?:string; file:string; date:string; issuer:string}[] = [
   {name:"SaveMySalary", site:"savemysalary.com", file:"salary", date:"Oct 2026", issuer:"Heap Cortex"},
   {name:"CyberDudeBivash", site:"cyberdudebivash.in", file:"cyber", date:"16 Nov 2026", issuer:"AI Security Hub"},
-  {name:"Quick Heal", site:"www.quickheal.co.in", file:"quick", date:"14 Oct 2026", issuer:"Quick Heal Technologies"}
+  {name:"Quick Heal", site:"www.quickheal.co.in", file:"quick", date:"14 Oct 2026", issuer:"Quick Heal Technologies"},
+  {name:"ClearTax", file:"clear", date:"26 Feb 2026", issuer:"Responsible Disclosure"},
+  {name:"Max Healthcare", file:"max", date:"16 Feb 2026", issuer:"Responsible Disclosure"},
+  {name:"ixigo", file:"ixigo", date:"11 Dec 2025", issuer:"Bug Bounty Program"},
+  {name:"TATA Motors", file:"tata", date:"26 Dec 2024", issuer:"Security Research Program"},
+  {name:"HDFC Life", file:"hdfc", date:"Certificate of Appreciation", issuer:"HDFC Life Insurance"}
 ];
 const url = (file:string)=> "./certificates/"+file+".webp";
 
@@ -28,7 +33,7 @@ export default function Certificates(){
     .certs h1{font:700 clamp(40px,6vw,76px)/1.1 var(--display-face);letter-spacing:-.04em;margin:12px 0 32px}
     .certs small,.certs time{font:500 12px var(--mono);color:var(--lime)}
     .certs small{display:flex;align-items:center;gap:10px;letter-spacing:.14em}
-    .cert-grid{display:grid;grid-template-columns:1fr 1fr .9fr;gap:18px}
+    .cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
     .cert-card{background:linear-gradient(140deg,#1b2118,#0f120f);border:1px solid #37402f;border-radius:14px;padding:16px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s;min-width:0}
     .cert-card:is(:hover,:focus-within){transform:translateY(-4px);border-color:var(--lime);box-shadow:0 12px 36px #baff4110}
     .cert-pic{position:relative;overflow:hidden;display:grid;place-items:center;background:#070906;border-radius:7px;cursor:zoom-in;height:clamp(210px,22vw,286px)}
@@ -51,28 +56,26 @@ export default function Certificates(){
     .certs dialog img{width:100%;height:calc(93dvh - 164px);object-fit:contain}
     .certs dialog .cert-row{margin:0;padding:6px 0;border:none}
     body:has(.certs dialog[open]){overflow:hidden}
-    @media(max-width:900px){.cert-grid{grid-template-columns:1fr 1fr}.cert-card:last-child .cert-pic{height:360px}}
-    @media(max-width:620px){.cert-grid{grid-template-columns:1fr}.cert-pic{height:auto;aspect-ratio:1.5}.cert-card:last-child .cert-pic{height:auto;aspect-ratio:.71}.certs dialog{padding:8px}}
+    @media(max-width:900px){.cert-grid{grid-template-columns:1fr 1fr}.cert-card.portrait .cert-pic{height:360px}}
+    @media(max-width:620px){.cert-grid{grid-template-columns:1fr}.cert-pic{height:auto;aspect-ratio:1.5}.cert-card.portrait .cert-pic{height:auto;aspect-ratio:.71}.certs dialog{padding:8px}}
     `}</style>
     <div className="certs">
       <small><Award size={18}/> RESPONSIBLE DISCLOSURE</small>
       <h1>Certificates<span style={{color:"var(--lime)"}}>.</span></h1>
       <div className="cert-grid">{awards.map((item,i)=>{
         const open=()=>{setIndex(i);viewer.current?.showModal()};
-        return <article className="cert-card" key={item.file}>
+        return <article className={item.file==="quick"?"cert-card portrait":"cert-card"} key={item.file}>
           <button className="cert-pic" onClick={open} aria-label={"Enlarge "+item.name}><img src={url(item.file)} alt={item.name+" certificate of appreciation for Pathan Aslam"}/></button>
           <time>{item.date}</time><h3>{item.name}</h3><p>{item.issuer}</p>
-          <a href={"https://"+item.site+"/"} target="_blank" rel="noopener noreferrer">{item.site}<ArrowUpRight size={15}/></a>
+          <a href={item.site ? "https://"+item.site+"/" : hallOfFame.find(e=>e.org===item.name)?.href} target="_blank" rel="noopener noreferrer">{item.site || "Verify on Com Olho"}<ArrowUpRight size={15}/></a>
           <button className="cert-open" onClick={open}><Maximize2 size={16}/> View certificate</button>
         </article>
       })}</div>
-      <div className="mt-12"><small>MORE CERTIFICATES</small>
-      {hallOfFame.filter(e=>e.cta==="View Certificate").map(e=><a key={e.href} href={e.href} target="_blank" rel="noopener noreferrer" className="cert-row">{e.org}<span>View certificate ↗</span></a>)}</div>
       <dialog ref={viewer} aria-label="Certificate viewer" onKeyDown={e=>{
         if(e.key==="ArrowRight")change(1);
         if(e.key==="ArrowLeft")change(-1);
       }}>
-        <div className="cert-row"><strong aria-live="polite">{current.name} · {index+1}/3</strong><button aria-label="Close" onClick={()=>viewer.current?.close()}><X size={18}/></button></div>
+        <div className="cert-row"><strong aria-live="polite">{current.name} · {index+1}/{awards.length}</strong><button aria-label="Close" onClick={()=>viewer.current?.close()}><X size={18}/></button></div>
         <img src={url(current.file)} alt={current.name+" certificate for Pathan Aslam"}/>
         <div className="cert-row"><button aria-label="Previous" onClick={()=>change(-1)}><ChevronLeft size={18}/></button>
         <a href={url(current.file)} target="_blank" rel="noopener noreferrer">Full size ↗</a>
