@@ -148,11 +148,43 @@
 
 <!-- Fonts -->
 <link
-  href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
   rel="stylesheet"
 />
 
 
+  <style>
+    :root {
+      --display-face: "Chakra Petch", "Trebuchet MS", sans-serif;
+      --terminal-face: "JetBrains Mono", Consolas, monospace;
+    }
+    body.font-body, #root p { font-family: Inter, system-ui, sans-serif; }
+    #root .font-display, #root main :is(h1,h2,h3), #root header nav > a,
+    #root #hall-of-fame .honor h3 { font-family: var(--display-face); }
+    #root header nav > a { font-weight: 700; letter-spacing: .07em; }
+    #root #home h1 {
+      font-family: var(--display-face);
+      font-size: min(6.1vw, 78px);
+      letter-spacing: -.04em;
+      line-height: 1.15;
+    }
+    #root #home h2 {
+      font-family: var(--terminal-face);
+      font-size: clamp(16px, 1.85vw, 23px);
+      letter-spacing: -.045em;
+    }
+    #root main > section:not(#home) h2.font-display { letter-spacing: -.03em; }
+    #root .font-mono, #root header a[data-link], #root .honor small,
+    #root .scanner text, #root .hunt-links, #root .call-sign,
+    #root .readout a, #root .honors-tabs button { font-family: var(--terminal-face); }
+    #root .scanner text { font-weight: 600; }
+    #root .honors-tabs button { font-size: 13px; }
+    @media(max-width:740px) {
+      #root #home h1 { font-size: min(12vw, 80px); }
+      #root #home h2 { font-size: clamp(15px,4.7vw,21px); }
+      #root .honors-tabs button { font-size: 11px; }
+    }
+  </style>
   </head>
 
   <body class="bg-ink-950 text-mist-100 font-body antialiased">
