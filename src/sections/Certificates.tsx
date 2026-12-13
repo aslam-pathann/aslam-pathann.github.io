@@ -9,6 +9,7 @@ const awards: {name:string; site?:string; id?:string; file:string; date:string; 
   {name:"SaveMySalary", site:"savemysalary.com", file:"salary", date:"Oct 2026", issuer:"Heap Cortex"},
   {name:"CyberDudeBivash", site:"cyberdudebivash.in", file:"cyber", date:"16 Nov 2026", issuer:"AI Security Hub"},
   {name:"Quick Heal", site:"www.quickheal.co.in", file:"quick", date:"14 Oct 2026", issuer:"Quick Heal Technologies"},
+  {name:"LG Electronics", site:"www.lg.com", file:"lg", date:"28 Sep 2026", issuer:"Product Security Response Team"},
   {name:"ClearTax", file:"clear", date:"26 Feb 2026", issuer:"Responsible Disclosure"},
   {name:"Max Healthcare", file:"max", date:"16 Feb 2026", issuer:"Responsible Disclosure"},
   {name:"ixigo", file:"ixigo", date:"11 Dec 2025", issuer:"Bug Bounty Program"},
@@ -68,7 +69,7 @@ export default function Certificates(){
       <div className="cert-grid">{awards.map((item,i)=>{
         const open=()=>{setIndex(i);viewer.current?.showModal()};
         return <article className={item.file==="quick"?"cert-card portrait":"cert-card"} key={item.file}>
-          <button className="cert-pic" onClick={open} aria-label={"Enlarge "+item.name}><img src={url(item.file)} alt={item.name+" certificate of appreciation for Pathan Aslam"}/></button>
+          <button className="cert-pic" onClick={open} aria-label={"Enlarge "+item.name}><img src={url(item.file)} alt={item.name+(item.file==="lg"?" letter":" certificate")+" of appreciation for Pathan Aslam"}/></button>
           <time>{item.date}</time><h3>{item.name}</h3><p>{item.issuer}</p>
           <a href={item.site ? "https://"+item.site+"/" : item.id ? "https://cyber.comolho.com/verify-certificate/"+item.id+"/" : hallOfFame.find(e=>e.org===item.name)?.href} target="_blank" rel="noopener noreferrer">{item.site || "Verify on Com Olho"}<ArrowUpRight size={15}/></a>
           <button className="cert-open" onClick={open}><Maximize2 size={16}/> View certificate</button>
