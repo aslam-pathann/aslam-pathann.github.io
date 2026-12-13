@@ -20,7 +20,80 @@ import Contact from "./sections/Contact";
 const homeTitle = document.title;
 const isGallery = () => window.location.hash === "#hall-of-fame";
 
+function useSmoothScroll() {
+  useLayoutEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let target = 0;
+    let wheelActive = false;
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      wheelActive = false;
+    };
+    const glide = (to: number, wheel = false) => {
+      const start = window.scrollY;
+      const time = performance.now();
+      stop();
+      target = Math.max(0, Math.min(to, document.documentElement.scrollHeight - innerHeight));
+      wheelActive = wheel;
+      const distance = target - start;
+      const duration = wheel ? 250 : Math.min(950, 360 + Math.sqrt(Math.abs(distance)) * 8);
+      const tick = (now: number) => {
+        const t = motion.matches ? 1 : Math.min(1, Math.max(0, (now-time)/duration));
+        const eased = wheel ? 1 - (1-t)**3 : t*t*(3-2*t);
+        window.scrollTo({top:start + distance*eased, behavior:"instant"});
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else stop();
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    const wheel = (e: WheelEvent) => {
+      if (motion.matches || !e.cancelable || e.defaultPrevented || e.ctrlKey || e.metaKey ||
+          e.shiftKey || e.altKey || e.deltaX || !e.deltaY || document.body.style.overflow === "hidden" ||
+          (e.deltaMode === 0 && (Math.abs(e.deltaY) < 60 || !Number.isInteger(e.deltaY))) ||
+          (e.target instanceof Element && e.target.closest("input,textarea,select,#mobile-nav,[contenteditable]"))) {
+        stop();
+        return;
+      }
+      const delta = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? innerHeight : 1);
+      const from = wheelActive && (target-scrollY)*delta > 0 ? target : scrollY;
+      e.preventDefault();
+      glide(from + delta,true);
+    };
+    const click = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || event.defaultPrevented || event.button ||
+          event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (event.target.closest('button[aria-label="Back to top"]')) {
+        event.preventDefault();
+        event.stopPropagation();
+        glide(0);
+        return;
+      }
+      const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || link.hash === "#main-content" || isGallery() || link.hash === "#hall-of-fame") return;
+      const section = document.getElementById(link.hash.slice(1));
+      if (!section) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null,"",link.hash);
+      const offset = document.querySelector("header nav")?.getBoundingClientRect().height ?? 76;
+      glide(scrollY + section.getBoundingClientRect().top - offset);
+    };
+    window.addEventListener("wheel",wheel,{passive:false});
+    document.addEventListener("click",click,true);
+    const cancelEvents = ["pointerdown","touchstart","keydown","hashchange","popstate","resize"];
+    cancelEvents.forEach(type=>window.addEventListener(type,stop,{passive:true}));
+    return () => {
+      stop();
+      window.removeEventListener("wheel",wheel);
+      document.removeEventListener("click",click,true);
+      cancelEvents.forEach(type=>window.removeEventListener(type,stop));
+    };
+  },[]);
+}
+
 export default function App() {
+  useSmoothScroll();
   const [gallery, setGallery] = useState(isGallery);
 
   useLayoutEffect(() => {
