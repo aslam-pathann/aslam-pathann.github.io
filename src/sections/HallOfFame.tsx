@@ -5,7 +5,35 @@ import SectionHeading from "../components/SectionHeading";
 import { hallOfFame } from "../data/content";
 
 // Public acknowledgements and non-confidential categories confirmed by the organizations.
+const reviewedFindings: Record<string, string[]> = {
+  "LeakSnitch": [
+    "Stored XSS in SVG profile picture uploads",
+    "Sensitive data visible after logout via browser history"
+  ],
+  "iAudit Global": [
+    "Authentication token stored in browser local storage",
+    "Current password reuse during password change",
+    "Missing password change notification email",
+    "Missing maximum password length validation during password change",
+    "Missing rate limiting on feedback submissions"
+  ],
+  "Yorosis": [
+    "Stored HTML injection in welcome and invitation emails"
+  ],
+  "Recap Innovations": [
+    "Disposable email accepted despite work or institutional email requirement"
+  ],
+  "Devsly": [
+    "Missing rate limiting on email change verification",
+    "Open redirect after sign-in",
+    "Account enumeration through registration errors",
+    "DOM-based XSS in social preview",
+    "DOM-based XSS in sitemap generator"
+  ]
+};
+
 const findings: Record<string, string[]> = {
+  ...reviewedFindings,
   "PodBanter": [
     "Weak password policy",
     "RSS token exposure in analytics",
@@ -79,7 +107,8 @@ const letters: Record<string,string> = { PodBanter: "/letters/podbanter.jpg", Wh
 
 const entries = hallOfFame.filter(item => item.cta !== "View Certificate").map(item => ({
   ...item,
-  informational: "informational" in item ? item.informational : 0,
+  reports: reviewedFindings[item.org]?.length ?? item.reports,
+  informational: reviewedFindings[item.org] ? 0 : ("informational" in item ? item.informational : 0),
   bugs: findings[item.org] ?? [],
   domain: new URL(item.href).hostname.replace(/^www\./,""),
 })).sort((a,b)=>(b.reports ?? 0)-(a.reports ?? 0) || b.bugs.length-a.bugs.length);
@@ -201,7 +230,7 @@ export default function HallOfFame() {
                 node.style.setProperty("--y",event.clientY-rect.top+"px");
               }}>
               <div className="honors-row"><span className="mark"><img src={logos[e.domain.replace(/^help\./,"")]} alt="" width="42" height="42" /></span>
-                <small>{e.reports ? e.reports+(e.reports===1?" report":" reports") : "Hall of Fame"}{e.informational ? <><br/>+ {e.informational} informational</> : null}</small>
+                <small>{reviewedFindings[e.org] ? e.bugs.length+(e.bugs.length===1?" listed finding":" listed findings") : e.reports ? e.reports+(e.reports===1?" report":" reports") : "Hall of Fame"}{e.informational ? <><br/>+ {e.informational} informational</> : null}</small>
               </div>
               <h3>{e.org}</h3><small>{e.domain}</small>
               <footer><a className="honors-row recognition-link" href={e.href} target="_blank" rel="noopener noreferrer" aria-label={e.cta+" — "+e.org}>{e.cta}<ArrowUpRight size={18}/></a></footer>
