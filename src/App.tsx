@@ -1,3 +1,4 @@
+import SecurityProfiles from "./sections/SecurityProfiles";
 import Letters from "./sections/Letters";
 import { useLayoutEffect, useState } from "react";
 import Certificates from "./sections/Certificates";
@@ -145,6 +146,7 @@ export default function App() {
         <Hero />
         <About />
         <Achievements />
+        <SecurityProfiles />
         <Arsenal />
         <SecurityFocus />
         <Methodology />
