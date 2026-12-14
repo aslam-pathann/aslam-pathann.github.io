@@ -1,3 +1,6 @@
+import { Trophy, Award, Mail, ArrowUpRight } from "lucide-react";
+import { certificateCount } from "./Certificates";
+import { letterCount } from "./Letters";
 import SocialLinks from "../components/SocialLinks";
 import { useEffect, useRef, useState } from "react";
 import { hallOfFame } from "../data/content";
@@ -183,10 +186,24 @@ export const theme = `
 
 @keyframes huntSpin{to{transform:rotate(360deg)}}
 @keyframes blinkCursor{50%{opacity:0}}
-.readout{grid-template-columns:repeat(3,1fr);border-top:1px solid #414734}
-.readout a{padding:26px 0;color:#bdc4b6;justify-content:center;flex-wrap:wrap}
-.readout b{font-size:23px;color:var(--lime)}
-.readout a:hover{background:#bdff420c}
+.readout{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:22px}
+.readout a{position:relative;overflow:hidden;isolation:isolate;min-width:0;padding:20px;gap:16px;color:#eef2e8;border-radius:16px;border:1px solid #baff4230;background:linear-gradient(115deg,#192115,#0d110e 78%)}
+.readout .stat-mark{display:grid;place-items:center;width:46px;height:46px;flex:none;border:1px solid #bfff4233;background:#c0ff420d;border-radius:14px;color:var(--lime)}
+.readout .stat-copy{display:grid;gap:5px;font:500 15px/1.3 'Space Grotesk',sans-serif}
+.readout b{font:700 38px/1 'Space Grotesk',sans-serif;letter-spacing:-.045em;color:var(--lime);font-variant-numeric:tabular-nums}
+.readout .stat-arrow{position:absolute;top:16px;right:16px;color:#afbc9e}
+.readout a:is(:hover,:focus-visible){border-color:var(--lime);box-shadow:0 8px 28px #bcff4215}
+.readout a:is(:hover,:focus-visible) .stat-mark{background:var(--lime);color:#101807}
+@media(prefers-reduced-motion:no-preference){
+  .readout a,.readout .stat-mark,.readout .stat-arrow{transition:transform .28s,border-color .28s,box-shadow .28s,color .28s,background-color .28s}
+  .readout a:is(:hover,:focus-visible){transform:translateY(-4px)}
+  .readout a:is(:hover,:focus-visible) .stat-arrow{transform:translate(3px,-3px);color:var(--lime)}
+  .readout a:is(:hover,:focus-visible) .stat-mark{transform:rotate(-7deg) scale(1.06)}
+  .readout a:active{transform:scale(.98)}
+}
+@media(max-width:960px){.readout{gap:10px;align-items:stretch}.readout a{padding:16px 6px;text-align:center}.readout .stat-copy{gap:7px;font-size:14px}}
+@media(max-width:600px){.readout{gap:6px;width:94%}.readout .stat-copy{font-size:clamp(11px,2.85vw,14px)}.readout .stat-mark{width:34px;height:34px;border-radius:10px}.readout .stat-mark svg{width:19px}.readout .stat-copy b{font-size:30px}.readout .stat-arrow{display:none}.readout a{border-radius:12px}}
+
 #root main .glass-card,#root #hall-of-fame .honor{background:linear-gradient(120deg,#171c15,#0c0f0c);border:1px solid #343a2e;border-radius:5px;transition:.25s}
 #root main .glass-card:hover,#root #hall-of-fame .honor:hover{border-color:var(--lime);transform:translateY(-4px);box-shadow:0 10px 28px #0006}
 #root #about p.text-lg{border-left:2px solid var(--lime);padding-left:22px;color:#cdd2c6;font-size:17px}
@@ -202,7 +219,7 @@ export const theme = `
 #root #contact h2{font-size:clamp(40px,6vw,84px)}
 #root :focus-visible{outline-color:var(--lime)}
 @media(max-width:960px){.hunt{grid-template-columns:54% 46%}#home h1{font-size:6.7vw}.readout a{flex-direction:column;gap:5px}#root header nav ul a{padding-inline:8px;font-size:12px}}
-@media(max-width:740px){#root #home{padding-top:78px}.hunt{grid-template-columns:100%;padding:24px 0;gap:22px}.scanner{width:min(100%,430px);justify-self:center}#home h1{font-size:min(12.4vw,84px);margin:22px 0}#home p{font-size:15px}.hunt-links a{padding:13px 11px;font-size:12px}.readout b{font-size:16px}.readout a{font-size:10px;text-align:center}.call-sign{gap:12px;font-size:clamp(10px,3vw,11px)}#root #about p.text-lg{padding-left:14px;font-size:15px}}
+@media(max-width:740px){#root #home{padding-top:78px}.hunt{grid-template-columns:100%;padding:24px 0;gap:22px}.scanner{width:min(100%,430px);justify-self:center}#home h1{font-size:min(12.4vw,84px);margin:22px 0}#home p{font-size:15px}.hunt-links a{padding:13px 11px;font-size:12px}.call-sign{gap:12px;font-size:clamp(10px,3vw,11px)}#root #about p.text-lg{padding-left:14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.rotor,#home h2:after{animation:none!important}}
 #root header a.bg-signal{color:#101608}
 `;
@@ -238,10 +255,18 @@ export default function Hero(){
       </div>
       <Earth />
     </div>
-    <div className="readout">
-      <a href="/hall-of-fame.html"><b>{hallOfFame.length}</b> Organizations</a>
-      <a href="#about"><b>Top 1%</b> TryHackMe</a>
-      <a href="#focus"><b>Web + API</b> Security</a>
+    <div className="readout" role="group" aria-label="Recognition totals">
+      {[
+        {label:"Hall of Fame",count:hallOfFame.length,href:"/hall-of-fame.html",Icon:Trophy},
+        {label:"Certificates",count:certificateCount,href:"/certificates.html",Icon:Award},
+        {label:"Appreciation Letters",count:letterCount,href:"/appreciation-letters.html",Icon:Mail},
+      ].map(({label,count,href,Icon})=>(
+        <a key={href} href={href}>
+          <span className="stat-mark"><Icon size={24} aria-hidden="true"/></span>
+          <span className="stat-copy"><b>{count}</b>{label}</span>
+          <ArrowUpRight className="stat-arrow" size={17} aria-hidden="true"/>
+        </a>
+      ))}
     </div>
   </section>
 }
