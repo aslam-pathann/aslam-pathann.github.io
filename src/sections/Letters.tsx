@@ -21,6 +21,8 @@ const letters = [
   ["PodBanter","15March LLC","podbanter.com","podbanter"],
 ];
 
+export const letterCount = letters.length;
+
 export default function Letters() {
   return <section id="appreciation-letters">
     <style>{`
