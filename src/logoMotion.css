@@ -1,0 +1,31 @@
+#root .profile-emblem{display:block;position:relative;width:50px;height:50px;border-radius:12px;isolation:isolate}
+#root .profile-emblem img{position:static;transform:none}
+#root .profile-emblem:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 38%,#ffffffbb 49%,transparent 60%) 100% 0/270% 100%}
+@media(max-width:480px){#root .profile-card .profile-emblem{position:absolute;left:14px}}
+@media(prefers-reduced-motion:no-preference){
+  #root :is(.profile-emblem,.mark img,.hunter-avatar,.cert-pic,.letter-preview),
+  #root :is(header a,.site-footer a,.hunt-links a,#contact a,.glass-card) svg:not(.lucide-arrow-up-right){
+    transition:transform .32s cubic-bezier(.2,.8,.2,1),filter .32s,box-shadow .32s,scale .32s;
+    transform-origin:center;
+  }
+  #root .profile-emblem{box-shadow:0 3px 0 #516052,0 7px 12px #0006}
+  #root .profile-card:is(:hover,:active,:focus-visible) .profile-emblem,
+  #root .call-sign:is(:hover,:active) .hunter-avatar,
+  #root :is(header a,.site-footer a,.hunt-links a,#contact a,.glass-card):is(:hover,:active,:focus-visible) svg:not(.lucide-arrow-up-right){
+    transform:perspective(320px) translateY(-2px) rotateX(var(--logo-pitch,10deg)) rotateY(var(--logo-yaw,-13deg)) translateZ(24px) scale(1.08);
+    filter:drop-shadow(0 4px 2px #02070399) drop-shadow(0 0 7px #afff4677);
+  }
+  #root .profile-card:is(:hover,:active,:focus-visible) .profile-emblem{
+    box-shadow:0 0 0 1px #caff88,0 4px 0 #498778,0 9px 24px #50efb83d;
+  }
+  #root .profile-card:is(:hover,:active,:focus-visible) .profile-emblem:after{animation:emblemSweep .78s ease-out}
+  #root #hall-of-fame .honor:is(:hover,:active,:focus-within) .mark img{
+    transform:perspective(270px) rotateX(var(--logo-pitch,7deg)) rotateY(var(--logo-yaw,-8deg)) translateZ(10px);
+    filter:drop-shadow(0 3px 2px #001d3840)
+  }
+  #root :is(.cert-pic,.letter-preview):is(:hover,:active,:focus-visible){
+    transform:perspective(940px) rotateX(calc(var(--logo-pitch,8deg) * .25)) rotateY(calc(var(--logo-yaw,-8deg) * .25));
+    box-shadow:0 8px 20px #0005,0 0 0 1px #aaff4960;
+  }
+  @keyframes emblemSweep{0%{opacity:0;background-position:100% 0}35%{opacity:.92}100%{opacity:0;background-position:0 0}}
+}

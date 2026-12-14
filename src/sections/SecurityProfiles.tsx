@@ -67,7 +67,7 @@ export default function SecurityProfiles(){
       <TypedHeading title="Cybersecurity Profiles" className="mt-3 font-display text-3xl font-semibold text-mist-100 sm:text-4xl"/>
       <p className="mt-3 max-w-2xl text-mist-400">Explore my bug bounty journey, security research, CTF challenges, and hands-on cybersecurity practice across leading platforms.</p>
       <div className="profile-list">{profiles.map(({name,note,logo,handle,url})=>{
-        const body=<><img src={"/profiles/"+logo} alt="" width="50" height="50"/>{url && <ArrowUpRight size={18} aria-hidden="true"/>}<h3>{name}</h3><p className="profile-note">{note}</p>{handle && <span className="profile-user">@{handle}</span>}</>;
+        const body=<><span className="profile-emblem"><img src={"/profiles/"+logo} alt="" width="50" height="50"/></span>{url && <ArrowUpRight size={18} aria-hidden="true"/>}<h3>{name}</h3><p className="profile-note">{note}</p>{handle && <span className="profile-user">@{handle}</span>}</>;
         return url ? <a className="profile-card" href={url} key={name} target="_blank" rel="noopener noreferrer">{body}</a> : <article key={name} className="profile-card">{body}</article>
       })}</div>
     </div>
