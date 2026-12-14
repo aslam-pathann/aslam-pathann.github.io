@@ -16,9 +16,9 @@ function LetterTitle(){
 
 const letters = [
   ["DSCI","Data Security Council of India","dsci.in","dsci"],
+  ["iAudit Global","Bronze Recognition · 5 accepted reports","www.iaudit.global","iaudit"],
   ["Whir","Whir Inc.","getwhir.com","whir"],
   ["PodBanter","15March LLC","podbanter.com","podbanter"],
-  ["iAudit Global","Bronze Recognition · 5 accepted reports","www.iaudit.global","iaudit"],
 ];
 
 export default function Letters() {
