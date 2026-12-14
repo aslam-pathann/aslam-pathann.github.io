@@ -21,7 +21,11 @@ export default function About() {
 
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <Reveal delay={0.1}>
-            <p className="text-lg leading-relaxed text-mist-200">{profile.aboutLong}</p>
+            <div className="space-y-4 text-lg leading-relaxed text-mist-200">
+              {profile.aboutLong.split("\n\n").map((paragraph,i) => (
+                <p key={i} className={i===0 ? "text-mist-100" : undefined}>{paragraph}</p>
+              ))}
+            </div>
           </Reveal>
 
           <Reveal delay={0.18}>

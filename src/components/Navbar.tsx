@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Menu, X, Linkedin, ShieldCheck } from "lucide-react";
-import { nav, profile } from "../data/content";
+import { Menu, X, ShieldCheck } from "lucide-react";
+import { nav } from "../data/content";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -111,17 +111,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="hidden lg:block">
-          <a
-            data-link="social" href={profile.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-mist-100/15 bg-mist-100/[0.03] px-4 py-2 font-mono text-[13px] text-mist-100 transition-colors hover:border-signal/40 hover:text-signal-bright"
-          >
-            <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
-            LinkedIn
-          </a>
-        </div>
+
 
         <button
           type="button"
@@ -161,17 +151,7 @@ export default function Navbar() {
               </a>
             </li>
           ))}
-          <li className="pt-2">
-            <a
-              data-link="social" href={profile.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-full border border-mist-100/15 px-4 py-3 font-mono text-sm text-mist-100"
-            >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
-              Connect on LinkedIn
-            </a>
-          </li>
+
         </ul>
       </div>
     </header>

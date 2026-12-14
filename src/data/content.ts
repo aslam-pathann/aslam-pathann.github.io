@@ -12,7 +12,7 @@ export const profile = {
   aboutShort:
     "Aslam Pathan is a Bug Bounty Hunter and Web & API Security Researcher who identifies security vulnerabilities and helps organizations strengthen their defenses through responsible disclosure — with a Top 1% TryHackMe ranking earned through consistent, hands-on practice.",
   aboutLong:
-    "Aslam Pathan is a Bug Bounty Hunter and Web & API Security Researcher focused on Web Application Security, API Security, Reconnaissance, Offensive Security, and responsible vulnerability disclosure. He actively develops his skills through CTFs, practical labs, and security research on TryHackMe, Hack The Box, Bugcrowd, HackerOne, and Com Olho, including a Top 1% TryHackMe ranking. His responsible disclosure research has received public recognition and Hall of Fame acknowledgements from HelloAeterna, PESCHECK, TrekMail, TATA Motors, HDFC Life, ixigo, Max Healthcare, and ClearTax. These recognitions reflect his ongoing focus on identifying security issues, validating them safely, and responsibly helping organizations improve their security.",
+    "I’m Aslam Pathan, a bug bounty hunter and web & API security researcher from Bhavnagar, Gujarat. When I test an app, I often start by asking, “What should one user be able to see that another can’t?”\n\nI focus on how apps handle accounts, permissions and private data. I test with accounts I control, check who could be affected and write reports that help developers reproduce and fix the issue.\n\nHands-on practice put me in the top 1% on TryHackMe. My responsible disclosures have earned Hall of Fame recognition from TATA Motors, HDFC Life, ixigo, Max Healthcare, ClearTax, HelloAeterna, PESCHECK and TrekMail.",
   links: {
     linkedin: "https://www.linkedin.com/in/aslam-pathan/",
     youtube: "https://youtube.com/@pathanaslam1280?si=q5htlVMRd8xL7Vv4",
@@ -21,9 +21,6 @@ export const profile = {
 
 export const nav = [
   { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Arsenal", href: "#arsenal" },
-  { label: "Security Focus", href: "#focus" },
   { label: "Hall of Fame", href: "#hall-of-fame" },
   { label: "Certificates", href: "#certificates" },
   { label: "Letters", href: "#appreciation-letters" },
