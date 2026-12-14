@@ -33,6 +33,8 @@ function TypedHeading(){
   </h1>;
 }
 
+export const certificateCount = awards.length;
+
 export default function Certificates(){
   const [index,setIndex]=useState(0);
   const viewer=useRef<HTMLDialogElement>(null);
