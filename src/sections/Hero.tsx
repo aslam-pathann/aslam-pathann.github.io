@@ -217,10 +217,12 @@ function TypedIntro(){
     const timer=window.setTimeout(()=>setCount(count+1),count===0 || count===name.length ? 220 : count<name.length ? 115 : 58);
     return ()=>window.clearTimeout(timer);
   },[count,total]);
+  const visibleTitle = title.slice(0,Math.max(0,count-name.length));
+  const accentStart = title.indexOf("Security");
   return <><h1 aria-label={name} className={count<name.length?"typing":""}>{name.slice(0,Math.min(count,7))}<span>{name.slice(7,count)}</span></h1>
     <h2 aria-label={title}>
       <span aria-hidden="true" style={{gridArea:"1 / 1",visibility:"hidden"}}>{title}</span>
-      <span style={{gridArea:"1 / 1"}} className={count>=name.length && count<total?"typing":""}>{title.slice(0,Math.max(0,count-name.length))}</span>
+      <span style={{gridArea:"1 / 1"}} className={count>=name.length && count<total?"typing":""}>{visibleTitle.slice(0,accentStart)}<span style={{color:"var(--lime)"}}>{visibleTitle.slice(accentStart)}</span></span>
     </h2></>;
 }
 
