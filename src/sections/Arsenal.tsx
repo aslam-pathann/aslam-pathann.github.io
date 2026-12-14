@@ -5,7 +5,6 @@ import { useGlassHover } from "../hooks/useGlassHover";
 import { arsenal } from "../data/content";
 
 const categoryIcons: Record<string, typeof Code2> = {
-  Languages: Code2,
   "Security Tools": Wrench,
   "Operating Systems": Terminal,
   Specializations: Crosshair,
@@ -48,10 +47,10 @@ export default function Arsenal() {
         <SectionHeading
           eyebrow="Toolkit"
           title="My Arsenal"
-          subtitle="Languages, tools, platforms, and specializations used across security research and testing."
+          subtitle="The tools, operating systems and techniques I use in security research."
         />
 
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-9 grid gap-5 sm:grid-cols-2">
           {categories.map(([category, items], i) => (
             <Reveal key={category} delay={i * 0.06}>
               <ArsenalCard category={category} items={items} />

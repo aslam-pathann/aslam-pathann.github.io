@@ -30,10 +30,10 @@ export default function Platforms() {
         <SectionHeading
           eyebrow="Practice"
           title="Platforms & Practice"
-          subtitle="Used for learning, practical security research, vulnerability research, and hands-on practice."
+          subtitle="Where I solve challenges, practice in labs and take part in bug bounty programs."
         />
 
-        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {platforms.map((platform, i) => (
             <Reveal key={platform.name} delay={i * 0.05}>
               <PlatformCard name={platform.name} note={platform.note} />

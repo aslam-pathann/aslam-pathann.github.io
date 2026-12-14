@@ -108,7 +108,6 @@ export const hallOfFame = [
 ];
 
 export const arsenal = {
-  Languages: ["Python", "Bash", "JavaScript", "C / C++", "Java", "HTML"],
   "Security Tools": [
     "Burp Suite",
     "Wireshark",
@@ -179,6 +178,8 @@ export const methodology = [
 export const platforms = [
   { name: "TryHackMe", note: "Top 1% ranking" },
   { name: "Hack The Box", note: "Hands-on practice" },
+  { name: "picoCTF", note: "CTF challenges" },
+  { name: "PortSwigger Web Security Academy", note: "Web security labs" },
   { name: "HackerOne", note: "Vulnerability research" },
   { name: "Bugcrowd", note: "Bug bounty programs" },
   { name: "Com Olho", note: "Security research" },
