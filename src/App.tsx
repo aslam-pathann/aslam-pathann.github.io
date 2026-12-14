@@ -15,9 +15,6 @@ import Arsenal from "./sections/Arsenal";
 import SecurityFocus from "./sections/SecurityFocus";
 import Methodology from "./sections/Methodology";
 import Platforms from "./sections/Platforms";
-import ResponsibleDisclosure from "./sections/ResponsibleDisclosure";
-import YouTubeSection from "./sections/YouTubeSection";
-import Contact from "./sections/Contact";
 
 const homeTitle = document.title;
 const galleryPath = "#" + location.pathname.slice(1).replace(/\.html$/, "");
@@ -146,12 +143,10 @@ export default function App() {
         <About />
         <SecurityProfiles />
         <Arsenal />
+        <style>{`#root #focus .glass-card .h-11{background:#c0ff4210;border-color:#c0ff4240}#root #focus .glass-card svg{color:var(--lime)!important}`}</style>
         <SecurityFocus />
         <Methodology />
         <Platforms />
-        <ResponsibleDisclosure />
-        <YouTubeSection />
-        <Contact />
         </>}
       </main>
 
