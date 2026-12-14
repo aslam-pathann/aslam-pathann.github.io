@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Search, Bug, ChevronDown } from "lucide-react";
 import logos from "../data/recognitionLogos";
 import SectionHeading from "../components/SectionHeading";
 import { hallOfFame } from "../data/content";
@@ -140,23 +140,27 @@ export default function HallOfFame() {
       .honor h3{margin:18px 0 3px;font:600 23px 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#f1f7ff;overflow-wrap:anywhere}
       .honor small{font:12px monospace;color:#adbed3;overflow-wrap:anywhere}
       .honors-grid{align-items:start}
-      .bug-toggle{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;min-height:44px;padding:0 12px;border:1px solid #85efcf40;border-radius:8px;background:#55ffd609;color:#97efda;font:500 12px var(--mono);cursor:pointer;transition:background .24s,border-color .24s}
-      .bug-toggle span:last-child{font-size:19px;transition:transform .28s}
-      .bug-toggle[aria-expanded=true]{color:var(--lime);background:#c0ff4210;border-color:#c0ff4266}
-      .bug-toggle[aria-expanded=true] span:last-child{transform:rotate(45deg)}
+      .bug-toggle{position:relative;z-index:2;display:flex;gap:9px;align-items:center;width:100%;margin-top:14px;min-height:46px;padding:8px 11px;border:1px solid #c0ff4245;border-radius:10px;background:#08121f;color:#eef5fc;font:600 14px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;transition:background .24s,border-color .24s,box-shadow .24s}
+      .bug-toggle svg{color:var(--lime);flex:none;transition:transform .26s}
+      .bug-toggle b{margin-left:auto;padding:3px 7px;border-radius:6px;color:var(--lime);background:#c0ff4218;font:600 12px var(--mono)}
+      .bug-toggle:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+      .bug-toggle:is(:hover,[aria-expanded=true]){background:linear-gradient(110deg,#1d3029,#0a1521);border-color:#c0ff4288;box-shadow:0 4px 18px #bfff420d}
+      .bug-toggle[aria-expanded=true] b{background:var(--lime);color:#0a1513}
+      .bug-toggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
       .bug-drawer{position:relative;z-index:1;display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transform:translateY(-6px);transition:grid-template-rows .32s,opacity .22s,transform .32s,visibility .32s}
       .bug-drawer[aria-hidden=false]{grid-template-rows:1fr;visibility:visible;opacity:1;transform:none}
       .public-findings{min-height:0;overflow:hidden}
-      .public-findings ul:before{content:"";flex-basis:100%;height:5px}
       @keyframes findingIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
       @media(prefers-reduced-motion:no-preference){
         .bug-drawer[aria-hidden=false] li{animation:findingIn .28s both}
         .bug-drawer[aria-hidden=false] li:nth-child(n+2){animation-delay:.07s}
         .bug-drawer[aria-hidden=false] li:nth-child(n+3){animation-delay:.14s}
       }
-      @media(prefers-reduced-motion:reduce){.bug-drawer,.bug-toggle,.bug-toggle span{transition:none}}
-      .public-findings ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
-      .public-findings li{color:#abf5df;background:#52dfbd0d;border:1px solid #65f6d335;border-radius:6px;padding:5px 9px;font:500 13px/1.45 Inter,sans-serif}
+      @media(prefers-reduced-motion:reduce){.bug-drawer,.bug-toggle,.bug-toggle svg{transition:none}}
+      .public-findings ul{list-style:none;padding:2px 12px;margin:8px 0 0;background:#060f1dd9;border:1px solid #abcfff20;border-radius:10px;counter-reset:finding}
+      .public-findings li{display:flex;align-items:baseline;gap:10px;counter-increment:finding;color:#e7eff8;padding:10px 0;font:500 14px/1.5 Inter,sans-serif;overflow-wrap:anywhere}
+      .public-findings li+li{border-top:1px solid #abcfff1f}
+      .public-findings li::before{content:counter(finding,decimal-leading-zero);color:var(--lime);font:500 11px var(--mono);flex:none}
       .honor .letter-proof{position:relative;z-index:2;display:inline-block;margin-top:10px;font:12px var(--mono);text-decoration:underline}
       .honor .recognition-link:after{content:"";position:absolute;inset:0}
       .honor:focus-within{border-color:var(--lime)}
@@ -204,8 +208,10 @@ export default function HallOfFame() {
               {e.bugs.length>0 && <>
                 <button type="button" className="bug-toggle" aria-controls={panelId} aria-expanded={open}
                   onClick={()=>reveal(open?"":e.org)}>
-                  <span>{open?"Hide":"Show"} bug names ({e.bugs.length})</span>
-                  <span aria-hidden="true">+</span>
+                  <Bug size={16} aria-hidden="true"/>
+                  <span>{open?"Hide":"Show"} bug {e.bugs.length===1?"name":"names"}</span>
+                  <b>{e.bugs.length}</b>
+                  <ChevronDown size={16} aria-hidden="true"/>
                 </button>
                 <div id={panelId} className="bug-drawer" aria-hidden={!open}>
                 <div className="public-findings">
