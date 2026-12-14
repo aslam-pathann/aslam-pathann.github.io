@@ -10,7 +10,6 @@ import Footer from "./components/Footer";
 
 import Hero, { theme } from "./sections/Hero";
 import About from "./sections/About";
-import Achievements from "./sections/Achievements";
 import HallOfFame from "./sections/HallOfFame";
 import Arsenal from "./sections/Arsenal";
 import SecurityFocus from "./sections/SecurityFocus";
@@ -145,7 +144,6 @@ export default function App() {
         </> : <>
         <Hero />
         <About />
-        <Achievements />
         <SecurityProfiles />
         <Arsenal />
         <SecurityFocus />
