@@ -1,3 +1,4 @@
+import SocialLinks from "./SocialLinks";
 import { ShieldCheck } from "lucide-react";
 import { nav, profile } from "../data/content";
 
@@ -29,6 +30,7 @@ export default function Footer() {
             <p className="mt-4 max-w-sm text-sm text-mist-400">
               Research responsibly. Learn continuously. Secure everything.
             </p>
+            <div className="mt-6"><SocialLinks /></div>
           </div>
 
           <div>

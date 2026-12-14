@@ -1,6 +1,6 @@
-import { Linkedin, Github, Instagram } from "lucide-react";
+import SocialLinks from "../components/SocialLinks";
 import { useEffect, useRef, useState } from "react";
-import { hallOfFame, profile } from "../data/content";
+import { hallOfFame } from "../data/content";
 
 function Earth(){
   const ref=useRef<HTMLCanvasElement>(null);
@@ -124,8 +124,8 @@ export const theme = `
 .hunt-links{flex-wrap:wrap;gap:10px}
 .hunt-links>span{flex-basis:100%;color:var(--lime);letter-spacing:.08em}
 .hunt-links a{display:inline-flex;align-items:center;gap:7px}
-#home .hunt-links a:is(:hover,:focus-visible){color:var(--lime);background:#baff4210}
-@media(max-width:420px){#home .hunt-links{gap:6px}#home .hunt-links a{padding:12px 7px;gap:4px;font-size:11px}}
+.hunt-links a:is(:hover,:focus-visible){color:var(--lime);background:#baff4210}
+@media(max-width:420px){.hunt-links{gap:6px}.hunt-links a{padding:12px 7px;gap:4px;font-size:11px}}
 .hunt-links a{padding:15px 19px;border:1px solid #515846;border-radius:4px;transition:.22s}
 .hunt-links a:hover{transform:translateY(-3px);box-shadow:0 0 25px #baff4229;border-color:var(--lime)}
 .scanner canvas{position:absolute;inset:16.6667%;width:66.6666%;height:66.6666%;border-radius:50%;background:radial-gradient(circle at 32% 25%,#205977,#092c43 47%,#020916 76%);box-shadow:inset 3px 2px 14px #6cf5ff88,0 0 35px #1ebbb64a;border:1px solid #70efe9}
@@ -187,12 +187,7 @@ export default function Hero(){
         <div className="call-sign"><span className="hunter-avatar"><span className="hunter-photo"><img src="./assets/profile.png" alt="Pathan Aslam" /></span></span><span className="terminal-line">0xaslam_xploit ~ $ whoami</span></div>
         <TypedIntro />
         <p>I test web apps and APIs for security flaws, document how they affect users, and work with teams to fix them.</p>
-        <div className="hunt-links">
-          <span>Find me on</span>
-          <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={16} aria-hidden="true"/>LinkedIn</a>
-          <a href="https://github.com/aslam-pathann" target="_blank" rel="noopener noreferrer"><Github size={16} aria-hidden="true"/>GitHub</a>
-          <a href="https://www.instagram.com/0xaslam_xploit/" target="_blank" rel="noopener noreferrer"><Instagram size={16} aria-hidden="true"/>Instagram</a>
-        </div>
+        <SocialLinks />
       </div>
       <Earth />
     </div>
