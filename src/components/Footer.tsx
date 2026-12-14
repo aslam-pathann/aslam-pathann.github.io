@@ -7,7 +7,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer border-t border-mist-100/[0.06] bg-ink-950">
+    <footer id="contact" className="site-footer border-t border-mist-100/[0.06] bg-ink-950">
       <style>{`
         #root>div>footer.site-footer{background:linear-gradient(110deg,#10150f,#090c09 55%,#12180e);border-top:1px solid #c0ff4233}
         #root .site-footer a{width:fit-content}
@@ -56,7 +56,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-mist-100/[0.06] pt-6 text-xs text-mist-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {profile.name}. Built for security research &amp; responsible disclosure.</p>
+          <p style={{color:"var(--lime)"}}>© {year} {profile.name}. Built for security research &amp; responsible disclosure.</p>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mist-600">
             status: <span className="text-signal-bright">online</span>
           </p>
