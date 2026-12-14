@@ -161,6 +161,17 @@ export const theme = `
 #home .typing:after{content:"";display:inline-block;width:.045em;height:.86em;vertical-align:-.06em;background:var(--lime);margin-left:.07em;animation:blinkCursor .7s steps(2) infinite}
 #home h2{display:grid;font:600 clamp(18px,2vw,25px)/1.4 'Space Grotesk',sans-serif;letter-spacing:-.03em}
 
+
+#home .intro-copy{position:relative;isolation:isolate}
+.intro-lens{display:none}
+@media (any-hover:hover) and (any-pointer:fine) and (min-width:741px){
+  #home .intro-copy[data-lens]{cursor:none;z-index:5}
+  .intro-lens{display:block;pointer-events:none;user-select:none;position:absolute;left:var(--mx);top:var(--my);width:144px;height:144px;transform:translate(-50%,-50%);overflow:hidden;border-radius:50%;background:#10170f;color:#f6ffe9;box-shadow:0 0 0 1.5px var(--lime),0 0 0 5px #bfff4214,0 8px 28px #0009,0 0 26px #bcff422b;opacity:0;visibility:hidden}
+  .intro-copy[data-lens] .intro-lens{opacity:1;visibility:visible}
+  .intro-lens>span{position:absolute;width:var(--mw);left:calc(72px - var(--mx));top:calc(72px - var(--my));transform-origin:var(--mx) var(--my);transform:scale(1.6)}
+  .intro-lens:after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(145deg,#efffd91c,transparent 38%);box-shadow:inset 0 0 15px #bfff421a}
+}
+@media (prefers-reduced-motion:no-preference){.intro-copy[data-lens] .intro-lens{transition:opacity .13s ease-out}}
 #home p{max-width:422px;color:#b2b9ad;font-size:16px;line-height:1.65;margin:14px 0 27px}
 .terminal-line{white-space:pre;width:max-content;overflow:hidden;border-right:2px solid transparent}
 @keyframes terminalType{from{width:0}to{width:calc(25ch + 1.5em + 2px)}}
@@ -224,6 +235,8 @@ function TypedIntro(){
     </h2></>;
 }
 
+const introCopy="My bug bounty research focuses on web application and API security. I investigate flaws in access control, account recovery, and session management, then report them responsibly so teams can protect their users.";
+
 export default function Hero(){
   return <section id="home">
     <style>{theme}</style>
@@ -231,7 +244,23 @@ export default function Hero(){
       <div>
         <div className="call-sign"><span className="hunter-avatar"><span className="hunter-photo"><img src="./assets/profile.png" alt="Pathan Aslam" /></span></span><span className="terminal-line">0xaslam_xploit ~ $ whoami</span></div>
         <TypedIntro />
-        <p>My bug bounty research focuses on web application and API security. I investigate flaws in access control, account recovery, and session management, then report them responsibly so teams can protect their users.</p>
+        <p className="intro-copy"
+          onPointerMove={event=>{
+            const p=event.currentTarget;
+            if(event.pointerType!=="mouse" || event.buttons || !window.matchMedia("(min-width:741px) and (any-hover:hover) and (any-pointer:fine)").matches){
+              delete p.dataset.lens;
+              return;
+            }
+            const rect=p.getBoundingClientRect();
+            p.style.setProperty("--mx",(event.clientX-rect.left)+"px");
+            p.style.setProperty("--my",(event.clientY-rect.top)+"px");
+            p.style.setProperty("--mw",rect.width+"px");
+            p.dataset.lens="";
+          }}
+          onPointerLeave={e=>{delete e.currentTarget.dataset.lens}}
+          onPointerDown={e=>{delete e.currentTarget.dataset.lens}}
+          onPointerCancel={e=>{delete e.currentTarget.dataset.lens}}
+        >{introCopy}<span className="intro-lens" aria-hidden="true"><span>{introCopy}</span></span></p>
         <SocialLinks />
       </div>
       <Earth />
