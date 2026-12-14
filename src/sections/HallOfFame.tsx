@@ -4,7 +4,7 @@ import logos from "../data/recognitionLogos";
 import SectionHeading from "../components/SectionHeading";
 import { hallOfFame } from "../data/content";
 
-// Only use public acknowledgements or letters already published on this site.
+// Public acknowledgements and non-confidential categories confirmed by the organizations.
 const findings: Record<string, string[]> = {
   "PodBanter": [
     "Weak password policy",
@@ -50,6 +50,29 @@ const findings: Record<string, string[]> = {
   ],
   "MsgHub": [
     "SSRF protection bypass"
+  ],
+  "Save My Salary": [
+    "Missing password change notification"
+  ],
+  "QR Vello": [
+    "Weak password policy",
+    "Missing password change notification",
+    "Missing re-authentication for account deletion"
+  ],
+  "Kickbacks.ai": [
+    "Password policy hardening"
+  ],
+  "hobbyDB": [
+    "Weak password policy"
+  ],
+  "Tolvyn": [
+    "Missing password change notification"
+  ],
+  "Transloadit": [
+    "Weak password policy"
+  ],
+  "TheDploy": [
+    "Missing password reset notification"
   ]
 };
 const letters: Record<string,string> = { PodBanter: "/letters/podbanter.jpg", Whir: "/letters/whir.jpg" };
@@ -128,7 +151,7 @@ export default function HallOfFame() {
       `}</style>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading eyebrow="Recognition" title="Hall of Fame & Recognition"
-          subtitle="Explore public acknowledgments from my security research." />
+          subtitle="Explore my security acknowledgments and the findings confirmed by each organization." />
         <div className="honors-tools">
           <p role="status" className="text-sm text-slate-300">{visible.length} of {entries.length} organizations</p>
           <label><Search size={17}/><input type="search" placeholder="Search name, domain or bug" aria-label="Search recognition by name, domain or bug" value={query} onChange={e=>search(e.target.value)}/></label>
@@ -152,7 +175,7 @@ export default function HallOfFame() {
               </div>
               <h3>{e.org}</h3><small>{e.domain}</small>
               {e.bugs.length>0 && <div className="public-findings">
-                <ul aria-label="Publicly documented findings">{e.bugs.map(bug=><li key={bug}>{bug}</li>)}</ul>
+                <ul aria-label="Recognized security findings">{e.bugs.map(bug=><li key={bug}>{bug}</li>)}</ul>
                 {letters[e.org] && <a className="letter-proof" href={letters[e.org]} target="_blank" rel="noopener noreferrer">View public letter ↗</a>}
               </div>}
               <footer><a className="honors-row recognition-link" href={e.href} target="_blank" rel="noopener noreferrer" aria-label={e.cta+" — "+e.org}>{e.cta}<ArrowUpRight size={18}/></a></footer>
