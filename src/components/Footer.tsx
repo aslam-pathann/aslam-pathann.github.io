@@ -22,7 +22,7 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <a href={navHref("#home")} className="flex items-center gap-2 font-display text-base font-semibold text-mist-100">
-              <span className="pa-brand"><img src="/assets/pa-horizontal.webp" alt="" width="1536" height="1024" /></span>
+              <span className="pa-brand"><img src="/assets/hunter.svg" alt="" width="64" height="64" /></span>
               {profile.name}
             </a>
             <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-mist-500">

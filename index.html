@@ -2,7 +2,7 @@
 
 <html lang="en">
   <head>
-    <link rel="preload" as="image" href="/assets/pa-horizontal.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/hunter.svg" fetchpriority="high">
     <meta charset="UTF-8" />
 
 
@@ -30,7 +30,7 @@
 <link
   rel="icon"
   type="image/svg+xml"
-  href="/pa-icon.svg"
+  href="/assets/hunter.svg"
 />
 
 <!-- Primary SEO -->
@@ -190,33 +190,19 @@
     }
   </style>
   <style>
-    #pa-intro{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#13251d,transparent 62%),#050908;color:#beff43;font:14px/1.5 ui-monospace,Consolas,monospace;isolation:isolate;animation:pa-out .35s 4s forwards}
-    #pa-intro:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#aaff4910 1px,transparent 1px),linear-gradient(90deg,#aaff4910 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse,black,transparent 72%)}
-    #pa-intro svg{width:min(46vw,190px,37vh);margin:0 auto 16px;filter:drop-shadow(0 0 10px #aaff433d)}
-    #pa-intro .orbit{transform-origin:100px 100px;animation:pa-turn 2.4s linear infinite}
-    #pa-intro .beam{animation:pa-scan .85s ease-in-out infinite alternate}
-    #pa-intro strong{font:bold clamp(23px,6vw,36px)/1.3 ui-monospace,monospace;letter-spacing:-.04em;color:#f5fff4}
-    #pa-intro small{font-size:11px;letter-spacing:.28em;margin:6px auto 24px}
-    #pa-intro .prompt{font-size:13px;color:#92f9ed;text-align:left;width:min(78vw,310px);margin:auto}
-    #pa-intro .prompt:before{content:"$ ./load portfolio";animation:pa-command 1.35s steps(1) forwards}
-    #pa-intro .track{height:4px;background:#24332e;margin:10px 0;overflow:hidden}
-    #pa-intro .track:before{content:"";display:block;height:100%;background:linear-gradient(90deg,#38efda,#beff43);animation:pa-fill 1.35s ease-out both}
-    #pa-intro button{position:absolute;bottom:5%;right:6%;font:12px monospace;color:#c3cec7;padding:12px;cursor:pointer;background:transparent;border:0}
-    #pa-intro button:hover{color:#beff43}
+    #pa-intro{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;background:#050908;animation:pa-out .35s 4s forwards}
+    #pa-intro button{background:none;border:none;padding:0;cursor:pointer}
+    #pa-intro img{display:block;width:min(40vw,164px,36vh);height:auto;animation:hunter-in .55s ease-out both}
+    @keyframes hunter-in{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
     #pa-intro.ready{animation:pa-out .32s ease-in forwards}
-    @keyframes pa-command{0%{content:"$ init hunter"}45%{content:"$ ./load portfolio"}90%,100%{content:"[ OK ] Hunter initialized"}}
-    @keyframes pa-fill{from{transform:translateX(-100%)}to{transform:translateX(0)}}
-    @keyframes pa-turn{to{transform:rotate(360deg)}}
-    @keyframes pa-scan{from{transform:translateY(-42px)}to{transform:translateY(42px)}}
     @keyframes pa-out{to{opacity:0;visibility:hidden;transform:scale(1.035)}}
     @media(prefers-reduced-motion:reduce),(max-height:320px){#pa-intro{display:none}#pa-intro *{animation:none!important}}
   </style>
   <style>
-    .pa-brand{display:block;position:relative;flex:none;width:116px;height:58px;overflow:hidden;mix-blend-mode:screen;transition:filter .28s,transform .28s}
-    .pa-brand img{position:absolute;max-width:none;width:100%;height:auto;left:0;top:50%;transform:translateY(-50%);mix-blend-mode:screen}
-    .site-footer .pa-brand{width:164px;height:82px}
-    @media(max-width:370px){header .pa-brand+span{position:absolute;clip-path:inset(50%)}}
-    @media(max-width:640px){header .pa-brand{width:100px;height:50px}}
+    .pa-brand{display:block;flex:none;width:56px;transition:filter .28s,transform .28s}
+    .pa-brand img{display:block;width:100%;height:auto}
+    .site-footer .pa-brand{width:82px}
+    @media(max-width:640px){header .pa-brand{width:48px}}
     @media(prefers-reduced-motion:no-preference){
       a:is(:hover,:focus-visible,:active) .pa-brand{transform:perspective(280px) rotateX(var(--logo-pitch,8deg)) rotateY(var(--logo-yaw,-14deg)) scale(1.06);filter:drop-shadow(0 0 6px #bcff4366)}
     }
@@ -225,22 +211,7 @@
 
   <body class="bg-ink-950 text-mist-100 font-body antialiased">
     <div id="pa-intro">
-      <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
-        <circle cx="100" cy="100" r="94" stroke-dasharray="1 6.38" stroke-width="4" opacity=".45"/>
-        <g class="orbit">
-          <circle cx="100" cy="100" r="83" stroke-dasharray="90 40.38" stroke-width="2"/>
-          <circle cx="183" cy="100" r="4" fill="#77fff5" stroke="none"/>
-        </g>
-        <path d="M46 67V46H67M133 46H154V67M154 133V154H133M67 154H46V133" stroke="#63efdf" stroke-width="2"/>
-        <defs><clipPath id="pa-avatar-mask"><circle cx="100" cy="100" r="61"/></clipPath></defs>
-        <image href="/assets/pa-horizontal.webp" x="46" y="64" width="108" height="72" clip-path="url(#pa-avatar-mask)"/>
-        <circle cx="100" cy="100" r="62" stroke="#beff43" stroke-width="2"/>
-        <g class="beam" stroke="#75fff3"><path d="M40 100H160" stroke-width="9" opacity=".18"/><path d="M40 100H160" stroke-width="2"/></g>
-      </svg>
-      <strong>0xaslam_xploit</strong>
-      <small>BUG HUNTER</small>
-      <div class="prompt" aria-hidden="true"><div class="track"></div></div>
-      <button type="button">Skip intro ↗</button>
+      <button type="button" aria-label="Skip intro"><img src="/assets/hunter.svg" alt="" width="164" height="164"></button>
     </div>
     <div id="root"></div>
     <script>
