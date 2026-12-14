@@ -14,7 +14,7 @@ export default function Contact() {
           </div>
 
           <h2 className="mt-5 font-display text-3xl font-semibold text-mist-100 sm:text-5xl text-balance">
-            Let&rsquo;s Connect
+            Let&rsquo;s <span style={{color:"var(--lime)"}}>Connect</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-mist-300">
             Interested in cybersecurity, bug bounty research, responsible disclosure, or
