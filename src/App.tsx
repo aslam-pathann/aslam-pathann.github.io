@@ -20,7 +20,8 @@ import YouTubeSection from "./sections/YouTubeSection";
 import Contact from "./sections/Contact";
 
 const homeTitle = document.title;
-const isGallery = () => ["#appreciation-letters","#hall-of-fame","#certificates"].includes(location.hash) ? location.hash : "";
+const galleryPath = "#" + location.pathname.slice(1).replace(/\.html$/, "");
+const isGallery = () => ["#appreciation-letters","#hall-of-fame","#certificates"].includes(galleryPath) ? galleryPath : "";
 
 function useSmoothScroll() {
   useLayoutEffect(() => {
@@ -99,7 +100,14 @@ export default function App() {
   const [gallery, setGallery] = useState(isGallery);
 
   useLayoutEffect(() => {
-    const route = () => setGallery(isGallery());
+    const route = () => {
+      if (["#appreciation-letters","#hall-of-fame","#certificates"].includes(location.hash)) {
+        location.replace("/"+location.hash.slice(1)+".html");
+        return;
+      }
+      setGallery(isGallery());
+    };
+    route();
     window.addEventListener("hashchange", route);
     return () => window.removeEventListener("hashchange", route);
   }, []);
@@ -113,7 +121,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-ink-950">
       <a
-        href={gallery || "#main-content"}
+        href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-signal focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-ink-950"
       >
         Skip to main content
@@ -132,7 +140,7 @@ export default function App() {
             .return-home:hover{border-color:var(--lime)}
           `}</style>
           {gallery === "#appreciation-letters" ? <Letters /> : gallery === "#certificates" ? <Certificates /> : <HallOfFame />}
-          <a className="return-home" href="#home">← Back to portfolio</a>
+          <a className="return-home" href="/#home">← Back to portfolio</a>
         </> : <>
         <Hero />
         <About />

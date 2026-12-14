@@ -239,7 +239,7 @@ export default function Hero(){
       <Earth />
     </div>
     <div className="readout">
-      <a href="#hall-of-fame"><b>{hallOfFame.length}</b> Organizations</a>
+      <a href="/hall-of-fame.html"><b>{hallOfFame.length}</b> Organizations</a>
       <a href="#about"><b>Top 1%</b> TryHackMe</a>
       <a href="#focus"><b>Web + API</b> Security</a>
     </div>

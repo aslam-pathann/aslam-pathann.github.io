@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X, ShieldCheck } from "lucide-react";
+import { navHref } from "../navHref";
 import { nav } from "../data/content";
 
 export default function Navbar() {
@@ -79,7 +80,7 @@ export default function Navbar() {
       `}</style>
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <a
-          href="#home"
+          href={navHref("#home")}
           className="flex items-center gap-2 font-display text-sm font-semibold tracking-wide text-mist-100"
         >
           <ShieldCheck className="h-5 w-5 text-signal" strokeWidth={1.75} aria-hidden="true" />
@@ -92,7 +93,7 @@ export default function Navbar() {
           {nav.map((item) => (
             <li key={item.href}>
               <a
-                href={item.href}
+                href={navHref(item.href)}
                 data-link="section"
                 onPointerMove={e=>{
                   const link=e.currentTarget;
@@ -135,7 +136,7 @@ export default function Navbar() {
           {nav.map((item) => (
             <li key={item.href}>
               <a
-                href={item.href}
+                href={navHref(item.href)}
                 data-link="section"
                 onPointerMove={e=>{
                   const link=e.currentTarget;

@@ -1,5 +1,6 @@
 import SocialLinks from "./SocialLinks";
 import { ShieldCheck } from "lucide-react";
+import { navHref } from "../navHref";
 import { nav, profile } from "../data/content";
 
 export default function Footer() {
@@ -20,7 +21,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <a href="#home" className="flex items-center gap-2 font-display text-base font-semibold text-mist-100">
+            <a href={navHref("#home")} className="flex items-center gap-2 font-display text-base font-semibold text-mist-100">
               <ShieldCheck className="h-5 w-5 text-signal" strokeWidth={1.75} aria-hidden="true" />
               {profile.name}
             </a>
@@ -38,8 +39,8 @@ export default function Footer() {
             <ul className="mt-4 space-y-1">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} data-link="section"
-                    aria-current={location.hash===item.href && ["#appreciation-letters","#certificates","#hall-of-fame"].includes(item.href)?"true":undefined}
+                  <a href={navHref(item.href)} data-link="section"
+                    aria-current={location.pathname===navHref(item.href) && ["#appreciation-letters","#certificates","#hall-of-fame"].includes(item.href)?"true":undefined}
                     onPointerMove={e=>{
                       const link=e.currentTarget;
                       link.style.setProperty("--spot",e.clientX-link.getBoundingClientRect().left+"px");

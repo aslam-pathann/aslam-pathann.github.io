@@ -124,10 +124,13 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "alternateName": ["Pathan Aslam", "0xaslam_xploit"],
+    "image": "https://aslam-pathann.github.io/assets/profile.png",
     "name": "Aslam Pathan",
     "url": "https://aslam-pathann.github.io/",
     "jobTitle": "Web & API Security Researcher",
     "sameAs": [
+      "https://www.instagram.com/0xaslam_xploit/",
       "https://github.com/aslam-pathann",
       "https://www.linkedin.com/in/aslam-pathan/",
       "https://youtube.com/@pathanaslam1280"
@@ -234,6 +237,10 @@
       (() => {
         const intro = document.getElementById("pa-intro");
         const root = document.getElementById("root");
+        if(document.referrer.startsWith(location.origin+"/") && performance.getEntriesByType("navigation")[0]?.type==="navigate"){
+          intro.remove();
+          return;
+        }
         const start = performance.now();
         const observer = new MutationObserver(() => {
           if (!root.firstElementChild) return;

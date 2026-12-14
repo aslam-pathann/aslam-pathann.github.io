@@ -45,7 +45,7 @@ export default function Contact() {
               YouTube
             </a>
             <a
-              href="#hall-of-fame"
+              href="/hall-of-fame.html"
               className="lift-hover btn-secondary inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-sm"
             >
               <Trophy className="h-4 w-4" aria-hidden="true" />
