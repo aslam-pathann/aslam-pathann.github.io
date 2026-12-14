@@ -8,6 +8,7 @@ const awards: {name:string; site?:string; id?:string; file:string; date:string; 
   {name:"Quick Heal", site:"www.quickheal.co.in", file:"quick", date:"14 Oct 2026", issuer:"Quick Heal Technologies"},
   {name:"LG Electronics", site:"www.lg.com", file:"lg", date:"28 Sep 2026", issuer:"Product Security Response Team"},
   {name:"TOLVYN", site:"tolvyn.io", file:"tolvyn", date:"28 Sep 2026", issuer:"Certificate of Appreciation"},
+  {name:"LeakSnitch", site:"leaksnitch.com", file:"leaksnitch", date:"10/08/2026", issuer:"Certificate of Recognition"},
   {name:"Zee Entertainment",file:"zee",date:"17 Jul 2026",issuer:"Responsible Disclosure Program",id:"88a703e9-1925-4bfd-8507-aca6d1e58962"},
   {name:"Sir Ganga Ram Hospital",file:"sir",date:"27 Apr 2025",issuer:"Responsible Vulnerability Disclosure Program",id:"add50183-39f6-4100-a504-a1ba3429f78a"},
   {name:"DS Group",file:"ds",date:"28 Jan 2025",issuer:"Certificate Research Program",id:"29f808fa-6661-4165-9c70-dd8f5a99b588"},
