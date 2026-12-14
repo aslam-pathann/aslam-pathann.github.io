@@ -30,83 +30,69 @@ function Earth(){
       }
     }
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-    let frame=0,last=0,elapsed=0,cycle=-1;
-    let target=points[0];
-    const project=([x,y,z]:number[],angle:number)=>{
-      const u=x*Math.cos(angle)-z*Math.sin(angle);
-      return [178*(u*Math.cos(.22)+y*Math.sin(.22)),178*(y*Math.cos(.22)-u*Math.sin(.22)),x*Math.sin(angle)+z*Math.cos(angle)];
-    };
+    const hubs=[[72,22],[0,51],[139,36],[104,1],[55,25],[18,-34],[151,-34],[-74,41],[-122,38],[-46,-23],[-99,19],[-77,-12],[31,30],[116,40],[37,56]].map(([lon,lat])=>
+      [Math.cos(lat*rad)*Math.sin(lon*rad),-Math.sin(lat*rad),Math.cos(lat*rad)*Math.cos(lon*rad)]);
+    const paths=[[0,1],[0,3],[0,4],[3,2],[3,6],[4,5],[1,12],[7,1],[7,8],[8,10],[10,11],[11,9],[9,7],[2,8],[13,14],[12,4],[13,0],[14,1],[5,9]].map(([i,j])=>
+      Array.from({length:61},(_,k)=>{
+        const t=k/60;
+        const v=hubs[i].map((n,m)=>n*(1-t)+hubs[j][m]*t);
+        const scale=(1+.16*Math.sin(Math.PI*t))/Math.hypot(...v);
+        return v.map(n=>n*scale);
+      }));
+    c.setTransform(2,0,0,2,540,540);
+    const ocean=c.createRadialGradient(-60,-80,5,0,0,180);
+    ocean.addColorStop(0,"#104958");ocean.addColorStop(.72,"#061c2a");ocean.addColorStop(.95,"#093042");ocean.addColorStop(1,"#38c8ce");
+    const dots=c.createLinearGradient(-90,-160,80,165);
+    dots.addColorStop(0,"#defe7c");dots.addColorStop(.48,"#54ffbd");dots.addColorStop(1,"#1495ec");
+    let frame=0,last=0,time=0;
     const draw=(now=0)=>{
       if(!reduced.matches) frame=requestAnimationFrame(draw);
-      if(now && now-last<40)return;
-      elapsed+=Math.min(60,now-last);
-      const time=reduced.matches?2800:elapsed;
-      const angle=.64+time*.00015;
-      const pass=Math.floor(time/5000),t=time%5000;
-      // Choose a visible land dot at the moment the beam reaches it.
-      if(pass!==cycle){
-        cycle=pass;
-        const aim=[[65,-38],[-64,24],[30,-82],[-35,-22]][pass%4];
-        let best=Infinity;
-        for(const p of points){
-          const [x,y,z]=project(p,angle+(2000-t)*.00015);
-          const distance=(x-aim[0])**2+(y-aim[1])**2;
-          if(z>.72 && distance<best){target=p;best=distance}
-        }
-      }
-      last=now;
-      const sin=Math.sin(angle),cos=Math.cos(angle);
-      c.setTransform(2,0,0,2,360,360);
-      c.clearRect(-180,-180,360,360);
+      if(now && now-last<32)return;
+      time+=Math.min(65,now-last)/1000;last=now;
+      const angle=1.04+time*.105,s=Math.sin(angle),q=Math.cos(angle);
+      const project=([x,y,z]:number[])=>[178*(x*q-z*s),178*y,x*s+z*q];
+      c.clearRect(-270,-270,540,540);
       c.save();c.rotate(-.22);
-      c.fillStyle="#c7ff65";
+      const disc=(x:number,y:number,r:number)=>{
+        c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+      };
+      c.shadowColor="#10d8ec99";c.shadowBlur=55;c.fillStyle=ocean;disc(0,0,180);
+      c.shadowBlur=0;c.fillStyle=dots;
       for(const [x,y,z] of points){
-        const depth=x*sin+z*cos;
-        if(depth<=0)continue;
-        c.globalAlpha=.36+.64*depth;
-        c.beginPath();c.arc((x*cos-z*sin)*178,y*178,.65+depth,0,7);c.fill();
+        const depth=x*s+z*q;
+        if(depth>0){c.globalAlpha=.26+.74*depth;disc((x*q-z*s)*178,y*178,.55+depth*.98)}
       }
-      c.restore();
-      const [x,y]=project(target,angle);
-      const hit=project(target,angle+(2000-t)*.00015)[1];
-      const beam=t<2000?-180+(hit+180)*t/2000:hit+(180-hit)*Math.min(1,(t-2000)/1400);
-      c.save();
-      c.beginPath();c.arc(0,0,178,0,Math.PI*2);c.clip();
-      if(t<3400){
-        const glow=c.createLinearGradient(0,beam-62,0,beam);
-        glow.addColorStop(0,"#28ffed00");glow.addColorStop(1,"#42fff699");
-        c.fillStyle=glow;c.fillRect(-180,beam-62,360,62);
-        c.shadowBlur=14;c.shadowColor="#44fff1";c.fillStyle="#d4fffc";c.fillRect(-180,beam-1,360,2);
-      }
-      c.restore();
-      const locked=t>=2000 && t<4700;
-      const accent=locked?"#ff805e":"#62fff1";
-      c.save();
-      if(locked){
-        c.save();c.translate(x,y);
-        const pulse=((t-2000)%1150)/1150;
-        c.strokeStyle=accent;c.lineWidth=2;c.globalAlpha=1-pulse;
-        c.beginPath();c.arc(0,0,18+33*pulse,0,7);c.stroke();
-        c.globalAlpha=1;c.fillStyle="#100e16";c.beginPath();c.arc(0,0,16,0,7);c.fill();c.stroke();
-        c.lineCap="round";
-        for(let i=0;i<4;i++){
-          c.beginPath();c.moveTo(12,22);c.lineTo(22,22);c.lineTo(22,12);c.stroke();c.rotate(Math.PI/2);
-        }
-        // Small beetle silhouette inside the tracking reticle.
-        c.fillStyle=accent;c.beginPath();c.ellipse(0,2,6,7,0,0,7);c.fill();
-        c.beginPath();c.arc(0,-5,3.5,0,7);c.fill();
-        for(const side of [-1,1]){
-          for(const n of [-1,0,1]){
-            c.beginPath();c.moveTo(side*5,2+n*3);c.lineTo(side*9,2+n*6);c.stroke();
+      c.globalAlpha=1;c.lineCap="round";
+      paths.forEach((path,i)=>{
+        const phase=(time*.38+i*.381)%1;
+        const color=i%3===0?"#ceff48":"#60faff";
+        c.strokeStyle=color;
+        let prev=project(path[0]);
+        for(let k=1;k<=60;k++){
+          const p=project(path[k]);
+          if(p[2]>0 && prev[2]>0){
+            const tail=Math.max(0,1-(phase-k/60)*4);
+            const light=k/60<=phase?tail:0;
+            c.globalAlpha=Math.min(1,p[2]*4)*(.35+.65*light);
+            c.lineWidth=1+1.8*light;
+            c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(p[0],p[1]);c.stroke();
           }
-          c.beginPath();c.moveTo(side*2,-6);c.lineTo(side*5,-10);c.stroke();
+          prev=p;
         }
-        c.restore();
-      }
-      c.fillStyle="#061119f5";c.strokeStyle=accent;c.lineWidth=1.2;
-      c.beginPath();c.roundRect(-87,92,174,33,8);c.fill();c.stroke();
-      c.font="bold 15px monospace";c.textAlign="center";c.fillStyle=accent;
-      c.fillText(locked?"[ BUG DETECTED ]":"[ SCANNING"+".".repeat(1+Math.floor(t/350)%3)+" ]",0,114);
+        const [x,y,z]=project(path[Math.round(phase*60)]);
+        if(z>.06){
+          c.globalAlpha=1;c.shadowColor=color;c.shadowBlur=15;c.fillStyle="white";disc(x,y,2.3);c.shadowBlur=0;
+        }
+      });
+      hubs.forEach((hub,i)=>{
+        const [x,y,z]=project(hub);
+        if(z<.1)return;
+        const pulse=(time*.53+i*.27)%1;
+        c.globalAlpha=1;c.fillStyle="#c7ff42";c.shadowColor="#baff33";c.shadowBlur=16;
+        disc(x,y,i===0?6:4);c.shadowBlur=0;c.fillStyle="#fff";disc(x,y,2);
+        c.strokeStyle="#cdff63";c.globalAlpha=1-pulse;c.lineWidth=1.5;
+        c.beginPath();c.arc(x,y,6+pulse*14,0,7);c.stroke();
+      });
       c.restore();
     };
     const reset=()=>{cancelAnimationFrame(frame);last=0;draw()};
@@ -114,14 +100,14 @@ function Earth(){
     reduced.addEventListener("change",reset);
     return ()=>{cancelAnimationFrame(frame);reduced.removeEventListener("change",reset)};
   },[]);
-  return <div className="scanner" role="img" aria-label="Simulated bug hunt on a rotating Earth with a scanning beam and tracking marker">
-    <canvas ref={ref} width="720" height="720"/>
+  return <div className="scanner" role="img" aria-label="Rotating Earth with light trails connecting pulsing network nodes">
+    <canvas ref={ref} width="1080" height="1080"/>
     <svg viewBox="0 0 540 540" fill="none" aria-hidden="true">
       <defs><path id="earth-ring" d="M45 270a225 225 0 1 1 450 0a225 225 0 1 1 -450 0"/></defs>
       <g stroke="#c0ff42">
         <circle cx="270" cy="270" r="258" opacity=".45" strokeDasharray="1 7" strokeWidth="6"/>
-        <circle cx="270" cy="270" r="202" opacity=".32"/>
-        <g opacity=".15" transform="rotate(-12.6 270 270)">
+        <circle cx="270" cy="270" r="202" opacity=".25" strokeDasharray="34 6 2 6"/>
+        <g opacity=".08" transform="rotate(-12.6 270 270)">
           {[45,95,140,178].map(r=><ellipse key={r} cx="270" cy="270" rx={r} ry="178"/>)}
           {[-135,-90,-45,0,45,90,135].map(y=><path key={y} d={'M'+(270-Math.sqrt(178**2-y*y))+' '+(270+y)+'h'+2*Math.sqrt(178**2-y*y)}/>)}
         </g>
@@ -189,11 +175,11 @@ export const theme = `
 @media(max-width:420px){.hunt-links{gap:6px}.hunt-links a{padding:12px 7px;gap:4px;font-size:11px}}
 .hunt-links a{padding:15px 19px;border:1px solid #515846;border-radius:4px;transition:.22s}
 .hunt-links a:hover{transform:translateY(-3px);box-shadow:0 0 25px #baff4229;border-color:var(--lime)}
-.scanner canvas{position:absolute;inset:16.6667%;width:66.6666%;height:66.6666%;border-radius:50%;background:radial-gradient(circle at 32% 25%,#205977,#092c43 47%,#020916 76%);box-shadow:inset 3px 2px 14px #6cf5ff88,0 0 35px #1ebbb64a;border:1px solid #70efe9}
+.scanner canvas{position:absolute;inset:0;width:100%;height:100%}
 .scanner svg{position:relative}
 .scanner{position:relative;color:var(--lime);background:radial-gradient(circle,#8eff121a,transparent 68%)}
 .scanner svg{width:100%;display:block}
-.rotor{transform-origin:center;animation:huntSpin 34s linear infinite}
+.rotor{transform-origin:center;animation:huntSpin 54s linear infinite}
 
 
 
