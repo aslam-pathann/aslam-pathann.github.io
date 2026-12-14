@@ -128,7 +128,6 @@ const letters: Record<string,string> = { PodBanter: "/letters/podbanter.jpg", Wh
 const entries = hallOfFame.filter(item => item.cta !== "View Certificate").map(item => ({
   ...item,
   reports: reviewedFindings[item.org]?.length ?? item.reports,
-  informational: reviewedFindings[item.org] ? 0 : ("informational" in item ? item.informational : 0),
   bugs: findings[item.org] ?? [],
   domain: new URL(item.href).hostname.replace(/^www\./,""),
 })).sort((a,b)=>(b.reports ?? 0)-(a.reports ?? 0) || b.bugs.length-a.bugs.length);
@@ -211,9 +210,6 @@ export default function HallOfFame() {
       .honor .bug-toggle{font:600 15px 'Space Grotesk',sans-serif}
       .public-findings li>span{min-width:0}
       .public-findings ul{background:linear-gradient(135deg,#131c17,#09100e);border-color:#c0ff422b}
-      .public-findings .report-status{display:block;width:fit-content;margin-top:6px;padding:3px 7px;border-radius:5px;font:500 10px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--lime);background:#c0ff4210;border:1px solid #c0ff4236}
-      .public-findings [data-status]:is([data-status="Reported"],[data-status="Pending"]){color:#ffdc94;background:#ffc0560b;border-color:#ffc05638}
-      .public-findings [data-status]:is([data-status="Informational"],[data-status="Not applicable"],[data-status="Not reproduced"]){color:#c4cedb;background:#bbd9ff09;border-color:#bbd9ff30}
       @media(prefers-reduced-motion:no-preference){.public-findings li{transition:background .2s,color .2s,box-shadow .2s}.public-findings li:hover{background:#c0ff420a;color:white;box-shadow:-9px 0 #c0ff420a,9px 0 #c0ff420a}}
       .public-findings li+li{border-top:1px solid #abcfff1f}
       .public-findings li::before{content:counter(finding,decimal-leading-zero);color:var(--lime);font:500 11px var(--mono);flex:none}
@@ -257,7 +253,7 @@ export default function HallOfFame() {
                 node.style.setProperty("--y",event.clientY-rect.top+"px");
               }}>
               <div className="honors-row"><span className="mark"><img src={logos[e.domain.replace(/^help\./,"")]} alt="" width="42" height="42" /></span>
-                <small>{reviewedFindings[e.org] ? e.bugs.length+(e.bugs.length===1?" report":" reports") : e.reports ? e.reports+(e.reports===1?" report":" reports") : "Hall of Fame"}{e.informational ? <><br/>+ {e.informational} informational</> : null}</small>
+                <small>{reviewedFindings[e.org] ? e.bugs.length+(e.bugs.length===1?" report":" reports") : e.reports ? e.reports+(e.reports===1?" report":" reports") : "Hall of Fame"}</small>
               </div>
               <h3>{e.org}</h3><small>{e.domain}</small>
               <footer><a className="honors-row recognition-link" href={e.href} target="_blank" rel="noopener noreferrer" aria-label={e.cta+" — "+e.org}>{e.cta}<ArrowUpRight size={18}/></a></footer>
@@ -271,10 +267,7 @@ export default function HallOfFame() {
                 </button>
                 <div id={panelId} className="bug-drawer" aria-hidden={!open}>
                 <div className="public-findings">
-                <ul aria-label="Security reports">{e.bugs.map((bug,index)=>{
-                  const status=reportHistory[e.org]?.[index]?.[1];
-                  return <li key={bug}><span>{bug}{status && <span className="report-status" data-status={status}>{status}</span>}</span></li>;
-                })}</ul>
+                <ul aria-label="Security reports">{e.bugs.map(bug=><li key={bug}><span>{bug}</span></li>)}</ul>
                 {letters[e.org] && <a className="letter-proof" tabIndex={open?0:-1} href={letters[e.org]} target="_blank" rel="noopener noreferrer">View public letter ↗</a>}
               </div></div></>}
             </article>
