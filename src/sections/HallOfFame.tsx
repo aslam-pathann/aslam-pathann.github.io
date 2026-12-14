@@ -84,6 +84,7 @@ const entries = hallOfFame.filter(item => item.cta !== "View Certificate").map(i
 }));
 
 export default function HallOfFame() {
+  const [revealed, reveal] = useState("");
   const [query, search] = useState("");
   const visible = entries.filter(e => 
     [e.org,e.domain,...e.bugs].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
@@ -137,7 +138,22 @@ export default function HallOfFame() {
       }
       .honor h3{margin:18px 0 3px;font:600 23px 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#f1f7ff;overflow-wrap:anywhere}
       .honor small{font:12px monospace;color:#adbed3;overflow-wrap:anywhere}
-      .public-findings{margin:15px 0 0}
+      .honors-grid{align-items:start}
+      .bug-toggle{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;min-height:44px;padding:0 12px;border:1px solid #85efcf40;border-radius:8px;background:#55ffd609;color:#97efda;font:500 12px var(--mono);cursor:pointer;transition:background .24s,border-color .24s}
+      .bug-toggle span:last-child{font-size:19px;transition:transform .28s}
+      .bug-toggle[aria-expanded=true]{color:var(--lime);background:#c0ff4210;border-color:#c0ff4266}
+      .bug-toggle[aria-expanded=true] span:last-child{transform:rotate(45deg)}
+      .bug-drawer{position:relative;z-index:1;display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transform:translateY(-6px);transition:grid-template-rows .32s,opacity .22s,transform .32s,visibility .32s}
+      .bug-drawer[aria-hidden=false]{grid-template-rows:1fr;visibility:visible;opacity:1;transform:none}
+      .public-findings{min-height:0;overflow:hidden}
+      .public-findings ul:before{content:"";flex-basis:100%;height:5px}
+      @keyframes findingIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+      @media(prefers-reduced-motion:no-preference){
+        .bug-drawer[aria-hidden=false] li{animation:findingIn .28s both}
+        .bug-drawer[aria-hidden=false] li:nth-child(n+2){animation-delay:.07s}
+        .bug-drawer[aria-hidden=false] li:nth-child(n+3){animation-delay:.14s}
+      }
+      @media(prefers-reduced-motion:reduce){.bug-drawer,.bug-toggle,.bug-toggle span{transition:none}}
       .public-findings ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
       .public-findings li{color:#abf5df;background:#52dfbd0d;border:1px solid #65f6d335;border-radius:6px;padding:5px 9px;font:500 13px/1.45 Inter,sans-serif}
       .honor .letter-proof{position:relative;z-index:2;display:inline-block;margin-top:10px;font:12px var(--mono);text-decoration:underline}
@@ -154,12 +170,21 @@ export default function HallOfFame() {
           subtitle="Explore my security acknowledgments and the findings confirmed by each organization." />
         <div className="honors-tools">
           <p role="status" className="text-sm text-slate-300">{visible.length} of {entries.length} organizations</p>
-          <label><Search size={17}/><input type="search" placeholder="Search name, domain or bug" aria-label="Search recognition by name, domain or bug" value={query} onChange={e=>search(e.target.value)}/></label>
+          <label><Search size={17}/><input type="search" placeholder="Search name, domain or bug" aria-label="Search recognition by name, domain or bug" value={query} onChange={e=>{reveal("");search(e.target.value)}}/></label>
         </div>
         {!visible.length && <button className="mt-5 text-teal-300" onClick={()=>{search("")}}>No matches. Clear search</button>}
         <div className="honors-grid">
           {visible.map(e=>{
+            const open = revealed === e.org;
+            const panelId = "findings-" + entries.indexOf(e);
             return <article className="honor" key={e.href}
+              onPointerEnter={event=>{if(event.pointerType==="mouse") reveal(e.org)}}
+              onPointerLeave={event=>{if(event.pointerType==="mouse" && !event.currentTarget.querySelector(".letter-proof:focus")) reveal("")}}
+              onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget)) reveal("")}}
+              onKeyDown={event=>{if(event.key==="Escape"){
+                if(event.currentTarget.querySelector(".letter-proof:focus")) event.currentTarget.querySelector<HTMLButtonElement>(".bug-toggle")?.focus();
+                reveal("");
+              }}}
               style={{color:"var(--lime)"}}
               onPointerMove={event=>{
                 const node=event.currentTarget, rect=node.getBoundingClientRect();
@@ -174,11 +199,18 @@ export default function HallOfFame() {
                 <small>{e.reports ? e.reports+(e.reports===1?" report":" reports") : "Hall of Fame"}</small>
               </div>
               <h3>{e.org}</h3><small>{e.domain}</small>
-              {e.bugs.length>0 && <div className="public-findings">
-                <ul aria-label="Recognized security findings">{e.bugs.map(bug=><li key={bug}>{bug}</li>)}</ul>
-                {letters[e.org] && <a className="letter-proof" href={letters[e.org]} target="_blank" rel="noopener noreferrer">View public letter ↗</a>}
-              </div>}
               <footer><a className="honors-row recognition-link" href={e.href} target="_blank" rel="noopener noreferrer" aria-label={e.cta+" — "+e.org}>{e.cta}<ArrowUpRight size={18}/></a></footer>
+              {e.bugs.length>0 && <>
+                <button type="button" className="bug-toggle" aria-controls={panelId} aria-expanded={open}
+                  onClick={()=>reveal(open?"":e.org)}>
+                  <span>{open?"Hide":"Show"} bug names ({e.bugs.length})</span>
+                  <span aria-hidden="true">+</span>
+                </button>
+                <div id={panelId} className="bug-drawer" aria-hidden={!open}>
+                <div className="public-findings">
+                <ul aria-label="Recognized security findings">{e.bugs.map(bug=><li key={bug}>{bug}</li>)}</ul>
+                {letters[e.org] && <a className="letter-proof" tabIndex={open?0:-1} href={letters[e.org]} target="_blank" rel="noopener noreferrer">View public letter ↗</a>}
+              </div></div></>}
             </article>
           })}
         </div>
