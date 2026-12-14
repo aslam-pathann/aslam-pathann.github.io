@@ -83,7 +83,7 @@ export default function Navbar() {
           href={navHref("#home")}
           className="flex items-center gap-2 font-display text-sm font-semibold tracking-wide text-mist-100"
         >
-          <span className="pa-brand"><img src="/assets/pa-logo.webp" alt="" width="1254" height="1254" /></span>
+          <span className="pa-brand"><img src="/assets/pa-horizontal.webp" alt="" width="1536" height="1024" /></span>
           <span>
             ASLAM<span className="text-signal">.</span>PATHAN
           </span>
