@@ -98,7 +98,18 @@ export const theme = `
 .hunt{grid-template-columns:51% 49%;padding:28px 0 52px;gap:0}
 .call-sign,.hunt-links,.readout a{display:flex;align-items:center;gap:13px;font:500 13px var(--mono)}
 .call-sign{color:var(--lime);letter-spacing:.06em}
-.call-sign img{width:46px;height:46px;object-fit:cover;border-radius:5px;filter:grayscale(1);border:1px solid #768360}
+.call-sign{width:fit-content;gap:16px;font-size:clamp(10px,2.8vw,13px)}
+.hunter-avatar{position:relative;display:grid;place-items:center;flex:none;width:clamp(62px,8vw,82px);aspect-ratio:1;border-radius:50%;background:#101712;box-shadow:0 0 0 1px #bdff4433,0 0 24px #aaff421a;transition:box-shadow .35s,transform .35s}
+.hunter-avatar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,var(--lime),transparent 24%,transparent 40%,#53efd1 50%,transparent 74%,transparent 90%,var(--lime));animation:avatar-ring 9s linear infinite}
+@keyframes avatar-ring{to{transform:rotate(1turn)}}
+.hunter-photo{position:absolute;inset:2px;overflow:hidden;border-radius:50%;border:4px solid #101510;background:#201b23}
+.hunter-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform .45s ease}
+.hunter-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,#eaffeb66,transparent 66%);transform:translateX(-120%)}
+.hunter-avatar:after{content:"";position:absolute;right:4%;bottom:5%;width:17%;aspect-ratio:1;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px #0b100a,0 0 13px #bdff4277}
+.call-sign:is(:hover,:active) .hunter-avatar{transform:translateY(-2px) scale(1.06);box-shadow:0 0 0 1px #baff4288,0 0 28px #aaff423d}
+.call-sign:is(:hover,:active) .hunter-photo img{transform:scale(1.23) rotate(-4deg)}
+.call-sign:is(:hover,:active) .hunter-photo:after{transform:translateX(120%);transition:transform .8s}
+@media(prefers-reduced-motion:reduce){.hunter-avatar:before{animation:none}.call-sign:is(:hover,:active) .hunter-avatar{transform:none}.call-sign:is(:hover,:active) .hunter-photo img{transform:scale(1.12)}.hunter-photo:after{display:none}}
 #home h1{font:700 min(6.35vw,78px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.065em;margin:26px 0;white-space:nowrap;min-height:1.15em}
 #home h1 span{color:var(--lime)}
 #home .typing:after{content:"";display:inline-block;width:.045em;height:.86em;vertical-align:-.06em;background:var(--lime);margin-left:.07em;animation:blinkCursor .7s steps(2) infinite}
@@ -138,7 +149,7 @@ export const theme = `
 #root #contact h2{font-size:clamp(40px,6vw,84px)}
 #root :focus-visible{outline-color:var(--lime)}
 @media(max-width:960px){.hunt{grid-template-columns:54% 46%}#home h1{font-size:6.7vw}.readout a{flex-direction:column;gap:5px}#root header nav ul a{padding-inline:8px;font-size:12px}}
-@media(max-width:740px){#root #home{padding-top:78px}.hunt{grid-template-columns:100%;padding:24px 0;gap:22px}.scanner{width:min(100%,430px);justify-self:center}#home h1{font-size:min(12.4vw,84px);margin:22px 0}#home p{font-size:15px}.hunt-links a{padding:13px 11px;font-size:12px}.readout b{font-size:16px}.readout a{font-size:10px;text-align:center}.call-sign{font-size:11px}#root #about p.text-lg{padding-left:14px;font-size:15px}}
+@media(max-width:740px){#root #home{padding-top:78px}.hunt{grid-template-columns:100%;padding:24px 0;gap:22px}.scanner{width:min(100%,430px);justify-self:center}#home h1{font-size:min(12.4vw,84px);margin:22px 0}#home p{font-size:15px}.hunt-links a{padding:13px 11px;font-size:12px}.readout b{font-size:16px}.readout a{font-size:10px;text-align:center}.call-sign{gap:12px;font-size:clamp(10px,3vw,11px)}#root #about p.text-lg{padding-left:14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.rotor,#home h2:after{animation:none!important}}
 #root header a.bg-signal{color:#101608}
 `;
@@ -165,7 +176,7 @@ export default function Hero(){
     <style>{theme}</style>
     <div className="hunt">
       <div>
-        <div className="call-sign"><img src="./assets/profile.png" alt="Pathan Aslam" />0xaslam_xploit ~ $ whoami</div>
+        <div className="call-sign"><span className="hunter-avatar"><span className="hunter-photo"><img src="./assets/profile.png" alt="Pathan Aslam" /></span></span>0xaslam_xploit ~ $ whoami</div>
         <TypedIntro />
         <p>I test web apps and APIs for security flaws, document how they affect users, and work with teams to fix them.</p>
         <div className="hunt-links">
