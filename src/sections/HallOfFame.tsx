@@ -4,15 +4,66 @@ import logos from "../data/recognitionLogos";
 import SectionHeading from "../components/SectionHeading";
 import { hallOfFame } from "../data/content";
 
+// Only use public acknowledgements or letters already published on this site.
+const findings: Record<string, string[]> = {
+  "PodBanter": [
+    "Weak password policy",
+    "RSS token exposure in analytics",
+    "Case-insensitive reset token validation"
+  ],
+  "Whir": [
+    "Missing password change notification",
+    "Weak password policy"
+  ],
+  "PESCHECK": [
+    "Missing login rate limiting"
+  ],
+  "ISOMATE": [
+    "Unicode email spoofing",
+    "Stored cross-site scripting (XSS)",
+    "Insufficient email change verification",
+    "Session invalidation failure",
+    "Missing password length limit",
+    "Missing password change notification",
+    "Missing admin re-authentication"
+  ],
+  "Social Climate": [
+    "Cleartext transmission of sensitive data (CWE-319)"
+  ],
+  "Protectstar": [
+    "Date of birth validation issue"
+  ],
+  "Comps.gg": [
+    "Weak password policy"
+  ],
+  "MageArgus": [
+    "Missing password reset notification"
+  ],
+  "Safe Secure Audit": [
+    "Missing email verification at registration"
+  ],
+  "CyberDudeBivash": [
+    "Broken access control and visitor data disclosure"
+  ],
+  "Panluma": [
+    "Dangling DNS record (CNAME)"
+  ],
+  "MsgHub": [
+    "SSRF protection bypass"
+  ]
+};
+const letters: Record<string,string> = { PodBanter: "/letters/podbanter.jpg", Whir: "/letters/whir.jpg" };
+
 const entries = hallOfFame.filter(item => item.cta !== "View Certificate").map(item => ({
   ...item,
+  bugs: findings[item.org] ?? [],
   domain: new URL(item.href).hostname.replace(/^www\./,""),
 }));
 
 export default function HallOfFame() {
   const [query, search] = useState("");
   const visible = entries.filter(e => 
-    (e.org+" "+e.domain).toLowerCase().includes(query.trim().toLowerCase()));
+    [e.org,e.domain,...e.bugs].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <section id="hall-of-fame" className="py-20 border-b border-white/10">
       <style>{`
@@ -25,7 +76,7 @@ export default function HallOfFame() {
       .honors-tools button[aria-pressed=true]{color:#081923;background:#79f5d5}
       .honors-tools input{background:none;outline:none;min-width:0;width:100%}
       .honors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:12px}
-      .honor{position:relative;isolation:isolate;overflow:hidden;padding:22px;display:block;max-width:550px;border:1px solid #aecfff26;border-radius:18px;background:linear-gradient(125deg,#101f32,#08101e);transition:transform .28s,border-color .28s,box-shadow .28s}
+      .honor{position:relative;isolation:isolate;overflow:hidden;padding:22px;display:flex;flex-direction:column;max-width:550px;border:1px solid #aecfff26;border-radius:18px;background:linear-gradient(125deg,#101f32,#08101e);transition:transform .28s,border-color .28s,box-shadow .28s}
       .honor:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(240px at var(--x,50%) var(--y,50%),currentColor,transparent);opacity:0;transition:opacity .3s}
       .honor:hover:before,.honor:focus-visible:before{opacity:.14}
       .honor:hover,.honor:focus-visible{transform:translateY(-5px);border-color:currentColor;box-shadow:0 15px 32px #0006}
@@ -51,18 +102,24 @@ export default function HallOfFame() {
       @property --halo{syntax:"<angle>";inherits:false;initial-value:0deg}
       @keyframes logoOrbit{to{--halo:360deg}}
       @keyframes logoGlint{from{background-position:110% 0}to{background-position:-10% 0}}
-      #root #hall-of-fame .honor:is(:hover,:focus-visible,:active) .mark{
+      #root #hall-of-fame .honor:is(:hover,:focus-within,:active) .mark{
         transform:perspective(320px) translateY(-2px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.12);
         box-shadow:0 0 16px #bcff424d,0 8px 34px #91ff3438;
       }
-      .honor:is(:hover,:focus-visible,:active) .mark::before{opacity:1;animation:logoOrbit 2.8s linear infinite}
-      .honor:is(:hover,:focus-visible,:active) .mark::after{opacity:1;animation:logoGlint .78s ease-out forwards}
+      .honor:is(:hover,:focus-within,:active) .mark::before{opacity:1;animation:logoOrbit 2.8s linear infinite}
+      .honor:is(:hover,:focus-within,:active) .mark::after{opacity:1;animation:logoGlint .78s ease-out forwards}
       @media(prefers-reduced-motion:reduce){
         .honor .mark::before,.honor .mark::after{animation:none!important}
         .honor .mark::after{display:none}
       }
       .honor h3{margin:18px 0 3px;font:600 23px 'Space Grotesk',sans-serif;letter-spacing:-.03em;color:#f1f7ff;overflow-wrap:anywhere}
       .honor small{font:12px monospace;color:#adbed3;overflow-wrap:anywhere}
+      .public-findings{margin:15px 0 0}
+      .public-findings ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+      .public-findings li{color:#abf5df;background:#52dfbd0d;border:1px solid #65f6d335;border-radius:6px;padding:5px 9px;font:500 13px/1.45 Inter,sans-serif}
+      .honor .letter-proof{position:relative;z-index:2;display:inline-block;margin-top:10px;font:12px var(--mono);text-decoration:underline}
+      .honor .recognition-link:after{content:"";position:absolute;inset:0}
+      .honor:focus-within{border-color:var(--lime)}
       .honor footer{border-top:1px solid #abcfff22;margin-top:20px;padding-top:15px;font:500 13px Inter,sans-serif}
       .honor footer svg{transition:transform .3s}
       .honor:hover footer svg{transform:translate(3px,-3px)}
@@ -74,12 +131,12 @@ export default function HallOfFame() {
           subtitle="Explore public acknowledgments from my security research." />
         <div className="honors-tools">
           <p role="status" className="text-sm text-slate-300">{visible.length} of {entries.length} organizations</p>
-          <label><Search size={17}/><input type="search" placeholder="Search name or domain" aria-label="Search recognition by name or domain" value={query} onChange={e=>search(e.target.value)}/></label>
+          <label><Search size={17}/><input type="search" placeholder="Search name, domain or bug" aria-label="Search recognition by name, domain or bug" value={query} onChange={e=>search(e.target.value)}/></label>
         </div>
         {!visible.length && <button className="mt-5 text-teal-300" onClick={()=>{search("")}}>No matches. Clear search</button>}
         <div className="honors-grid">
           {visible.map(e=>{
-            return <a className="honor" key={e.href} href={e.href} target="_blank" rel="noopener noreferrer"
+            return <article className="honor" key={e.href}
               style={{color:"var(--lime)"}}
               onPointerMove={event=>{
                 const node=event.currentTarget, rect=node.getBoundingClientRect();
@@ -94,8 +151,12 @@ export default function HallOfFame() {
                 <small>{e.reports ? e.reports+(e.reports===1?" report":" reports") : "Hall of Fame"}</small>
               </div>
               <h3>{e.org}</h3><small>{e.domain}</small>
-              <footer className="honors-row">{e.cta}<ArrowUpRight size={18}/></footer>
-            </a>
+              {e.bugs.length>0 && <div className="public-findings">
+                <ul aria-label="Publicly documented findings">{e.bugs.map(bug=><li key={bug}>{bug}</li>)}</ul>
+                {letters[e.org] && <a className="letter-proof" href={letters[e.org]} target="_blank" rel="noopener noreferrer">View public letter ↗</a>}
+              </div>}
+              <footer><a className="honors-row recognition-link" href={e.href} target="_blank" rel="noopener noreferrer" aria-label={e.cta+" — "+e.org}>{e.cta}<ArrowUpRight size={18}/></a></footer>
+            </article>
           })}
         </div>
       </div>
