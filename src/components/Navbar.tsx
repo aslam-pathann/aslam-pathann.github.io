@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X, ShieldCheck } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { navHref } from "../navHref";
 import { nav } from "../data/content";
 
@@ -78,12 +78,12 @@ export default function Navbar() {
 @media(min-width:768px) and (max-width:880px){#root header nav>a span{font-size:11px}#root header nav a[data-link=section]{padding-inline:5px;font-size:11px}#root header nav a[data-link=social]:after{display:none}}
 @media(prefers-reduced-motion:reduce){#root :is(header,.site-footer) *{animation:none!important;transition:none!important}}
       `}</style>
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-2 sm:px-8">
         <a
           href={navHref("#home")}
           className="flex items-center gap-2 font-display text-sm font-semibold tracking-wide text-mist-100"
         >
-          <ShieldCheck className="h-5 w-5 text-signal" strokeWidth={1.75} aria-hidden="true" />
+          <span className="pa-brand"><img src="/assets/pa-logo.webp" alt="" width="1254" height="1254" /></span>
           <span>
             ASLAM<span className="text-signal">.</span>PATHAN
           </span>

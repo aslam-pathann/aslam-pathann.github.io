@@ -1,5 +1,5 @@
 import SocialLinks from "./SocialLinks";
-import { ShieldCheck } from "lucide-react";
+
 import { navHref } from "../navHref";
 import { nav, profile } from "../data/content";
 
@@ -22,7 +22,7 @@ export default function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <a href={navHref("#home")} className="flex items-center gap-2 font-display text-base font-semibold text-mist-100">
-              <ShieldCheck className="h-5 w-5 text-signal" strokeWidth={1.75} aria-hidden="true" />
+              <span className="pa-brand"><img src="/assets/pa-logo.webp" alt="" width="1254" height="1254" /></span>
               {profile.name}
             </a>
             <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-mist-500">
