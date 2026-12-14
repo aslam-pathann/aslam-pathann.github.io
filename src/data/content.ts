@@ -53,7 +53,7 @@ export const hallOfFame = [
   {"org":"PESCHECK","href":"https://pescheck.io/responsible-disclosure-hall-of-fame/","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
   {"org":"TrekMail","href":"https://trekmail.net/security/hall-of-fame","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
   {"org":"HelloAeterna","href":"https://helloaeterna.com/security#pathan-aslam","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
-  {"org":"ISOMATE","href":"https://isomate.io/en/security-hall-of-fame-2/","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
+  {"org":"ISOMATE","href":"https://isomate.io/en/security-hall-of-fame-2/","cta":"View Hall of Fame","note":"Hall of Fame","reports":7},
   {"org":"Social Climate","href":"https://socialclimate.tech/hall-of-fame/","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
   {"org":"Yorosis","href":"https://www.yorosis.com/responsible-disclosure/","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
   {"org":"Kickbacks.ai","href":"https://kickbacks.ai/security-acknowledgements","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
@@ -69,7 +69,7 @@ export const hallOfFame = [
   {"org":"CyberDudeBivash","href":"https://cyberdudebivash.in/security/hall-of-fame","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
   {"org":"Panluma","href":"https://www.panluma.ai/security/hall-of-fame","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
   {"org":"MsgHub","href":"https://msghub.info/bug-bounty","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
-  {"org":"Devsly","href":"https://devsly.io/thanks","cta":"View Hall of Fame","note":"Hall of Fame","reports":null},
+  {"org":"Devsly","href":"https://devsly.io/thanks","cta":"View Hall of Fame","note":"Hall of Fame","reports":18,"informational":8},
   {
     org: "TATA Motors",
     href: "https://cyber.comolho.com/verify-certificate/006b2509-fb80-4d7a-bc8f-76c84075b64c/",
