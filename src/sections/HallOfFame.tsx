@@ -4,34 +4,57 @@ import logos from "../data/recognitionLogos";
 import SectionHeading from "../components/SectionHeading";
 import { hallOfFame } from "../data/content";
 
-// Public acknowledgements and non-confidential categories confirmed by the organizations.
-const reviewedFindings: Record<string, string[]> = {
+// Status applies to each report individually, not to the entire organization.
+const reportHistory: Record<string, [string,string][]> = {
+  "Save My Salary": [
+    ["Email address allowed as a password","Reported"],
+    ["Previous password reuse during password reset","Reported"],
+    ["Missing email notification after password change","Reported"]
+  ],
   "LeakSnitch": [
-    "Stored XSS in SVG profile picture uploads",
-    "Sensitive data visible after logout via browser history"
+    ["Stored XSS in SVG profile picture uploads","Fixed"],
+    ["Missing security notification after password change","Reported"],
+    ["Existing sessions remain active after password change","Reported"],
+    ["HTML injection in password reset emails via profile name","Reported"],
+    ["Missing rate limiting on team invitation emails","Reported"],
+    ["Current password reuse during password change","Reported"],
+    ["Sensitive data visible after logout via browser history","Fixed"],
+    ["Missing security notification after disabling 2FA","Not applicable"]
   ],
   "iAudit Global": [
-    "Authentication token stored in browser local storage",
-    "Current password reuse during password change",
-    "Missing password change notification email",
-    "Missing maximum password length validation during password change",
-    "Missing rate limiting on feedback submissions"
+    ["Authentication token stored in browser local storage","Accepted"],
+    ["Current password reuse during password change","Accepted"],
+    ["Missing password change notification email","Accepted"],
+    ["Missing maximum password length validation during password change","Accepted"],
+    ["Missing rate limiting on feedback submissions","Accepted"]
+  ],
+  "TrekMail": [
+    ["Missing maximum password length validation during registration and password change","Pending"]
   ],
   "Yorosis": [
-    "Stored HTML injection in welcome and invitation emails"
+    ["Stored HTML injection in welcome and invitation emails","Verified"]
   ],
   "Recap Innovations": [
-    "Disposable email accepted despite work or institutional email requirement"
+    ["Disposable email accepted despite work or institutional email requirement","Fixed"]
+  ],
+  "HelloAeterna": [
+    ["Unicode email normalization in magic link sign-in","Informational"]
   ],
   "Devsly": [
-    "Missing rate limiting on email change verification",
-    "Open redirect after sign-in",
-    "Account enumeration through registration errors",
-    "DOM-based XSS in social preview",
-    "DOM-based XSS in sitemap generator"
+    ["Email verification not enforced during registration","Reported"],
+    ["Current password reuse during password change","Reported"],
+    ["Missing rate limiting on email change verification","Verified"],
+    ["Open redirect after sign-in","Fixed"],
+    ["Account enumeration through registration errors","Fixed"],
+    ["DOM-based XSS in social preview","Credited"],
+    ["DOM-based XSS in sitemap generator","Credited"],
+    ["CSRF token issued to unauthenticated clients","Informational"],
+    ["Unicode email normalization in password recovery","Not reproduced"]
   ]
 };
-
+const reviewedFindings: Record<string,string[]> = Object.fromEntries(
+  Object.entries(reportHistory).map(([org,rows])=>[org,rows.map(([name])=>name)])
+);
 const findings: Record<string, string[]> = {
   ...reviewedFindings,
   "PodBanter": [
@@ -78,9 +101,6 @@ const findings: Record<string, string[]> = {
   ],
   "MsgHub": [
     "SSRF protection bypass"
-  ],
-  "Save My Salary": [
-    "Missing password change notification"
   ],
   "QR Vello": [
     "Weak password policy",
@@ -187,7 +207,14 @@ export default function HallOfFame() {
       }
       @media(prefers-reduced-motion:reduce){.bug-drawer,.bug-toggle,.bug-toggle svg{transition:none}}
       .public-findings ul{list-style:none;padding:2px 12px;margin:8px 0 0;background:#060f1dd9;border:1px solid #abcfff20;border-radius:10px;counter-reset:finding}
-      .public-findings li{display:flex;align-items:baseline;gap:10px;counter-increment:finding;color:#e7eff8;padding:10px 0;font:500 14px/1.5 Inter,sans-serif;overflow-wrap:anywhere}
+      .public-findings li{display:flex;align-items:baseline;gap:10px;counter-increment:finding;color:#e7eff8;padding:10px 0;font:500 15px/1.45 'Space Grotesk',sans-serif;overflow-wrap:anywhere}
+      .honor .bug-toggle{font:600 15px 'Space Grotesk',sans-serif}
+      .public-findings li>span{min-width:0}
+      .public-findings ul{background:linear-gradient(135deg,#131c17,#09100e);border-color:#c0ff422b}
+      .public-findings .report-status{display:block;width:fit-content;margin-top:6px;padding:3px 7px;border-radius:5px;font:500 10px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--lime);background:#c0ff4210;border:1px solid #c0ff4236}
+      .public-findings [data-status]:is([data-status="Reported"],[data-status="Pending"]){color:#ffdc94;background:#ffc0560b;border-color:#ffc05638}
+      .public-findings [data-status]:is([data-status="Informational"],[data-status="Not applicable"],[data-status="Not reproduced"]){color:#c4cedb;background:#bbd9ff09;border-color:#bbd9ff30}
+      @media(prefers-reduced-motion:no-preference){.public-findings li{transition:background .2s,color .2s,box-shadow .2s}.public-findings li:hover{background:#c0ff420a;color:white;box-shadow:-9px 0 #c0ff420a,9px 0 #c0ff420a}}
       .public-findings li+li{border-top:1px solid #abcfff1f}
       .public-findings li::before{content:counter(finding,decimal-leading-zero);color:var(--lime);font:500 11px var(--mono);flex:none}
       .honor .letter-proof{position:relative;z-index:2;display:inline-block;margin-top:10px;font:12px var(--mono);text-decoration:underline}
@@ -201,7 +228,7 @@ export default function HallOfFame() {
       `}</style>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading eyebrow="Recognition" title="Hall of Fame & Recognition"
-          subtitle="Explore my security acknowledgments and the findings confirmed by each organization." />
+          subtitle="Explore my security acknowledgments and report history. Report counts include submissions without confirmed acceptance." />
         <div className="honors-tools">
           <p role="status" className="text-sm text-slate-300">{visible.length} of {entries.length} organizations</p>
           <label><Search size={17}/><input type="search" placeholder="Search name, domain or bug" aria-label="Search recognition by name, domain or bug" value={query} onChange={e=>{reveal("");search(e.target.value)}}/></label>
@@ -230,7 +257,7 @@ export default function HallOfFame() {
                 node.style.setProperty("--y",event.clientY-rect.top+"px");
               }}>
               <div className="honors-row"><span className="mark"><img src={logos[e.domain.replace(/^help\./,"")]} alt="" width="42" height="42" /></span>
-                <small>{reviewedFindings[e.org] ? e.bugs.length+(e.bugs.length===1?" listed finding":" listed findings") : e.reports ? e.reports+(e.reports===1?" report":" reports") : "Hall of Fame"}{e.informational ? <><br/>+ {e.informational} informational</> : null}</small>
+                <small>{reviewedFindings[e.org] ? e.bugs.length+(e.bugs.length===1?" report":" reports") : e.reports ? e.reports+(e.reports===1?" report":" reports") : "Hall of Fame"}{e.informational ? <><br/>+ {e.informational} informational</> : null}</small>
               </div>
               <h3>{e.org}</h3><small>{e.domain}</small>
               <footer><a className="honors-row recognition-link" href={e.href} target="_blank" rel="noopener noreferrer" aria-label={e.cta+" — "+e.org}>{e.cta}<ArrowUpRight size={18}/></a></footer>
@@ -238,13 +265,16 @@ export default function HallOfFame() {
                 <button type="button" className="bug-toggle" aria-controls={panelId} aria-expanded={open}
                   onClick={()=>reveal(open?"":e.org)}>
                   <Bug size={16} aria-hidden="true"/>
-                  <span>{open?"Hide":"Show"} bug {e.bugs.length===1?"name":"names"}</span>
+                  <span>{open?"Hide":"Show"} {e.bugs.length===1?"report":"reports"}</span>
                   <b>{e.bugs.length}</b>
                   <ChevronDown size={16} aria-hidden="true"/>
                 </button>
                 <div id={panelId} className="bug-drawer" aria-hidden={!open}>
                 <div className="public-findings">
-                <ul aria-label="Recognized security findings">{e.bugs.map(bug=><li key={bug}>{bug}</li>)}</ul>
+                <ul aria-label="Security reports">{e.bugs.map((bug,index)=>{
+                  const status=reportHistory[e.org]?.[index]?.[1];
+                  return <li key={bug}><span>{bug}{status && <span className="report-status" data-status={status}>{status}</span>}</span></li>;
+                })}</ul>
                 {letters[e.org] && <a className="letter-proof" tabIndex={open?0:-1} href={letters[e.org]} target="_blank" rel="noopener noreferrer">View public letter ↗</a>}
               </div></div></>}
             </article>
