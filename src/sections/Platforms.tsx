@@ -6,9 +6,12 @@ import { platforms } from "../data/content";
 const logos:Record<string,string>={
   'TryHackMe':'/profiles/tryhackme.svg','Hack The Box':'/profiles/hackthebox.svg',
   'HackerOne':'/profiles/hackerone.svg','Bugcrowd':'/profiles/bugcrowd.svg','Com Olho':'/profiles/comolho.png',
-  'picoCTF':'https://picoctf.org/favicon.ico',
-  'PortSwigger Web Security Academy':'https://portswigger.net/favicon.ico'
+  'picoCTF':mark('<path fill="#14446c" d="M9 11h46v32H35l-9 10V43H9z"/><text x="32" y="32" fill="white" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="16">pico</text><text x="43" y="56" fill="#137e88" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="14">CTF</text>'),
+  'PortSwigger Web Security Academy':mark('<rect x="5" y="5" width="54" height="54" rx="12" fill="#ff6633"/><path d="M31 9v12H17v12h29v11H32v11M31 21h14L20 44h12" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/>')
 };
+function mark(body:string){
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+body+'</svg>');
+}
 function PlatformCard({ name, note }: { name: string; note: string }) {
   const { ref, onMouseMove } = useGlassHover<HTMLDivElement>();
 
@@ -37,7 +40,7 @@ export default function Platforms() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <style>{`
           .practice-logo{position:relative;display:grid;place-items:center;width:68px;height:68px;background:linear-gradient(140deg,#fff,#dbe5d8);border:1px solid #fff;border-radius:17px;box-shadow:0 4px #859480,0 10px 18px #0008;transform-style:preserve-3d}
-          .practice-logo img{width:42px;height:42px;object-fit:contain;transform:translateZ(9px);filter:drop-shadow(0 3px 2px #0002)}
+          .practice-logo img{width:46px;height:46px;object-fit:contain;transform:translateZ(9px);filter:drop-shadow(0 3px 2px #0002)}
           .practice-logo img:not([hidden])+b{display:none}.practice-logo b{color:#112112;font:700 13px var(--mono)}
           @media(prefers-reduced-motion:no-preference){
             .practice-logo{transition:transform .32s,box-shadow .32s}
