@@ -36,8 +36,9 @@ export function TypedHeading({title,className}:{title:string;className:string}) 
       reduced.removeEventListener("change",finish);
     };
   },[title]);
+  const accentStart = title === "Who is Aslam Pathan?" ? title.indexOf("Aslam") : title.lastIndexOf(" ") + 1;
   return <h2 ref={heading} className={className} aria-label={title}>
-    {title.slice(0,count)}{count<title.length && <span aria-hidden="true" style={{visibility:"hidden",position:"relative"}}>
+    {title.slice(0,Math.min(count,accentStart))}<span style={{color:"var(--lime)"}}>{title.slice(accentStart,count)}</span>{count<title.length && <span aria-hidden="true" style={{visibility:"hidden",position:"relative"}}>
       {count>0 && <i style={{position:"absolute",left:0,top:"12%",height:".85em",width:".045em",background:"var(--lime)",visibility:"visible",animation:"blinkCursor .7s steps(2) infinite"}}/>}{title.slice(count)}
     </span>}
   </h2>;
