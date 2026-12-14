@@ -30,16 +30,35 @@ function Earth(){
       }
     }
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-    let frame=0,last=0,angle=.64;
+    let frame=0,last=0,elapsed=0,cycle=-1;
+    let target=points[0];
+    const project=([x,y,z]:number[],angle:number)=>{
+      const u=x*Math.cos(angle)-z*Math.sin(angle);
+      return [178*(u*Math.cos(.22)+y*Math.sin(.22)),178*(y*Math.cos(.22)-u*Math.sin(.22)),x*Math.sin(angle)+z*Math.cos(angle)];
+    };
     const draw=(now=0)=>{
       if(!reduced.matches) frame=requestAnimationFrame(draw);
       if(now && now-last<40)return;
-      angle+=Math.min(60,now-last)*.00015;
+      elapsed+=Math.min(60,now-last);
+      const time=reduced.matches?2800:elapsed;
+      const angle=.64+time*.00015;
+      const pass=Math.floor(time/5000),t=time%5000;
+      // Choose a visible land dot at the moment the beam reaches it.
+      if(pass!==cycle){
+        cycle=pass;
+        const aim=[[65,-38],[-64,24],[30,-82],[-35,-22]][pass%4];
+        let best=Infinity;
+        for(const p of points){
+          const [x,y,z]=project(p,angle+(2000-t)*.00015);
+          const distance=(x-aim[0])**2+(y-aim[1])**2;
+          if(z>.72 && distance<best){target=p;best=distance}
+        }
+      }
       last=now;
       const sin=Math.sin(angle),cos=Math.cos(angle);
       c.setTransform(2,0,0,2,360,360);
       c.clearRect(-180,-180,360,360);
-      c.rotate(-.22);
+      c.save();c.rotate(-.22);
       c.fillStyle="#c7ff65";
       for(const [x,y,z] of points){
         const depth=x*sin+z*cos;
@@ -47,13 +66,55 @@ function Earth(){
         c.globalAlpha=.36+.64*depth;
         c.beginPath();c.arc((x*cos-z*sin)*178,y*178,.65+depth,0,7);c.fill();
       }
+      c.restore();
+      const [x,y]=project(target,angle);
+      const hit=project(target,angle+(2000-t)*.00015)[1];
+      const beam=t<2000?-180+(hit+180)*t/2000:hit+(180-hit)*Math.min(1,(t-2000)/1400);
+      c.save();
+      c.beginPath();c.arc(0,0,178,0,Math.PI*2);c.clip();
+      if(t<3400){
+        const glow=c.createLinearGradient(0,beam-62,0,beam);
+        glow.addColorStop(0,"#28ffed00");glow.addColorStop(1,"#42fff699");
+        c.fillStyle=glow;c.fillRect(-180,beam-62,360,62);
+        c.shadowBlur=14;c.shadowColor="#44fff1";c.fillStyle="#d4fffc";c.fillRect(-180,beam-1,360,2);
+      }
+      c.restore();
+      const locked=t>=2000 && t<4700;
+      const accent=locked?"#ff805e":"#62fff1";
+      c.save();
+      if(locked){
+        c.save();c.translate(x,y);
+        const pulse=((t-2000)%1150)/1150;
+        c.strokeStyle=accent;c.lineWidth=2;c.globalAlpha=1-pulse;
+        c.beginPath();c.arc(0,0,18+33*pulse,0,7);c.stroke();
+        c.globalAlpha=1;c.fillStyle="#100e16";c.beginPath();c.arc(0,0,16,0,7);c.fill();c.stroke();
+        c.lineCap="round";
+        for(let i=0;i<4;i++){
+          c.beginPath();c.moveTo(12,22);c.lineTo(22,22);c.lineTo(22,12);c.stroke();c.rotate(Math.PI/2);
+        }
+        // Small beetle silhouette inside the tracking reticle.
+        c.fillStyle=accent;c.beginPath();c.ellipse(0,2,6,7,0,0,7);c.fill();
+        c.beginPath();c.arc(0,-5,3.5,0,7);c.fill();
+        for(const side of [-1,1]){
+          for(const n of [-1,0,1]){
+            c.beginPath();c.moveTo(side*5,2+n*3);c.lineTo(side*9,2+n*6);c.stroke();
+          }
+          c.beginPath();c.moveTo(side*2,-6);c.lineTo(side*5,-10);c.stroke();
+        }
+        c.restore();
+      }
+      c.fillStyle="#061119f5";c.strokeStyle=accent;c.lineWidth=1.2;
+      c.beginPath();c.roundRect(-87,92,174,33,8);c.fill();c.stroke();
+      c.font="bold 15px monospace";c.textAlign="center";c.fillStyle=accent;
+      c.fillText(locked?"[ BUG DETECTED ]":"[ SCANNING"+".".repeat(1+Math.floor(t/350)%3)+" ]",0,114);
+      c.restore();
     };
     const reset=()=>{cancelAnimationFrame(frame);last=0;draw()};
     reset();
     reduced.addEventListener("change",reset);
     return ()=>{cancelAnimationFrame(frame);reduced.removeEventListener("change",reset)};
   },[]);
-  return <div className="scanner" role="img" aria-label="Earth surrounded by Bug Hunter and Web Security Researcher">
+  return <div className="scanner" role="img" aria-label="Simulated bug hunt on a rotating Earth with a scanning beam and tracking marker">
     <canvas ref={ref} width="720" height="720"/>
     <svg viewBox="0 0 540 540" fill="none" aria-hidden="true">
       <defs><path id="earth-ring" d="M45 270a225 225 0 1 1 450 0a225 225 0 1 1 -450 0"/></defs>
