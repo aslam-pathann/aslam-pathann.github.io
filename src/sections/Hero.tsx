@@ -133,12 +133,10 @@ export const theme = `
 #root :is(.text-signal,.text-signal-bright,.text-emerald-400),#root nav a:hover{color:var(--lime)}
 #root :is(.bg-signal,.bg-signal-bright,.btn-primary,.accent-line){background:var(--lime);color:#091004}
 #root .btn-primary,#root .btn-secondary,#root .btn-ghost{border-radius:5px;font-family:var(--mono);box-shadow:none}
-#root main{counter-reset:chapter;color:var(--light)}
+#root main{color:var(--light)}
 #root main>section{background:var(--paper);border-color:var(--edge);scroll-margin-top:68px}
 #root main>section:nth-child(even){background:#0e110e}
-#root main>section:not(#home){counter-increment:chapter}
 #root main>section:not(#home) h2{font-size:clamp(30px,4vw,54px);line-height:1.1;letter-spacing:-.055em;color:var(--light)}
-#root main>section:not(#home) h2:before{content:"/" counter(chapter,decimal-leading-zero) " ";font:500 .4em var(--mono);letter-spacing:0;color:var(--lime);vertical-align:middle}
 #root main :is(.text-mist-400,.text-mist-500){color:#abb1a4}
 #root #home,#root #contact{background:radial-gradient(ellipse at 75% 50%,#20310c70,transparent 52%),linear-gradient(#c6ff4608 1px,transparent 1px),linear-gradient(90deg,#c6ff4608 1px,transparent 1px),#080a08;background-size:auto,46px 46px,46px 46px,auto}
 #root #home{padding:108px 0 0;overflow:hidden;scroll-margin-top:0}
@@ -233,7 +231,7 @@ export default function Hero(){
       <div>
         <div className="call-sign"><span className="hunter-avatar"><span className="hunter-photo"><img src="./assets/profile.png" alt="Pathan Aslam" /></span></span><span className="terminal-line">0xaslam_xploit ~ $ whoami</span></div>
         <TypedIntro />
-        <p>I test web apps and APIs for security flaws, document how they affect users, and work with teams to fix them.</p>
+        <p>My bug bounty research focuses on web application and API security. I investigate flaws in access control, account recovery, and session management, then report them responsibly so teams can protect their users.</p>
         <SocialLinks />
       </div>
       <Earth />
