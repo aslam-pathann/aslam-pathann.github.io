@@ -29,7 +29,7 @@ function TypedHeading(){
     return ()=>window.clearTimeout(timer);
   },[count]);
   return <h1 aria-label={label} className={count<label.length?"writing":""}>
-    {label.slice(0,Math.min(count,label.length-1))}<span style={{color:"var(--lime)"}}>{count===label.length?".":""}</span>
+    <span style={{color:"var(--lime)"}}>{label.slice(0,Math.min(count,label.length-1))}</span>{count===label.length?".":""}
   </h1>;
 }
 
