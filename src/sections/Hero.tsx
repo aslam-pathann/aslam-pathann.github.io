@@ -186,23 +186,30 @@ export const theme = `
 
 @keyframes huntSpin{to{transform:rotate(360deg)}}
 @keyframes blinkCursor{50%{opacity:0}}
-.readout{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:22px}
-.readout a{position:relative;overflow:hidden;isolation:isolate;min-width:0;padding:20px;gap:16px;color:#eef2e8;border-radius:16px;border:1px solid #baff4230;background:linear-gradient(115deg,#192115,#0d110e 78%)}
-.readout .stat-mark{display:grid;place-items:center;width:46px;height:46px;flex:none;border:1px solid #bfff4233;background:#c0ff420d;border-radius:14px;color:var(--lime)}
-.readout .stat-copy{display:grid;gap:5px;font:500 15px/1.3 'Space Grotesk',sans-serif}
-.readout b{font:700 38px/1 'Space Grotesk',sans-serif;letter-spacing:-.045em;color:var(--lime);font-variant-numeric:tabular-nums}
-.readout .stat-arrow{position:absolute;top:16px;right:16px;color:#afbc9e}
-.readout a:is(:hover,:focus-visible){border-color:var(--lime);box-shadow:0 8px 28px #bcff4215}
-.readout a:is(:hover,:focus-visible) .stat-mark{background:var(--lime);color:#101807}
+.readout{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:6px 0 36px;align-items:stretch}
+.readout a{--tone:#c0ff42;--rim:#709e20;position:relative;min-width:0;padding:25px 22px;gap:22px;color:#f3f6ed;border-radius:19px;border:1px solid #526044;background:radial-gradient(ellipse at var(--sx,10%) var(--sy,0%),#caff5422,transparent 68%),linear-gradient(125deg,#20291b,#10140f 65%);box-shadow:inset 0 1px 0 #ffffff21,0 5px 0 #242e1d,0 6px 0 #455234,0 16px 24px #0007;transform-style:preserve-3d}
+.readout a:nth-child(2){--tone:#d4ff84;--rim:#7caa3b}
+.readout a:nth-child(3){--tone:#acf65b;--rim:#548b22}
+.readout a:before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(120deg,transparent 0 7px,#d5ff8012 7px 8px);mask-image:linear-gradient(100deg,transparent 56%,black);pointer-events:none}
+.readout .stat-mark{display:grid;place-items:center;flex:none;width:66px;aspect-ratio:1;border-radius:50%;color:#17220c;background:linear-gradient(145deg,#f7ffd8 0%,var(--tone) 42%,var(--rim));border:1px solid #e5ff9f;box-shadow:inset 0 0 0 4px #ffffff29,inset 0 0 0 6px #22310b55,0 2px 0 var(--rim),0 5px 0 #41571a,0 10px 14px #000a;transform:translateZ(18px) rotate(-7deg)}
+.readout .stat-mark svg{filter:drop-shadow(0 1px 0 #edffc6);stroke-width:2.2}
+.readout .stat-copy{display:grid;gap:6px;font:600 16px/1.25 'Space Grotesk',sans-serif;transform:translateZ(12px)}
+.readout b{font:700 46px/1 'Space Grotesk',sans-serif;letter-spacing:-.05em;color:var(--lime);text-shadow:0 2px #58771d,0 5px 10px #0009}
+.readout .stat-arrow{position:absolute;top:17px;right:17px;color:#cfdfbd;transform:translateZ(8px)}
+.readout a:is(:hover,:focus-visible){border-color:var(--lime);box-shadow:inset 0 1px #ffffff38,0 5px #33451e,0 6px #799b41,0 18px 32px #0009,0 0 22px #bcff421a}
 @media(prefers-reduced-motion:no-preference){
-  .readout a,.readout .stat-mark,.readout .stat-arrow{transition:transform .28s,border-color .28s,box-shadow .28s,color .28s,background-color .28s}
-  .readout a:is(:hover,:focus-visible){transform:translateY(-4px)}
-  .readout a:is(:hover,:focus-visible) .stat-arrow{transform:translate(3px,-3px);color:var(--lime)}
-  .readout a:is(:hover,:focus-visible) .stat-mark{transform:rotate(-7deg) scale(1.06)}
-  .readout a:active{transform:scale(.98)}
+  .readout a,.readout .stat-mark,.readout .stat-copy,.readout .stat-arrow{transition:transform .24s ease-out,border-color .25s,box-shadow .25s}
+  @media(hover:hover) and (pointer:fine){
+    .readout a:hover{transform:perspective(850px) translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+    .readout a:hover .stat-mark{transform:translateZ(32px) rotate(5deg) scale(1.06)}
+    .readout a:hover .stat-copy{transform:translateZ(24px)}
+    .readout a:hover .stat-arrow{transform:translate3d(3px,-3px,18px);color:var(--lime)}
+  }
+  .readout a:active{transform:translateY(4px) scale(.985);box-shadow:0 2px #526044}
 }
-@media(max-width:960px){.readout{gap:10px;align-items:stretch}.readout a{padding:16px 6px;text-align:center}.readout .stat-copy{gap:7px;font-size:14px}}
-@media(max-width:600px){.readout{gap:6px;width:94%}.readout .stat-copy{font-size:clamp(11px,2.85vw,14px)}.readout .stat-mark{width:34px;height:34px;border-radius:10px}.readout .stat-mark svg{width:19px}.readout .stat-copy b{font-size:30px}.readout .stat-arrow{display:none}.readout a{border-radius:12px}}
+@media(max-width:1050px){.readout a{gap:14px;padding:22px 14px}.readout .stat-copy{font-size:14px}}
+@media(max-width:960px){.readout{gap:12px}.readout a{padding:18px 5px;text-align:center}.readout .stat-copy{margin-top:9px}.readout .stat-mark{width:54px}}
+@media(max-width:600px){.readout{gap:8px;width:94%}.readout .stat-copy{font-size:clamp(11px,2.9vw,14px);margin-top:7px}.readout .stat-mark{width:44px}.readout .stat-mark svg{width:22px}.readout .stat-copy b{font-size:33px}.readout .stat-arrow{display:none}.readout a{padding:14px 3px;border-radius:13px}}
 
 #root main .glass-card,#root #hall-of-fame .honor{background:linear-gradient(120deg,#171c15,#0c0f0c);border:1px solid #343a2e;border-radius:5px;transition:.25s}
 #root main .glass-card:hover,#root #hall-of-fame .honor:hover{border-color:var(--lime);transform:translateY(-4px);box-shadow:0 10px 28px #0006}
@@ -261,8 +268,18 @@ export default function Hero(){
         {label:"Certificates",count:certificateCount,href:"/certificates.html",Icon:Award},
         {label:"Appreciation Letters",count:letterCount,href:"/appreciation-letters.html",Icon:Mail},
       ].map(({label,count,href,Icon})=>(
-        <a key={href} href={href}>
-          <span className="stat-mark"><Icon size={24} aria-hidden="true"/></span>
+        <a key={href} href={href}
+          onPointerMove={e=>{
+            if(e.pointerType!=="mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const card=e.currentTarget, rect=card.getBoundingClientRect();
+            const x=(e.clientX-rect.left)/rect.width, y=(e.clientY-rect.top)/rect.height;
+            card.style.setProperty("--rx",(0.5-y)*10+"deg");
+            card.style.setProperty("--ry",(x-0.5)*12+"deg");
+            card.style.setProperty("--sx",x*100+"%");
+            card.style.setProperty("--sy",y*100+"%");
+          }}
+          onPointerLeave={e=>{for(const v of ["--rx","--ry","--sx","--sy"]) e.currentTarget.style.removeProperty(v)}}>
+          <span className="stat-mark"><Icon size={31} aria-hidden="true"/></span>
           <span className="stat-copy"><b>{count}</b>{label}</span>
           <ArrowUpRight className="stat-arrow" size={17} aria-hidden="true"/>
         </a>
