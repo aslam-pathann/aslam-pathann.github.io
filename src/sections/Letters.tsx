@@ -18,6 +18,7 @@ const letters = [
   ["DSCI","Data Security Council of India","dsci.in","dsci"],
   ["Whir","Whir Inc.","getwhir.com","whir"],
   ["PodBanter","15March LLC","podbanter.com","podbanter"],
+  ["iAudit Global","Bronze Recognition · 5 accepted reports","www.iaudit.global","iaudit"],
 ];
 
 export default function Letters() {
@@ -32,6 +33,10 @@ export default function Letters() {
       .letters h1 b{position:absolute;inset:0;font:inherit;letter-spacing:inherit}
       .letters h1 i{position:absolute;background:var(--lime);width:3px;height:.86em;margin:.1em 0 0 .04em}
       .letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+      @media(min-width:740px){.letters .letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(min-width:1180px){.letters .letter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+      .letter-grid article{display:flex;flex-direction:column}
+      .letter-grid article>p{flex:1}
       .letter-grid article{padding:15px;border:1px solid #ffffff24;border-radius:18px;background:#101410;transition:.35s}
       .letter-grid article:is(:hover,:focus-within){transform:translateY(-6px);border-color:var(--lime);box-shadow:0 14px 38px #a6ff2917}
       .letter-preview{display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(#374633,#191f19);border-radius:10px;padding:25px;height:360px}
@@ -47,7 +52,7 @@ export default function Letters() {
       @media(prefers-reduced-motion:reduce){.letters *,.letters *:after{transition:none!important;transform:none!important}.letter-preview:after{display:none}}
     `}</style>
     <div className="letters">
-      <small>SECURITY RESEARCH / 03 LETTERS</small>
+      <small>SECURITY RESEARCH / {String(letters.length).padStart(2,"0")} LETTERS</small>
       <LetterTitle/>
       <div className="letter-grid">{letters.map(([name,issuer,domain,file])=>{
         const image = "./letters/"+file+".jpg";

@@ -18,7 +18,7 @@ const pages=[
   [
     "appreciation-letters",
     "Appreciation Letters | Pathan Aslam",
-    "Read letters from DSCI, Whir and PodBanter recognizing Aslam Pathan for responsibly reporting web and API security issues."
+    "Read letters from DSCI, Whir, PodBanter and iAudit Global recognizing Aslam Pathan for responsibly reporting web and API security issues."
   ]
 ];
 const base="https://aslam-pathann.github.io/";
