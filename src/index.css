@@ -347,3 +347,15 @@ body {
   #root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed):active{translate:0 1px}
 }
 @media(prefers-reduced-motion:reduce){#root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed){transition:none;animation:none}}
+
+/* Recognition and footer accents */
+#root .certs h1 .cert-accent{color:var(--lime,#baff42)!important}
+#root :is(.award-date,.organization-count){display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;padding:7px 11px;border:1px solid #baff4238;border-radius:7px;background:#baff420a;color:var(--lime,#baff42);font:600 13px/1.35 var(--mono,monospace);transition:background .22s,box-shadow .22s,border-color .22s}
+#root .award-date{margin:18px 0 6px;font-size:12px}
+#root :is(.award-date,.organization-count)::before{content:'';width:6px;height:6px;flex:none;background:currentColor;box-shadow:0 0 9px #baff4299;border-radius:50%}
+#root .cert-card:is(:hover,:focus-within) .award-date,#root .organization-count:hover{border-color:#baff42aa;background:#baff421a;box-shadow:0 0 18px #baff4218}
+#root .letter-grid article h3,#root footer p.font-mono.uppercase{color:var(--lime,#baff42);transition:color .25s,text-shadow .25s,background-size .32s;background:linear-gradient(90deg,#baff42,transparent) left bottom/0 2px no-repeat;width:fit-content;max-width:100%;padding-bottom:5px}
+#root .letter-grid article p{color:#c9d8c0;transition:color .25s}
+#root .letter-grid article:is(:hover,:focus-within) p{color:#efffe4}
+#root .letter-grid article:is(:hover,:focus-within) h3,#root footer p.font-mono.uppercase:hover{background-size:100% 2px;color:#e1ffa7;text-shadow:0 0 14px #baff4266}
+@media(prefers-reduced-motion:reduce){#root :is(.award-date,.organization-count,.letter-grid article h3,footer p.font-mono.uppercase){transition:none}}
