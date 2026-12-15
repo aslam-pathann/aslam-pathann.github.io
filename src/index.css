@@ -323,7 +323,7 @@ body {
 #root#root :is(.cert-open,.letter-open,.bug-toggle,.profile-action,.recognition-link){width:100%}
 #root#root :is(.cert-card > a,.letter-grid article>a:not(.letter-preview),.letter-proof){margin-top:12px}
 #root#root :is(header button,button.fixed,.cert-row button){width:44px;height:44px;padding:0;flex:none}
-@media(min-width:1024px){#root#root header button.lg\:hidden{display:none}}
+@media(min-width:1024px){#root#root header button[aria-controls="mobile-nav"]{display:none!important}}
 #root#root header a[data-link]{padding:8px clamp(7px,1vw,14px);min-height:39px}
 #root#root .site-footer a[data-link]{margin:0 0 5px}
 #root#root .bug-toggle{justify-content:flex-start;text-align:left}
