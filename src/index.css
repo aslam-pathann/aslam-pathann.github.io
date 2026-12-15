@@ -354,8 +354,16 @@ body {
 #root .award-date{margin:18px 0 6px;font-size:12px}
 #root :is(.award-date,.organization-count)::before{content:'';width:6px;height:6px;flex:none;background:currentColor;box-shadow:0 0 9px #baff4299;border-radius:50%}
 #root .cert-card:is(:hover,:focus-within) .award-date,#root .organization-count:hover{border-color:#baff42aa;background:#baff421a;box-shadow:0 0 18px #baff4218}
-#root .letter-grid article h3,#root footer p.font-mono.uppercase{color:var(--lime,#baff42);transition:color .25s,text-shadow .25s,background-size .32s;background:linear-gradient(90deg,#baff42,transparent) left bottom/0 2px no-repeat;width:fit-content;max-width:100%;padding-bottom:5px}
+#root :is(.letter-grid article,.cert-card,.honor) h3,#root footer :is(p.font-mono.uppercase,.border-t > p:first-child){color:var(--lime,#baff42);transition:color .25s,text-shadow .25s,background-size .32s;background:linear-gradient(90deg,#baff42,transparent) left bottom/0 2px no-repeat;width:fit-content;max-width:100%;padding-bottom:5px}
 #root .letter-grid article p{color:#c9d8c0;transition:color .25s}
 #root .letter-grid article:is(:hover,:focus-within) p{color:#efffe4}
-#root .letter-grid article:is(:hover,:focus-within) h3,#root footer p.font-mono.uppercase:hover{background-size:100% 2px;color:#e1ffa7;text-shadow:0 0 14px #baff4266}
-@media(prefers-reduced-motion:reduce){#root :is(.award-date,.organization-count,.letter-grid article h3,footer p.font-mono.uppercase){transition:none}}
+#root :is(.letter-grid article,.cert-card,.honor):is(:hover,:focus-within) h3,#root footer :is(p.font-mono.uppercase,.border-t > p:first-child):hover{background-size:100% 2px;color:#e1ffa7;text-shadow:0 0 14px #baff4266}
+@media(prefers-reduced-motion:reduce){#root :is(.award-date,.organization-count,:is(.letter-grid article,.cert-card,.honor) h3,footer :is(p.font-mono.uppercase,.border-t > p:first-child)){transition:none}}
+
+/* Keep the header interaction unchanged while spacing its links. */
+#root header > nav{padding-block:10px;column-gap:16px}
+#root header nav > ul{gap:clamp(8px,1vw,16px);margin-inline-start:12px}
+#root#root header nav > ul a[data-link]{padding:12px clamp(14px,1.3vw,20px)}
+#root footer .border-t > p:first-child{font-size:clamp(14px,1.12vw,16px);line-height:1.6;text-wrap:balance;font-weight:500}
+#root footer .border-t > p:last-child{flex-shrink:0}
+#root footer .border-t > p:first-child:hover{color:#e1ffa7!important}
