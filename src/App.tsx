@@ -132,18 +132,19 @@ export default function App() {
         {gallery ? <>
           <style>{theme}{`
             #root main #hall-of-fame{padding-top:120px;min-height:90vh;scroll-margin-top:0}
+            #root .certs dialog{width:min(98vw,2048px)}
+            #root .certs dialog img{height:max(160px,calc(94dvh - 132px));object-fit:contain}
+            #root .cert-pic img,#root .letter-preview img{transform:none;filter:none;image-rendering:auto}
+            #root .letter-preview{height:clamp(360px,35vw,480px);padding:12px;grid-template-rows:minmax(0,1fr)} #root .letter-preview img{height:100%;width:100%;object-fit:contain}
             #root #hall-of-fame h2:before{content:none}
-            .return-home{display:block;width:fit-content;margin:0 auto 56px;color:var(--lime);font:500 14px var(--mono);padding:14px 20px;border:1px solid var(--edge);border-radius:5px}
-            .return-home:hover{border-color:var(--lime)}
           `}</style>
           {gallery === "#appreciation-letters" ? <Letters /> : gallery === "#certificates" ? <Certificates /> : <HallOfFame />}
-          <a className="return-home" href="/#home">← Back to portfolio</a>
         </> : <>
         <Hero />
         <About />
         <SecurityProfiles />
         <Arsenal />
-        <style>{`#root #focus .glass-card .h-11{background:#c0ff4210;border-color:#c0ff4240}#root #focus .glass-card svg{color:var(--lime)!important}`}</style>
+        <style>{`#root .practice-logo:has(img[src$="tryhackme.svg"]){background:#172337;border-color:#536681}#root .practice-logo img[src$="tryhackme.svg"]{filter:none;transform:none;width:50px;height:50px}#root #focus .glass-card .h-11{background:#c0ff4210;border-color:#c0ff4240}#root #focus .glass-card svg{color:var(--lime)!important}`}</style>
         <SecurityFocus />
         <Methodology />
         <Platforms />
