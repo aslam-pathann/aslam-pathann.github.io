@@ -3,19 +3,19 @@ import { Award, Maximize2, ArrowUpRight, X, ChevronLeft, ChevronRight } from "lu
 import { hallOfFame } from "../data/content";
 
 const awards: {name:string; site?:string; id?:string; file:string; date:string; issuer:string}[] = [
-  {name:"SaveMySalary", site:"savemysalary.com", file:"salary", date:"Oct 2026", issuer:"Heap Cortex"},
-  {name:"CyberDudeBivash", site:"cyberdudebivash.in", file:"cyber", date:"16 Nov 2026", issuer:"AI Security Hub"},
-  {name:"Quick Heal", site:"www.quickheal.co.in", file:"quick", date:"14 Oct 2026", issuer:"Quick Heal Technologies"},
-  {name:"LG Electronics", site:"www.lg.com", file:"lg", date:"28 Sep 2026", issuer:"Product Security Response Team"},
-  {name:"TOLVYN", site:"tolvyn.io", file:"tolvyn", date:"28 Sep 2026", issuer:"Certificate of Appreciation"},
-  {name:"LeakSnitch", site:"leaksnitch.com", file:"leaksnitch", date:"10/08/2026", issuer:"Certificate of Recognition"},
-  {name:"Zee Entertainment",file:"zee",date:"17 Jul 2026",issuer:"Responsible Disclosure Program",id:"88a703e9-1925-4bfd-8507-aca6d1e58962"},
-  {name:"Sir Ganga Ram Hospital",file:"sir",date:"27 Apr 2025",issuer:"Responsible Vulnerability Disclosure Program",id:"add50183-39f6-4100-a504-a1ba3429f78a"},
-  {name:"DS Group",file:"ds",date:"28 Jan 2025",issuer:"Certificate Research Program",id:"29f808fa-6661-4165-9c70-dd8f5a99b588"},
-  {name:"ClearTax", file:"clear", date:"26 Feb 2026", issuer:"Responsible Disclosure"},
-  {name:"Max Healthcare", file:"max", date:"16 Feb 2026", issuer:"Responsible Disclosure"},
-  {name:"ixigo", file:"ixigo", date:"11 Dec 2025", issuer:"Bug Bounty Program"},
-  {name:"TATA Motors", file:"tata", date:"26 Dec 2024", issuer:"Security Research Program"},
+  {name:"SaveMySalary", site:"savemysalary.com", file:"salary", date:"October 2026", issuer:"Heap Cortex"},
+  {name:"CyberDudeBivash", site:"cyberdudebivash.in", file:"cyber", date:"16 November 2026", issuer:"AI Security Hub"},
+  {name:"Quick Heal", site:"www.quickheal.co.in", file:"quick", date:"14 October 2026", issuer:"Quick Heal Technologies"},
+  {name:"LG Electronics", site:"www.lg.com", file:"lg", date:"28 September 2026", issuer:"Product Security Response Team"},
+  {name:"TOLVYN", site:"tolvyn.io", file:"tolvyn", date:"28 September 2026", issuer:"Certificate of Appreciation"},
+  {name:"LeakSnitch", site:"leaksnitch.com", file:"leaksnitch", date:"10 August 2026", issuer:"Certificate of Recognition"},
+  {name:"Zee Entertainment",file:"zee",date:"17 July 2026",issuer:"Responsible Disclosure Program",id:"88a703e9-1925-4bfd-8507-aca6d1e58962"},
+  {name:"Sir Ganga Ram Hospital",file:"sir",date:"27 April 2025",issuer:"Responsible Vulnerability Disclosure Program",id:"add50183-39f6-4100-a504-a1ba3429f78a"},
+  {name:"DS Group",file:"ds",date:"28 January 2025",issuer:"Certificate Research Program",id:"29f808fa-6661-4165-9c70-dd8f5a99b588"},
+  {name:"ClearTax", file:"clear", date:"26 February 2026", issuer:"Responsible Disclosure"},
+  {name:"Max Healthcare", file:"max", date:"16 February 2026", issuer:"Responsible Disclosure"},
+  {name:"ixigo", file:"ixigo", date:"11 December 2025", issuer:"Bug Bounty Program"},
+  {name:"TATA Motors", file:"tata", date:"26 December 2024", issuer:"Security Research Program"},
   {name:"HDFC Life", file:"hdfc", date:"Certificate of Appreciation", issuer:"HDFC Life Insurance"}
 ];
 const url = (file:string)=> "./certificates/"+file+(file==="tolvyn"?".jpg":".webp")+"?hd=101";
@@ -29,7 +29,7 @@ function TypedHeading(){
     return ()=>window.clearTimeout(timer);
   },[count]);
   return <h1 aria-label={label} className={count<label.length?"writing":""}>
-    <span style={{color:"var(--lime)"}}>{label.slice(0,Math.min(count,label.length-1))}</span>{count===label.length?".":""}
+    {label.slice(0,Math.min(count,6))}<span className="cert-accent">{label.slice(6,count)}</span>
   </h1>;
 }
 
@@ -65,7 +65,7 @@ export default function Certificates(){
     .cert-card:hover img{transform:scale(1)}
     .cert-pic:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff60,transparent 70%);transform:translateX(-100%);transition:transform .7s}
     .cert-pic:hover:after{transform:translateX(100%)}
-    .certs time{display:block;margin:20px 0 5px;color:#eac477}
+    .certs time{display:block;margin:20px 0 5px;color:var(--lime)}
     .cert-card h3{font-size:clamp(21px,2.1vw,28px);font-weight:700;line-height:1.2}
     .cert-card p{font-size:14px;color:#bcc5b7;margin:4px 0 12px}
     .cert-card a,.certs dialog a,.cert-row{display:flex;align-items:center;gap:7px;font:500 13px var(--mono);color:#ccdabf}
@@ -90,7 +90,7 @@ export default function Certificates(){
         const open=()=>{setIndex(i);viewer.current?.showModal()};
         return <article className={item.file==="quick"?"cert-card portrait":"cert-card"} key={item.file}>
           <button className="cert-pic" onClick={open} aria-label={"Enlarge "+item.name}><img src={url(item.file)} alt={item.name+(item.file==="lg"?" letter":" certificate")+" of appreciation for Pathan Aslam"}/></button>
-          <time>{item.date}</time><h3>{item.name}</h3><p>{item.issuer}</p>
+          <span className="award-date">{item.date}</span><h3>{item.name}</h3><p>{item.issuer}</p>
           <a href={item.site ? "https://"+item.site+"/" : item.id ? "https://cyber.comolho.com/verify-certificate/"+item.id+"/" : hallOfFame.find(e=>e.org===item.name)?.href} target="_blank" rel="noopener noreferrer">{item.site || "Verify on Com Olho"}<ArrowUpRight size={15}/></a>
           <button className="cert-open" onClick={open}><Maximize2 size={16}/> View certificate</button>
         </article>
