@@ -295,28 +295,27 @@ body {
   color: #34d399;
 }
 
-/* Shared controls. Keep image previews, timeline nodes and card links intact. */
-#root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed) {
-  --key-lime:var(--lime,#c0ff42);
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  max-width:100%;
-  min-height:44px;
-  padding:10px 14px;
-  border:1px solid #79994b;
-  border-radius:8px;
-  background:linear-gradient(115deg,transparent 38%,#ffffff55 49%,transparent 60%) 150% 0/300% 100% no-repeat,linear-gradient(120deg,#1a2413,#0d120b);
-  color:var(--key-lime);
-  box-shadow:inset 3px 0 #bfff42,0 3px #26341b;
-  font:600 12px/1.4 var(--mono,monospace);
-  text-decoration:none;
-  text-shadow:none;
-  text-align:center;
-  overflow-wrap:anywhere;
-  cursor:pointer;
-  touch-action:manipulation;
+/* Shared chamfered controls. Preserve native link and dialog semantics. */
+#root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed){
+  --edge-size:10px;
+  --rail:24px;
+  --key:var(--lime,#c0ff42);
+  --surface:#161b19;
+  --metal:#515b56;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;max-width:100%;padding:11px 16px;
+  font:600 14px/1.35 'Space Grotesk',system-ui,sans-serif;
+  letter-spacing:.01em;text-align:center;overflow-wrap:anywhere;
+  text-decoration:none;text-shadow:none;cursor:pointer;touch-action:manipulation;
+  color:#f0f4ee;border:0;border-radius:0;box-shadow:none;
+  clip-path:polygon(0 0,calc(100% - var(--edge-size)) 0,100% var(--edge-size),100% 100%,var(--edge-size) 100%,0 calc(100% - var(--edge-size)));
+  background:
+    linear-gradient(var(--key),var(--key)) 50% 100% / var(--rail) 2px no-repeat,
+    linear-gradient(45deg,var(--metal) 8px,transparent 8px) left bottom / 12px 12px no-repeat,
+    linear-gradient(225deg,var(--metal) 8px,transparent 8px) right top / 12px 12px no-repeat,
+    linear-gradient(165deg,#ffffff0a,transparent 72%) center / 100% 100% no-repeat,
+    var(--surface);
+  box-shadow:inset 0 0 0 1px var(--metal),inset 0 -4px 9px #0002;
 }
 #root#root :is(a[data-link],.profile-action)::before,
 #root#root :is(a[data-link],.profile-action)::after{content:none}
@@ -328,26 +327,23 @@ body {
 #root#root .site-footer a[data-link]{margin:0 0 5px}
 #root#root .bug-toggle{justify-content:flex-start;text-align:left}
 #root#root .bug-toggle b{margin-left:auto}
-#root#root :is(.bug-toggle,.profile-action,.cert-open,.hunt-links a,.recognition-link,.cert-card>a,header button,button.fixed) svg{color:inherit}
-#root#root :is(a[data-link][aria-current=true],.bug-toggle[aria-expanded=true],.honors-tools button[aria-pressed=true]){border-color:var(--key-lime);background-color:#243517;box-shadow:inset 0 -2px var(--key-lime),0 0 12px #bfff4219}
-#root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed):is(:hover,:focus-visible,:active), #root#root .profile-card:is(:hover,:focus-visible,:active) .profile-action {
-  background-color:var(--key-lime);
-  background-image:linear-gradient(115deg,transparent 38%,#fff9 49%,transparent 60%),linear-gradient(105deg,#d5ff79,#aeef32);
-  background-position:-50% 0,0 0;
-  color:#0b1307;
-  border-color:#d8ff87;
-  box-shadow:inset 3px 0 #f1ffd5,0 3px #58762b,0 0 18px #baff4238;
-  text-decoration:none;
-}
-#root#root .bug-toggle:is(:hover,:focus-visible) b{background:#1b2b10;color:#ccff71}
-#root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed):focus-visible,#root .profile-card:focus-visible{outline:2px solid #dfffaa;outline-offset:4px}
+
+#root#root .profile-action{padding-inline:6px;font-size:13px;gap:6px}
+#root#root .profile-action>span{font:700 12px var(--mono);color:var(--lime)}
+#root#root .hunt-links a[href^="mailto:"]{font-size:13px}
+#root#root :is(.hunt-links a,.profile-action,.cert-open,.bug-toggle,.recognition-link,.cert-card>a,.cert-row button,.flow-head button,header button,button.fixed) svg{flex:none;color:var(--lime)}
+#root#root .bug-toggle b{background:#bcff4215;color:var(--lime);border-radius:4px}
+#root#root .recognition-link{clip-path:none;border-radius:3px}
+#root#root :is(a[data-link][aria-current=true],.bug-toggle[aria-expanded=true],.honors-tools button[aria-pressed=true]){--metal:#819d53;--surface:#202c16;--rail:60%;color:var(--key)}
+#root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed):is(:hover,:focus-visible,:active), #root#root .profile-card:is(:hover,:focus-visible,:active) .profile-action{--rail:100%;--metal:#9fc761;--surface:#23311c;color:var(--key);box-shadow:inset 0 0 0 1px var(--metal),inset 0 -12px 24px #aaff4210}
+#root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed):focus-visible,#root .profile-card:focus-visible{outline:2px solid #e4ffab;outline-offset:-3px}
+#root#root :is(header,.site-footer) a[data-link=section]{background:linear-gradient(var(--key),var(--key)) center bottom / 0 2px no-repeat;box-shadow:none;clip-path:none;font:600 14px/1.4 'Space Grotesk',sans-serif;min-height:38px}
+#root#root :is(header,.site-footer) a[data-link=section]:is(:hover,:focus-visible,[aria-current=true]){background-size:calc(100% - 20px) 2px;color:var(--lime)}
+#root#root .site-footer a[data-link=section]{margin:0 0 0 -14px}
 @media(prefers-reduced-motion:no-preference){
-  #root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed){transition:color .15s,border-color .2s,box-shadow .22s,background-position .62s ease,translate .2s}
+  #root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed){transition:background-size .38s cubic-bezier(.2,.85,.25,1),background-color .23s,box-shadow .25s,color .2s,translate .2s}
   #root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed):is(:hover,:focus-visible,:active), #root#root .profile-card:is(:hover,:focus-visible,:active) .profile-action{translate:0 -2px}
-  #root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed):active{translate:0 2px}
+  #root#root .recognition-link{translate:none}
+  #root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed):active{translate:0 1px}
 }
 @media(prefers-reduced-motion:reduce){#root#root :is(a[data-link], .hunt-links a, .profile-action, .flow-head button, .recognition-link, .bug-toggle, .letter-proof, .honors-tools button, .honors-grid + button, .cert-card > a, .cert-open, .cert-row :is(button,a), .letter-grid article > a:not(.letter-preview), .return-home, header button, button.fixed){transition:none;animation:none}}
-#root#root .recognition-link{translate:none}
-#root#root .profile-action{padding-inline:7px}
-#root#root .hunt-links a svg{flex:none}
-#root#root .site-footer a[data-link=section]{min-width:135px}
