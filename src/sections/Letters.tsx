@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 function LetterTitle(){
   const title="Appreciation Letters.";
@@ -24,6 +24,11 @@ const letters = [
 export const letterCount = letters.length;
 
 export default function Letters() {
+  const viewer = useRef<HTMLDialogElement>(null);
+  const [index,setIndex] = useState(0);
+  const change = (step:number) => setIndex(i=>(i+step+letters.length)%letters.length);
+  const [title,,,fileName] = letters[index];
+  const full = './letters/'+fileName+'.jpg';
   return <section id="appreciation-letters">
     <style>{`
       #root main #appreciation-letters{padding:124px 5% 68px;scroll-margin:0;background:radial-gradient(ellipse at 25% 0%,#23361177,transparent 55%),#090b09}
@@ -51,23 +56,40 @@ export default function Letters() {
       .letters a:hover{text-decoration:underline}
       #root .letters .letter-open{display:flex;justify-content:space-between;padding:14px;margin-top:20px;border-radius:8px;background:var(--lime);color:#101410;font-weight:700;transition:.25s}
       #root .letters .letter-open:hover{background:#e1ffa8;text-decoration:none}
+      .letters .letter-preview{width:100%;cursor:zoom-in}
+      .letters dialog{margin:auto;width:min(98vw,1280px);max-height:96dvh;padding:12px;background:#0d110c;color:white;border:1px solid #53702b;border-radius:12px}
+      .letters dialog::backdrop{background:#020402e8;backdrop-filter:blur(7px)}
+      .letters dialog img{width:100%;height:max(150px,calc(94dvh - 144px));object-fit:contain}
+      .letters dialog div{display:flex;align-items:center;justify-content:space-between;padding:6px 0;font:500 14px var(--mono)}
+      .letters dialog button{height:44px;width:48px;border:1px solid #baff4259;color:var(--lime);font-size:24px;border-radius:6px}
+      .letters dialog button:hover{color:#081004;background:var(--lime)}
+      .letters dialog a{color:var(--lime)}body:has(.letters dialog[open]){overflow:hidden}
       @media(prefers-reduced-motion:reduce){.letters *,.letters *:after{transition:none!important;transform:none!important}.letter-preview:after{display:none}}
     `}</style>
     <div className="letters">
       <small>SECURITY RESEARCH / {String(letters.length).padStart(2,"0")} LETTERS</small>
       <LetterTitle/>
-      <div className="letter-grid">{letters.map(([name,issuer,domain,file])=>{
+      <div className="letter-grid">{letters.map(([name,issuer,domain,file],i)=>{
+        const open=()=>{setIndex(i);viewer.current?.showModal()};
         const image = "./letters/"+file+".jpg";
         const kind = "letter";
         return <article key={file}>
-          <a className="letter-preview" href={image} target="_blank" rel="noopener noreferrer">
+          <button className="letter-preview" onClick={open} aria-label={"Enlarge "+name}>
             <img src={image} alt={name+" appreciation "+kind+" for Pathan Aslam"}/>
-          </a>
+          </button>
           <h3>{name}</h3><p>{issuer}</p>
           <a href={"https://"+domain+"/"} target="_blank" rel="noopener noreferrer">{domain} ↗</a>
-          <a className="letter-open" href={image} target="_blank" rel="noopener noreferrer" aria-label={"View "+name+" "+kind+" JPEG"}>View {kind} <span>JPEG ↗</span></a>
+          <button className="letter-open" onClick={open} aria-label={"View "+name+" letter"}>View letter <span aria-hidden="true">⤢</span></button>
         </article>
       })}</div>
+      <dialog ref={viewer} aria-label="Letter viewer" onKeyDown={e=>{
+        if(e.key==='ArrowRight')change(1);
+        if(e.key==='ArrowLeft')change(-1);
+      }}>
+        <div><strong aria-live="polite">{title} · {index+1}/{letters.length}</strong><button aria-label="Close" onClick={()=>viewer.current?.close()}>×</button></div>
+        <img src={full} alt={title+" appreciation letter for Pathan Aslam"}/>
+        <div><button aria-label="Previous" onClick={()=>change(-1)}>‹</button><a href={full} target="_blank" rel="noopener noreferrer">Full size ↗</a><button aria-label="Next" onClick={()=>change(1)}>›</button></div>
+      </dialog>
     </div>
   </section>
 }
