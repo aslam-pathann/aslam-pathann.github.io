@@ -223,10 +223,9 @@ export default function HallOfFame() {
       @media(prefers-reduced-motion:reduce){.honor,.honor *{transform:none!important}}
       `}</style>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading eyebrow="Recognition" title="Hall of Fame & Recognition"
-          subtitle="Explore my security acknowledgments and report history. Report counts include submissions without confirmed acceptance." />
+        <SectionHeading eyebrow="Recognition" title="Hall of Fame & Recognition" />
         <div className="honors-tools">
-          <p role="status" className="text-sm text-slate-300">{visible.length} of {entries.length} organizations</p>
+          <p role="status" className="organization-count text-sm">{visible.length} of {entries.length} organizations</p>
           <label><Search size={17}/><input type="search" placeholder="Search name, domain or bug" aria-label="Search recognition by name, domain or bug" value={query} onChange={e=>{reveal("");search(e.target.value)}}/></label>
         </div>
         {!visible.length && <button className="mt-5 text-teal-300" onClick={()=>{search("")}}>No matches. Clear search</button>}
