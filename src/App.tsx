@@ -149,6 +149,17 @@ export default function App() {
         <Methodology />
         <Platforms />
         </>}
+        <aside aria-label="Research inquiries" className="mx-auto max-w-6xl px-5 py-10 text-center">
+          {gallery && <p className="mb-3 text-sm text-mist-400">
+            {gallery === '#hall-of-fame' ? 'Each organization links to its public recognition or disclosure page.' : 'Select a document to read it, then choose Full size to inspect the original details.'}
+          </p>}
+          <p className="font-display text-xl font-semibold text-mist-100">Hiring for web or API security?</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-sm text-signal">
+            <a className="py-2 hover:underline" href="mailto:pathanaslam1280@gmail.com?subject=Web%20and%20API%20security">Email Aslam ↗</a>
+            <a className="py-2 hover:underline" href="https://www.linkedin.com/in/aslam-pathan/">LinkedIn ↗</a>
+            <a className="py-2 hover:underline" href="https://github.com/aslam-pathann">GitHub ↗</a>
+          </div>
+        </aside>
       </main>
 
       <Footer />
