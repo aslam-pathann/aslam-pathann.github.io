@@ -90,7 +90,7 @@ export default function Certificates(){
         const open=()=>{setIndex(i);viewer.current?.showModal()};
         return <article className={item.file==="quick"?"cert-card portrait":"cert-card"} key={item.file}>
           <button className="cert-pic" onClick={open} aria-label={"Enlarge "+item.name}><img src={url(item.file)} alt={item.name+(item.file==="lg"?" letter":" certificate")+" of appreciation for Pathan Aslam"}/></button>
-          <span className="award-date">{item.date}</span><h3>{item.name}</h3><p>{item.issuer}</p>
+          <span className="award-date">{item.date.replace(/^\d{1,2}\s+/, '')}</span><h3>{item.name}</h3><p>{item.issuer}</p>
           <a href={item.site ? "https://"+item.site+"/" : item.id ? "https://cyber.comolho.com/verify-certificate/"+item.id+"/" : hallOfFame.find(e=>e.org===item.name)?.href} target="_blank" rel="noopener noreferrer">{item.site || "Verify on Com Olho"}<ArrowUpRight size={15}/></a>
           <button className="cert-open" onClick={open}><Maximize2 size={16}/> View certificate</button>
         </article>
