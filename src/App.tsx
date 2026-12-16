@@ -128,6 +128,23 @@ export default function App() {
       <Atmosphere />
       <Navbar key={gallery || "portfolio"} />
 
+      <style>{`
+        @media (prefers-reduced-motion:no-preference){
+          @keyframes scopeSweep{
+            0%{transform:translateY(-100%);opacity:0}
+            14%,65%{opacity:1}
+            100%{transform:translateY(100vh);opacity:0}
+          }
+          @keyframes scopeReveal{from{opacity:.45;translate:0 8px}to{opacity:1;translate:0 0}}
+          .route-sweep{position:fixed;z-index:110;pointer-events:none;inset:0 0 auto;height:72px;
+            background:linear-gradient(transparent,#baff4214),repeating-linear-gradient(90deg,transparent 0 31px,#c0ff4212 31px 32px);
+            mask-image:linear-gradient(transparent,black);animation:scopeSweep .58s cubic-bezier(.22,.64,.32,1) both}
+          .route-sweep:after{content:'';position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,transparent,#baff42 28%,#f4ffcf,#baff42 72%,transparent);box-shadow:0 -2px 14px #baff4288}
+          .route-sweep + main > section:first-of-type{animation:scopeReveal .36s ease-out}
+          #root header a[data-link]:is(:hover,:focus-visible){text-shadow:0 0 13px #baff4277}
+        }
+      `}</style>
+      {document.referrer.startsWith(location.origin + '/') && <div className="route-sweep" aria-hidden="true"/>}
       <main id="main-content">
         {gallery ? <>
           <style>{theme}{`
@@ -149,17 +166,6 @@ export default function App() {
         <Methodology />
         <Platforms />
         </>}
-        <aside aria-label="Research inquiries" className="mx-auto max-w-6xl px-5 py-10 text-center">
-          {gallery && <p className="mb-3 text-sm text-mist-400">
-            {gallery === '#hall-of-fame' ? 'Each organization links to its public recognition or disclosure page.' : 'Select a document to read it, then choose Full size to inspect the original details.'}
-          </p>}
-          <p className="font-display text-xl font-semibold text-mist-100">Hiring for web or API security?</p>
-          <div className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-sm text-signal">
-            <a className="py-2 hover:underline" href="mailto:pathanaslam1280@gmail.com?subject=Web%20and%20API%20security">Email Aslam ↗</a>
-            <a className="py-2 hover:underline" href="https://www.linkedin.com/in/aslam-pathan/">LinkedIn ↗</a>
-            <a className="py-2 hover:underline" href="https://github.com/aslam-pathann">GitHub ↗</a>
-          </div>
-        </aside>
       </main>
 
       <Footer />
