@@ -242,12 +242,25 @@ function TypedIntro(){
 
 export default function Hero(){
   return <section id="home">
-    <style>{theme}</style>
+    <style>{theme}{`
+      #home .hunt{padding-block:18px 24px}
+      #root #home h1{margin:16px 0}
+      #root #home p{max-width:48ch;margin:12px 0 18px}
+      @media(max-width:740px){
+        #root #home{display:flex;flex-direction:column;align-items:center;padding-top:88px}
+        #home .hunt{display:contents}
+        #home .hunt>div:first-child{width:88%;margin:16px auto 22px}
+        #home .scanner{order:2;width:min(88%,410px);margin-top:20px}
+        #root #home h2{font-size:clamp(14px,4.2vw,21px);overflow-wrap:anywhere}
+        #home .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
+        #home .stat-copy{overflow-wrap:anywhere}
+      }
+    `}</style>
     <div className="hunt">
       <div>
         <div className="call-sign"><span className="hunter-avatar"><span className="hunter-photo"><img src="./assets/profile.png" alt="Pathan Aslam" /></span></span><span className="terminal-line">0xaslam_xploit ~ $ whoami</span></div>
         <TypedIntro />
-        <p>My bug bounty research focuses on web application and API security. I investigate flaws in access control, account recovery, and session management, then report them responsibly so teams can protect their users.</p>
+        <p>I research access control, account recovery and session security in web apps and APIs. I’m open to web and API security roles and research collaborations.</p>
         <SocialLinks />
       </div>
       <Earth />
