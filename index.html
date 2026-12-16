@@ -168,14 +168,14 @@
     #root header nav > a { font-weight: 700; letter-spacing: .07em; }
     #root #home h1 {
       font-family: var(--display-face);
-      font-size: min(6.1vw, 78px);
-      letter-spacing: -.04em;
+      font-size: min(5.85vw, 78px);
+      letter-spacing: -.015em;
       line-height: 1.15;
     }
     #root #home h2 {
       font-family: var(--terminal-face);
       font-size: clamp(16px, 1.85vw, 23px);
-      letter-spacing: -.045em;
+      letter-spacing: 0;
     }
     #root main > section:not(#home) h2.font-display { letter-spacing: -.03em; }
     #root .font-mono, #root header a[data-link], #root .honor small,
@@ -184,17 +184,17 @@
     #root .scanner text { font-weight: 600; }
     #root .honors-tabs button { font-size: 13px; }
     @media(max-width:740px) {
-      #root #home h1 { font-size: min(12vw, 80px); }
+      #root #home h1 { font-size: min(11.4vw, 80px); }
       #root #home h2 { font-size: clamp(15px,4.7vw,21px); }
       #root .honors-tabs button { font-size: 11px; }
     }
   </style>
   <style>
-    #pa-intro{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;background:#050908;animation:pa-out .35s 4s forwards}
+    #pa-intro{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;background:#050908;animation:pa-out .2s 1.6s forwards}
     #pa-intro button{background:none;border:none;padding:0;cursor:pointer}
     #pa-intro img{display:block;width:min(40vw,164px,36vh);height:auto;animation:hunter-in .55s ease-out both}
     @keyframes hunter-in{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
-    #pa-intro.ready{animation:pa-out .32s ease-in forwards}
+    #pa-intro.ready{animation:pa-out .2s ease-in forwards}
     @keyframes pa-out{to{opacity:0;visibility:hidden;transform:scale(1.035)}}
     @media(prefers-reduced-motion:reduce),(max-height:320px){#pa-intro{display:none}#pa-intro *{animation:none!important}}
   </style>
@@ -222,25 +222,24 @@
           intro.remove();
           return;
         }
-        const start = performance.now();
-        const observer = new MutationObserver(() => {
-          if (!root.firstElementChild) return;
-          observer.disconnect();
-          setTimeout(() => intro.classList.add("ready"), Math.max(0,1350-performance.now()+start));
-        });
-        function closeIntro() {
-          observer.disconnect();
+        const close = () => {
           intro.remove();
-          document.removeEventListener("keydown", dismiss);
+          document.removeEventListener('keydown', skip);
+        };
+        function skip(event) { if (event.key === 'Escape') close(); }
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return close();
+        intro.addEventListener('click', close);
+        document.addEventListener('keydown', skip);
+        intro.addEventListener('animationend', event => { if (event.animationName === 'pa-out') close(); });
+        // Only React renders the application landmark. The static fallback is a plain main.
+        const deadline = performance.now() + 1400;
+        function ready() {
+          if (!intro.isConnected) return;
+          if (root.querySelector('#main-content') || performance.now() >= deadline) intro.classList.add('ready');
+          else requestAnimationFrame(ready);
         }
-        function dismiss(e) {
-          if (e.key === "Escape" || e.key === "Tab") closeIntro();
-        }
-        observer.observe(root,{childList:true});
-        document.addEventListener("keydown",dismiss);
-        intro.querySelector("button").onclick=closeIntro;
-        intro.addEventListener("animationend",e=>{if(e.animationName==="pa-out")closeIntro()});
-        setTimeout(closeIntro,4500);
+        setTimeout(ready, 420);
+        setTimeout(close, 1800);
       })();
     </script>
 
