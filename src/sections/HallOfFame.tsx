@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Search, Bug, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Search, ChevronDown } from "lucide-react";
 import logos from "../data/recognitionLogos";
 import SectionHeading from "../components/SectionHeading";
 import { hallOfFame } from "../data/content";
@@ -189,6 +189,8 @@ export default function HallOfFame() {
       .honor small{font:12px monospace;color:#adbed3;overflow-wrap:anywhere}
       .honors-grid{align-items:start}
       .bug-toggle{position:relative;z-index:2;display:flex;gap:9px;align-items:center;width:100%;margin-top:14px;min-height:46px;padding:8px 11px;border:1px solid #c0ff4245;border-radius:10px;background:#08121f;color:#eef5fc;font:600 14px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;transition:background .24s,border-color .24s,box-shadow .24s}
+      .bug-toggle .report-scope{filter:drop-shadow(0 0 4px #baff4244)}
+      @media(prefers-reduced-motion:no-preference){.bug-toggle:is(:hover,:focus-visible,[aria-expanded=true]) .report-scope{transform:rotate(90deg);filter:drop-shadow(0 0 6px #baff4288)}}
       .bug-toggle svg{color:var(--lime);flex:none;transition:transform .26s}
       .bug-toggle b{margin-left:auto;padding:3px 7px;border-radius:6px;color:var(--lime);background:#c0ff4218;font:600 12px var(--mono)}
       .bug-toggle:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
@@ -259,8 +261,12 @@ export default function HallOfFame() {
               {e.bugs.length>0 && <>
                 <button type="button" className="bug-toggle" aria-controls={panelId} aria-expanded={open}
                   onClick={()=>reveal(open?"":e.org)}>
-                  <Bug size={16} aria-hidden="true"/>
-                  <span>{open?"Hide":"Show"} {e.bugs.length===1?"report":"reports"}</span>
+                  <svg className="report-scope" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+                    <path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/>
+                    <circle cx="12" cy="12" r="6" strokeDasharray="23 4"/>
+                    <path d="M12 12l7-7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+                  </svg>
+                  <span>{open?"Hide Bug Reports":"Show Bug Reports"}</span>
                   <b>{e.bugs.length}</b>
                   <ChevronDown size={16} aria-hidden="true"/>
                 </button>
