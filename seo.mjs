@@ -42,7 +42,42 @@ const topics={
   'appreciation-letters':'appreciation letters, DSCI, iAudit Global, Whir, PodBanter'
 };
 const escape=s=>s.replaceAll("&","&amp;");
-const links=pages.map(([slug,title])=>'<a href="/'+(slug?slug+'.html':'')+'">'+escape(title.split(' | ')[0])+'</a>').join(' · ');
+const links=pages.map(([slug,title])=>'<a href="/'+(slug?slug+'.html':'')+'">'+escape(title.split(' | ')[0])+'</a>').join('');
+// Critical styles stay in the HTML so a missing asset cannot expose bare text.
+const critical = `<style>
+  body{margin:0;background:#070a08}
+  #pa-intro{position:fixed;inset:0;display:grid;place-content:center;background:#050908;z-index:2147483646;animation:pa-safe-exit .2s 1.6s forwards}
+  @keyframes pa-safe-exit{to{visibility:hidden;opacity:0}}
+  #pa-intro button{border:0;background:transparent;cursor:pointer}
+  #pa-intro img{max-width:40vw;height:auto}
+  #pa-recovery{min-height:100vh;min-height:100svh;display:grid;place-items:center;box-sizing:border-box;padding:24px;color:#f3f6ef;text-align:center;font:16px/1.6 system-ui,sans-serif;background:radial-gradient(ellipse at top,#1a2714,transparent 68%),#070a08}
+  #pa-recovery .pa-panel{width:min(100%,620px);min-width:0;animation:pa-center .24s 2.5s backwards}
+  @keyframes pa-center{from{transform:translateY(calc(50% - 52px))}}
+  #pa-recovery img{display:block;margin:auto;width:104px;height:104px;position:static}
+
+  #pa-recovery .pa-copy{visibility:visible;animation:pa-reveal .24s 2.5s backwards}
+  @keyframes pa-reveal{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
+  #pa-recovery h1{font:700 clamp(24px,5vw,38px)/1.15 system-ui,sans-serif;letter-spacing:-.02em;margin:18px 0}
+  #pa-recovery p{color:#cad4c4;margin:12px auto;max-width:52ch}
+  #pa-recovery nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px;border-top:1px solid #33432d;padding-top:16px}
+  #pa-recovery a{display:inline-block;color:#c0ff42;padding:10px;font:600 14px/1.5 monospace;text-decoration:none}
+  #pa-recovery .pa-retry{background:#c0ff42;color:#101609;padding:12px 22px;border-radius:7px;margin:10px}
+  #pa-recovery a:is(:hover,:focus-visible){text-decoration:underline}
+  @media(prefers-reduced-motion:reduce){#pa-intro{display:none}#pa-recovery .pa-panel{animation:none}#pa-recovery .pa-copy{animation-duration:1ms}}
+</style><noscript><style>#pa-recovery .pa-panel{animation:none}#pa-intro{display:none}#pa-recovery img{position:static;animation:none}#pa-recovery .pa-copy{visibility:visible;animation:none}</style></noscript>`;
+function recovery(title,description,url){
+  return `<div id="root"><main id="pa-recovery"><div class="pa-panel">
+    <img src="/assets/hunter.svg" alt="Pathan Aslam" width="104" height="104">
+    <div class="pa-copy"><h1>${escape(title.split(' | ')[0])}</h1>
+    <p>${escape(description)}</p>
+    <p role="status">The interactive page is taking longer than usual.</p>
+    <noscript>Enable JavaScript to view the full portfolio.</noscript>
+    <a class="pa-retry" href="${url}?retry=1">Reload page ↻</a>
+    <a href="mailto:pathanaslam1280@gmail.com">Email Aslam ↗</a>
+    <nav aria-label="Portfolio">${links}</nav></div>
+  </div></main></div>`;
+}
+
 for(const [slug,title,description] of pages){
   const file=slug?slug+'.html':'index.html';
   const url=base+(slug?file:'');
@@ -60,8 +95,9 @@ for(const [slug,title,description] of pages){
     .replace(/(<meta\s+(?:name|property)="(?:og:title|twitter:title)"\s+content=")[^"]*/g,(_,prefix)=>prefix+escape(title))
     .replace(/(<meta\s+(?:name|property)="(?:description|og:description|twitter:description)"\s+content=")[^"]*/g,(_,prefix)=>prefix+escape(description))
     .replace(/(<link\s+rel="canonical"\s+href="|<meta\s+property="og:url"\s+content=")[^"]*/g,(_,prefix)=>prefix+url)
-    .replace(/<div id="root">\s*<\/div>/,'<div id="root"><main><h1>'+escape(title)+'</h1><p>'+escape(description)+'</p><nav>'+links+'</nav><a href="mailto:pathanaslam1280@gmail.com">Contact Aslam</a></main></div>');
-  if(!html.includes('href="'+url+'"')||!html.includes('<nav>'+links)||!html.includes('content="'+escape(description)+'"')) throw Error('Missing metadata for '+file);
+    .replace('</head>',critical+'</head>')
+    .replace(/<div id="root">\s*<\/div>/,()=>recovery(title,description,url));
+  if(!html.includes('href="'+url+'"')||!html.includes('id="pa-recovery"')||!html.includes('id="pa-intro"')||!html.includes(links)||!html.includes('content="'+escape(description)+'"')) throw Error('Missing metadata for '+file);
   writeFileSync("dist/"+file,html);
 }
 
