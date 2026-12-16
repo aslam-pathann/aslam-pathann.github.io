@@ -8,6 +8,7 @@ const awards: {name:string; site?:string; id?:string; file:string; date:string; 
   {name:"Quick Heal", site:"www.quickheal.co.in", file:"quick", date:"14 October 2026", issuer:"Quick Heal Technologies"},
   {name:"LG Electronics", site:"www.lg.com", file:"lg", date:"28 September 2026", issuer:"Product Security Response Team"},
   {name:"TOLVYN", site:"tolvyn.io", file:"tolvyn", date:"28 September 2026", issuer:"Certificate of Appreciation"},
+  {name:"Devsly", site:"devsly.io", file:"devsly-certificate", date:"18 November 2026", issuer:"Devsly Security Team"},
   {name:"LeakSnitch", site:"leaksnitch.com", file:"leaksnitch", date:"10 August 2026", issuer:"Certificate of Recognition"},
   {name:"Zee Entertainment",file:"zee",date:"17 July 2026",issuer:"Responsible Disclosure Program",id:"88a703e9-1925-4bfd-8507-aca6d1e58962"},
   {name:"Sir Ganga Ram Hospital",file:"sir",date:"27 April 2025",issuer:"Responsible Vulnerability Disclosure Program",id:"add50183-39f6-4100-a504-a1ba3429f78a"},
@@ -56,7 +57,7 @@ export default function Certificates(){
     .certs small{display:flex;align-items:center;gap:10px;letter-spacing:.14em}
     .certs h1{min-height:1.1em}
     .certs h1.writing:after{content:"";display:inline-block;width:.045em;height:.86em;vertical-align:-.06em;background:var(--lime);margin-left:.07em;animation:blinkCursor .7s steps(2) infinite}
-    .cert-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
     @media(min-width:901px){.cert-card h3{font-size:clamp(18px,1.75vw,24px)}.cert-pic{height:clamp(175px,16vw,218px)}}
     .cert-card{background:linear-gradient(140deg,#1b2118,#0f120f);border:1px solid #37402f;border-radius:14px;padding:16px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s;min-width:0}
     .cert-card:is(:hover,:focus-within){transform:translateY(-4px);border-color:var(--lime);box-shadow:0 12px 36px #baff4110}
@@ -80,8 +81,15 @@ export default function Certificates(){
     .certs dialog img{width:100%;height:calc(93dvh - 164px);object-fit:contain}
     .certs dialog .cert-row{margin:0;padding:6px 0;border:none}
     body:has(.certs dialog[open]){overflow:hidden}
-    @media(max-width:1000px){.cert-grid{grid-template-columns:1fr 1fr}.cert-card.portrait .cert-pic{height:360px}}
+    @media(max-width:1000px){.cert-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:620px){.cert-grid{grid-template-columns:1fr}.cert-pic{height:auto;aspect-ratio:1.5}.cert-card.portrait .cert-pic{height:auto;aspect-ratio:.71}.certs dialog{padding:8px}}
+    @media(min-width:621px){
+      #root .cert-grid{align-items:stretch;grid-auto-rows:1fr}
+      #root .cert-grid .cert-card{height:100%;box-sizing:border-box;container-type:inline-size}
+      #root .cert-grid .cert-card h3{font-size:clamp(18px,7cqi,26px);line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+      #root .cert-grid .cert-card p{flex:1;line-height:1.5}
+      #root .cert-grid .cert-card .cert-pic{height:clamp(200px,74cqi,286px);flex:none}
+    }
     `}</style>
     <div className="certs">
       <small><Award size={18}/> RESPONSIBLE DISCLOSURE</small>
