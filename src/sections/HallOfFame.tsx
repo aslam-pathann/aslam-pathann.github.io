@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { ArrowUpRight, Search, ChevronDown } from "lucide-react";
-import logos from "../data/recognitionLogos";
+import existingLogos from "../data/recognitionLogos";
 import SectionHeading from "../components/SectionHeading";
 import { hallOfFame } from "../data/content";
+
+const logos: Record<string,string> = { ...existingLogos, "completionkit.com": "https://completionkit.com/assets/completion_kit/logo-41f91888.png" };
 
 // Status applies to each report individually, not to the entire organization.
 const reportHistory: Record<string, [string,string][]> = {
@@ -28,6 +30,7 @@ const reportHistory: Record<string, [string,string][]> = {
     ["Missing maximum password length validation during password change","Accepted"],
     ["Missing rate limiting on feedback submissions","Accepted"]
   ],
+  "CompletionKit": [["Missing email notification after password change or reset","Fixed"]],
   "TrekMail": [
     ["Missing maximum password length validation during registration and password change","Pending"]
   ],
