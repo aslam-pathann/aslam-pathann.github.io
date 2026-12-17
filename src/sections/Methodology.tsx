@@ -41,7 +41,7 @@ export default function Methodology() {
       <div ref={panel} className={'mission '+(paused||!visible?'halt':'')}>
         <div className="lab">
           <div className="room" aria-hidden="true">
-            <img loading="lazy" src="/research-room.webp" alt="" />
+            <img src="/research-room.webp" alt="" />
             <div className="monitor" key={step} style={{color:step===3?'#ff777c':'#baff42'}}><CurrentIcon/>{scenes[0]}</div>
           </div>
           <div className="console">
