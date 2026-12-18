@@ -4,7 +4,7 @@ import existingLogos from "../data/recognitionLogos";
 import SectionHeading from "../components/SectionHeading";
 import { hallOfFame } from "../data/content";
 
-const logos: Record<string,string> = { ...existingLogos, "completionkit.com": "https://completionkit.com/assets/completion_kit/logo-41f91888.png" };
+const logos: Record<string,string> = { ...existingLogos, "sistava.com": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-3%204%2052%2052%22%3E%3Cpath%20d%3D%22M7.04%2026.63a7.98%207.98%200%200%201%207.98-7.98H31.12a7.98%207.98%200%200%201%207.98%207.98V37.37a7.98%207.98%200%200%201-7.98%207.98H22.06L15.02%2049.57V45.34a7.98%207.98%200%200%201-7.98-7.98z%22%20fill%3D%22none%22%20stroke%3D%22%23697aff%22%20stroke-width%3D%223.131%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M17.41%2028.48H28.74M17.41%2035.52H28.74M1.57%2028.20V35.80M44.58%2028.20V35.80%22%20fill%3D%22none%22%20stroke%3D%22%23697aff%22%20stroke-width%3D%223.131%22%20stroke-linecap%3D%22round%22%3E%3C%2Fpath%3E%3Cpath%20fill%3D%22%23697aff%22%20d%3D%22M27.86%2012.49a2.25%202.25%200%201%200%204.51%200a2.25%202.25%200%201%200-4.51%200z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E", "completionkit.com": "https://completionkit.com/assets/completion_kit/logo-41f91888.png" };
 
 // Status applies to each report individually, not to the entire organization.
 const reportHistory: Record<string, [string,string][]> = {
@@ -30,6 +30,7 @@ const reportHistory: Record<string, [string,string][]> = {
     ["Missing maximum password length validation during password change","Accepted"],
     ["Missing rate limiting on feedback submissions","Accepted"]
   ],
+  "Sistava": [["Password Policy","Fixed"]],
   "CompletionKit": [["Missing email notification after password change or reset","Fixed"]],
   "TrekMail": [
     ["Missing maximum password length validation during registration and password change","Pending"]
