@@ -240,6 +240,32 @@ function TypedIntro(){
     </h2></>;
 }
 
+function AchievementCount({total}:{total:number}) {
+  const digit = useRef<HTMLElement>(null);
+  const [value,setValue] = useState(Math.min(1,total));
+  useEffect(()=>{
+    const node=digit.current;
+    if(!node || total<=1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      setValue(total);
+      return;
+    }
+    let timer:number | undefined;
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.intersectionRatio<0.5) return;
+      observer.disconnect();
+      let current=1;
+      const tick=()=>{
+        setValue(++current);
+        if(current<total) timer=window.setTimeout(tick, Math.max(35,1600/total)*(0.75+0.75*(current/total)**2));
+      };
+      timer=window.setTimeout(tick,350);
+    },{threshold:0.5});
+    observer.observe(node);
+    return ()=>{observer.disconnect();window.clearTimeout(timer)};
+  },[total]);
+  return <b ref={digit} aria-hidden="true" style={{fontVariantNumeric:'tabular-nums'}}>{value}</b>;
+}
+
 export default function Hero(){
   return <section id="home">
     <style>{theme}{`
@@ -271,7 +297,7 @@ export default function Hero(){
         {label:"Certificates",count:certificateCount,href:"/certificates.html",Icon:Award},
         {label:"Appreciation Letters",count:letterCount,href:"/appreciation-letters.html",Icon:Mail},
       ].map(({label,count,href,Icon})=>(
-        <a key={href} href={href}
+        <a key={href} href={href} aria-label={count+" "+label}
           onPointerMove={e=>{
             if(e.pointerType!=="mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
             const card=e.currentTarget, rect=card.getBoundingClientRect();
@@ -281,7 +307,7 @@ export default function Hero(){
           }}
           onPointerLeave={e=>{for(const v of ["--sx","--sy"]) e.currentTarget.style.removeProperty(v)}}>
           <span className="stat-mark"><Icon size={31} aria-hidden="true"/></span>
-          <span className="stat-copy"><b>{count}</b>{label}</span>
+          <span className="stat-copy"><AchievementCount total={count}/>{label}</span>
           <ArrowUpRight className="stat-arrow" size={17} aria-hidden="true"/>
         </a>
       ))}
