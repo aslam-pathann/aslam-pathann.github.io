@@ -33,7 +33,6 @@ export default function Methodology() {
     ['Impact','I describe who could be affected and separate what I observed from what I inferred.','Impact documented','Limits noted'],
     ['Disclosure','I send a private report to the security team and offer to check the fix.','Report prepared','Ready for review']
   ][step];
-  const progress=Math.round(100*(step+1)/methodology.length);
   return <section id="methodology" className="border-b border-mist-100/[0.06] py-[clamp(3.5rem,6vw,5.5rem)]">
     <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <SectionHeading eyebrow="Methodology" title="My Research Approach"
@@ -72,7 +71,6 @@ export default function Methodology() {
         <div className="transport">
           <button aria-label="Previous phase" onClick={()=>setStep(step===0?last:step-1)}><ChevronLeft/></button>
           <button aria-label="Next phase" onClick={()=>setStep(step===last?0:step+1)}><ChevronRight/></button>
-          <div className="meter"><div style={{width:progress+'%'}}/></div><b>{progress}%</b>
         </div>
       </div>
       <style>{`.mission{--glow:#baff42;background:#030b09;border:1px solid #344632;border-radius:22px;overflow:hidden;color:white;margin-top:30px}
@@ -105,18 +103,15 @@ export default function Methodology() {
 .mission .nodes span{display:grid;place-items:center;width:50px;height:50px;border:1px solid #729b35;border-radius:15px;background:#07100b;color:var(--glow)}
 .mission button:is(:hover,:focus-visible,[aria-pressed=true]){border-color:var(--glow);background:#13230e;box-shadow:0 0 18px #9aff333d;transform:translateY(-3px)}
 .mission [aria-pressed=true] span{background:var(--glow);color:black;box-shadow:0 0 16px #adff4166}
-.mission .transport{margin:8px 15px 16px;gap:10px;padding:10px;border:1px solid #415b26;border-radius:14px}
+.mission .transport{margin:8px 15px 16px;gap:10px;justify-content:center}
 .mission .transport button{border-color:#557832;min-height:40px;justify-content:center}
 .mission .transport svg{width:20px;height:20px}
-.mission .meter{flex:1;background:#243420;border-radius:20px;overflow:hidden}
-.mission .meter div{height:12px;background:repeating-linear-gradient(120deg,#baff42 0 10px,#92e826 10px 20px);transition:width .6s;animation:labFlow 1s linear infinite}
-@keyframes labFlow{to{background-position:23px 0}}
 @keyframes labType{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes labPulse{to{opacity:.4}}
 @keyframes labScan{from{transform:translateY(-100%)}}
 .mission.halt *,.mission.halt .monitor:after{animation-play-state:paused!important}
 .mission.halt .logs div{animation:none}
-@media(max-width:940px){.mission .lab{grid-template-columns:1fr}.mission .room{mask-image:none}.mission .console p{min-height:0}.mission .nodes{grid-template-columns:repeat(4,1fr);background:none}.mission .nodes button{padding:5px 1px}.mission .transport{flex-wrap:wrap}.mission .meter{order:1;flex-basis:75%}.mission .transport b{order:2}}
+@media(max-width:940px){.mission .lab{grid-template-columns:1fr}.mission .room{mask-image:none}.mission .console p{min-height:0}.mission .nodes{grid-template-columns:repeat(4,1fr);background:none}.mission .nodes button{padding:5px 1px}.mission .transport{flex-wrap:wrap}}
 @media(max-width:520px){.mission .nodes{grid-template-columns:repeat(7,1fr);padding:6px;gap:1px}.mission .nodes button{font-size:0;gap:3px}.mission .nodes b{font-size:11px}.mission .nodes span{width:100%;height:34px;border-radius:9px}.mission .nodes svg{width:18px}.mission .console{margin:8px;padding:12px}.mission .transport{gap:5px;margin:8px;padding:6px}}
 @media(prefers-reduced-motion:reduce){.mission *,.mission .monitor:after{animation:none!important;transition:none!important}}`}</style>
     </div>
