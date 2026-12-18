@@ -10,6 +10,7 @@ const awards: {name:string; site?:string; id?:string; file:string; date:string; 
   {name:"TOLVYN", site:"tolvyn.io", file:"tolvyn", date:"28 September 2026", issuer:"Certificate of Appreciation"},
   {name:"Devsly", site:"devsly.io", file:"devsly-certificate", date:"18 November 2026", issuer:"Devsly Security Team"},
   {name:"LeakSnitch", site:"leaksnitch.com", file:"leaksnitch", date:"10 August 2026", issuer:"Certificate of Recognition"},
+  {name:"Sistava", site:"sistava.com", file:"sistava", date:"December 2026", issuer:"Certificate of Recognition"},
   {name:"Zee Entertainment",file:"zee",date:"17 July 2026",issuer:"Responsible Disclosure Program",id:"88a703e9-1925-4bfd-8507-aca6d1e58962"},
   {name:"Sir Ganga Ram Hospital",file:"sir",date:"27 April 2025",issuer:"Responsible Vulnerability Disclosure Program",id:"add50183-39f6-4100-a504-a1ba3429f78a"},
   {name:"DS Group",file:"ds",date:"28 January 2025",issuer:"Certificate Research Program",id:"29f808fa-6661-4165-9c70-dd8f5a99b588"},
@@ -97,7 +98,7 @@ export default function Certificates(){
       <div className="cert-grid">{awards.map((item,i)=>{
         const open=()=>{setIndex(i);viewer.current?.showModal()};
         return <article className={item.file==="quick"?"cert-card portrait":"cert-card"} key={item.file}>
-          <button className="cert-pic" onClick={open} aria-label={"Enlarge "+item.name}><img src={url(item.file)} alt={item.name+(item.file==="lg"?" letter":" certificate")+" of appreciation for Pathan Aslam"}/></button>
+          <button className="cert-pic" onClick={open} aria-label={"Enlarge "+item.name}><img src={url(item.file)} alt={item.name+(item.file==="sistava"?" certificate of recognition":item.file==="lg"?" letter":" certificate")+(item.file==="sistava"?" for Pathan Aslam":" of appreciation for Pathan Aslam")}/></button>
           <span className="award-date">{item.date.replace(/^\d{1,2}\s+/, '')}</span><h3>{item.name}</h3><p>{item.issuer}</p>
           <a href={item.site ? "https://"+item.site+"/" : item.id ? "https://cyber.comolho.com/verify-certificate/"+item.id+"/" : hallOfFame.find(e=>e.org===item.name)?.href} target="_blank" rel="noopener noreferrer">{item.site || "Verify on Com Olho"}<ArrowUpRight size={15}/></a>
           <button className="cert-open" onClick={open}><Maximize2 size={16}/> View certificate</button>
