@@ -162,8 +162,8 @@ export default function App() {
         <SecurityProfiles />
         <Arsenal />
         <style>{`#root .practice-logo:has(img[src$="tryhackme.svg"]){background:#172337;border-color:#536681}#root .practice-logo img[src$="tryhackme.svg"]{filter:none;transform:none;width:50px;height:50px}#root #focus .glass-card .h-11{background:#c0ff4210;border-color:#c0ff4240}#root #focus .glass-card svg{color:var(--lime)!important}`}</style>
-        <SecurityFocus />
         <Methodology />
+        <SecurityFocus />
         <Platforms />
         </>}
       </main>
