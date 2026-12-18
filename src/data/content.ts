@@ -51,7 +51,7 @@ export const hallOfFame = [
   {"org":"QR Vello","href":"https://qr-vello.com/de/security/hall-of-fame","cta":"View Hall of Fame","note":"Hall of Fame","reports":3},
   {"org":"Whir","href":"https://www.getwhir.com/acknowledgments","cta":"View Hall of Fame","note":"Hall of Fame","reports":2},
   {"org":"PESCHECK","href":"https://pescheck.io/responsible-disclosure-hall-of-fame/","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
-  {"org":"Sistava","href":"https://sistava.com/en/security-hall-of-fame/pathan-aslam","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
+  {"org":"Sistava","href":"https://sistava.com/en/security-hall-of-fame","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
   {"org":"CompletionKit","href":"https://completionkit.com/legal/security","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
   {"org":"TrekMail","href":"https://trekmail.net/security/hall-of-fame","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
   {"org":"HelloAeterna","href":"https://helloaeterna.com/security#pathan-aslam","cta":"View Hall of Fame","note":"Hall of Fame","reports":1},
