@@ -12,15 +12,15 @@ export default function Footer() {
         #root>div>footer.site-footer{background:linear-gradient(110deg,#10150f,#090c09 55%,#12180e);border-top:1px solid #c0ff4233}
         #root .site-footer a{width:fit-content}
         #root .site-footer a[data-link]{font:500 13px var(--mono)}
-        #root .site-footer a[data-link=section]{padding:9px 14px;margin-left:-14px}
+        #root .site-footer a[data-link=section]{padding:10px clamp(6px, .8vw, 13px);margin:0;flex:none}
         #root .site-footer a[data-link=social]{padding:12px 17px;min-width:145px;justify-content:space-between;font-weight:700}
         #root .site-footer h3{color:var(--lime)}
         .site-footer .font-display svg{transition:transform .35s,filter .35s}
         .site-footer .font-display:is(:hover,:focus-visible) svg{transform:rotate(-14deg);filter:drop-shadow(0 0 5px #bcff44)}
       `}</style>
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+        <div className="grid grid-cols-1 gap-8 xl:grid-cols-[1fr_auto] xl:items-center">
+          <div className="min-w-0">
             <a href={navHref("#home")} className="flex items-center gap-2 font-display text-base font-semibold text-mist-100">
               <span className="pa-brand"><img src="/assets/hunter.svg" alt="" width="64" height="64" /></span>
               {profile.name}
@@ -34,9 +34,9 @@ export default function Footer() {
             <div className="mt-6"><SocialLinks /></div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-mist-500">Navigate</h3>
-            <ul className="mt-4 space-y-1">
+            <ul className="mt-2 flex items-center gap-2 overflow-x-auto py-2 whitespace-nowrap">
               {nav.map((item) => (
                 <li key={item.href}>
                   <a href={navHref(item.href)} data-link="section"
