@@ -51,11 +51,11 @@ const critical = `<style>
   #pa-intro button{border:0;background:transparent;cursor:pointer}
   #pa-intro img{max-width:40vw;height:auto}
   #pa-recovery{min-height:100vh;min-height:100svh;display:grid;place-items:center;box-sizing:border-box;padding:24px;color:#f3f6ef;text-align:center;font:16px/1.6 system-ui,sans-serif;background:radial-gradient(ellipse at top,#1a2714,transparent 68%),#070a08}
-  #pa-recovery .pa-panel{width:min(100%,620px);min-width:0;animation:pa-center .24s 2.5s backwards}
+  #pa-recovery .pa-panel{width:min(100%,620px);min-width:0;animation:pa-center .24s 10s backwards}
   @keyframes pa-center{from{transform:translateY(calc(50% - 52px))}}
   #pa-recovery img{display:block;margin:auto;width:104px;height:104px;position:static}
 
-  #pa-recovery .pa-copy{visibility:visible;animation:pa-reveal .24s 2.5s backwards}
+  #pa-recovery .pa-copy{visibility:visible;animation:pa-reveal .24s 10s backwards}
   @keyframes pa-reveal{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
   #pa-recovery h1{font:700 clamp(24px,5vw,38px)/1.15 system-ui,sans-serif;letter-spacing:-.02em;margin:18px 0}
   #pa-recovery p{color:#cad4c4;margin:12px auto;max-width:52ch}
@@ -70,7 +70,7 @@ function recovery(title,description,url){
     <img src="/assets/hunter.svg" alt="Pathan Aslam" width="104" height="104">
     <div class="pa-copy"><h1>${escape(title.split(' | ')[0])}</h1>
     <p>${escape(description)}</p>
-    <p role="status">The interactive page is taking longer than usual.</p>
+    <p role="status">Loading portfolio…</p>
     <noscript>Enable JavaScript to view the full portfolio.</noscript>
     <a class="pa-retry" href="${url}?retry=1">Reload page ↻</a>
     <a href="mailto:pathanaslam1280@gmail.com">Email Aslam ↗</a>
@@ -95,6 +95,26 @@ for(const [slug,title,description] of pages){
     .replace(/(<meta\s+(?:name|property)="(?:og:title|twitter:title)"\s+content=")[^"]*/g,(_,prefix)=>prefix+escape(title))
     .replace(/(<meta\s+(?:name|property)="(?:description|og:description|twitter:description)"\s+content=")[^"]*/g,(_,prefix)=>prefix+escape(description))
     .replace(/(<link\s+rel="canonical"\s+href="|<meta\s+property="og:url"\s+content=")[^"]*/g,(_,prefix)=>prefix+url)
+    .replace('<head>', `<head><script>
+    (() => {
+      const url = new URL(location.href);
+      if (url.searchParams.has('retry')) {
+        url.searchParams.delete('retry');
+        window.addEventListener('load', () => {
+          if (document.querySelector('#main-content')) history.replaceState(history.state, '', url.href);
+        }, {once:true});
+        return;
+      }
+      window.addEventListener('error', event => {
+        const tag = event.target;
+        if (!(tag instanceof Element) || !tag.matches('script[type="module"][src],link[rel="stylesheet"][href]')) return;
+        const assetURL = new URL(tag.src || tag.href);
+        if (assetURL.origin !== location.origin || !assetURL.pathname.startsWith('/assets/') || url.searchParams.has('retry')) return;
+        url.searchParams.set('retry', Date.now().toString());
+        location.replace(url.href);
+      }, true);
+    })();
+    </script>`)
     .replace('</head>',critical+'</head>')
     .replace(/<div id="root">\s*<\/div>/,()=>recovery(title,description,url));
   if(!html.includes('href="'+url+'"')||!html.includes('id="pa-recovery"')||!html.includes('id="pa-intro"')||!html.includes(links)||!html.includes('content="'+escape(description)+'"')) throw Error('Missing metadata for '+file);
