@@ -12,7 +12,7 @@ export default function Footer() {
         #root>div>footer.site-footer{background:linear-gradient(110deg,#10150f,#090c09 55%,#12180e);border-top:1px solid #c0ff4233}
         #root .site-footer a{width:fit-content}
         #root .site-footer a[data-link]{font:500 13px var(--mono)}
-        #root .site-footer a[data-link=section]{padding:10px clamp(6px, .8vw, 13px);margin:0;flex:none}
+        #root .site-footer a[data-link=section]{padding:10px clamp(6px, .8vw, 13px);margin:0!important;flex:none}
         #root .site-footer a[data-link=social]{padding:12px 17px;min-width:145px;justify-content:space-between;font-weight:700}
         #root .site-footer h3{color:var(--lime)}
         .site-footer .font-display svg{transition:transform .35s,filter .35s}
@@ -36,7 +36,7 @@ export default function Footer() {
 
           <div className="min-w-0">
             <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-mist-500">Navigate</h3>
-            <ul className="mt-2 flex items-center gap-2 overflow-x-auto py-2 whitespace-nowrap">
+            <ul className="mt-2 flex items-center gap-2 overflow-x-auto p-2 whitespace-nowrap">
               {nav.map((item) => (
                 <li key={item.href}>
                   <a href={navHref(item.href)} data-link="section"
